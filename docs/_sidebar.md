@@ -32,6 +32,7 @@
 - [世界模型的本质](chapter16/chapter16)
 - [第十七章 多任务与分层强化学习](chapter17/chapter17)
 - [第十八章 基于模型的强化学习](chapter18/chapter18)
+- [第十九章 基于模型的强化学习算法](chapter19/chapter19)
 
 
 
