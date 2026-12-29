@@ -34,6 +34,7 @@
 - [第十八章 基于模型的强化学习](chapter18/chapter18)
 - [第十九章 基于模型的强化学习算法](chapter19/chapter19)
 - [第二十章 序列与大语言模型中的强化学习](chapter20/chapter20)
+- [第二十一章 强化学习的挑战与开放问题](chapter21/chapter21)
 
 
 
