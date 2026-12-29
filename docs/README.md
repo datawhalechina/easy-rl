@@ -38,6 +38,7 @@
 * 第 4 章到第 11 章为[李宏毅《深度强化学习》](http://speech.ee.ntu.edu.tw/~tlkagk/courses_MLDS18.html)的部分；
 * 第 1 章和第 2 章根据[《强化学习纲要》](https://github.com/zhoubolei/introRL)整理而来；
 * 第 3 章和第 12 章根据[《世界冠军带你从零实践强化学习》](https://aistudio.baidu.com/aistudio/education/group/info/1335) 整理而来。
+* 第 17 至 23 章根据加州大学伯克利分校 Sergey Levine 老师的 CS 185/285（2026 年春季）课件与课堂字幕整理。下表括号中的讲次对应原课程，章节按本书收录顺序编号。
 
 ## 纸质版
 
@@ -105,6 +106,14 @@ PDF版本是全书初稿，人民邮电出版社的编辑老师们对初稿进�
 | [ICLR'25 Oral 强化学习玩MineCraft](https://datawhalechina.github.io/easy-rl/#/chapter14/ls-imagine) |                                                              |                                                              |                                                              |
 | [视觉强化学习论文清单（Awesome Visual RL）](https://github.com/qiwang067/awesome-visual-rl) |                                                              |                                                              |                                                              |
 | [世界模型的本质](https://datawhalechina.github.io/easy-rl/#/chapter16/chapter16) |                                                              |                                                              |                                                              |
+| [第十七章 多任务与分层强化学习](https://datawhalechina.github.io/easy-rl/#/chapter17/chapter17)（第 24 讲） | | | |
+| [第十八章 基于模型的强化学习](https://datawhalechina.github.io/easy-rl/#/chapter18/chapter18)（第 15 讲） | | | |
+| [第十九章 基于模型的强化学习算法](https://datawhalechina.github.io/easy-rl/#/chapter19/chapter19)（第 16 讲） | | | |
+| [第二十章 序列与大语言模型中的强化学习](https://datawhalechina.github.io/easy-rl/#/chapter20/chapter20)（第 14 讲） | | | |
+| [第二十一章 强化学习的挑战与开放问题](https://datawhalechina.github.io/easy-rl/#/chapter21/chapter21)（第 25 讲） | | | |
+| [第二十二章 行为的监督学习（一）行为克隆与分布偏移](https://datawhalechina.github.io/easy-rl/#/chapter22/chapter22)（第 2 讲） | | | |
+| [第二十三章 行为的监督学习（二）历史信息与多峰动作分布](https://datawhalechina.github.io/easy-rl/#/chapter23/chapter23)（第 3 讲） | | | |
+
 ## 算法实战
 
 算法实战部分包括附书代码和JoyRL代码：
