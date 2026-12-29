@@ -27,9 +27,6 @@
 - [第十二章 习题](chapter12/chapter12_questions&keywords)
 - [项目三 使用 Policy-Based 方法实现 Pendulum-v0](chapter12/project3)
 - [第十三章 AlphaStar 论文解读](chapter13/chapter13)
-- [ICLR'25 Oral 强化学习玩MineCraft](chapter14/ls-imagine)
-- [视觉强化学习论文清单（Awesome Visual RL）](chapter15/chapter15)
-- [世界模型的本质](chapter16/chapter16)
 - [第十七章 多任务与分层强化学习](chapter17/chapter17)
 - [第十八章 基于模型的强化学习](chapter18/chapter18)
 - [第十九章 基于模型的强化学习算法](chapter19/chapter19)
@@ -37,6 +34,9 @@
 - [第二十一章 强化学习的挑战与开放问题](chapter21/chapter21)
 - [第二十二章 行为的监督学习（一）行为克隆与分布偏移](chapter22/chapter22)
 - [第二十三章 行为的监督学习（二）历史信息与多峰动作分布](chapter23/chapter23)
+- [ICLR'25 Oral 强化学习玩MineCraft](chapter14/ls-imagine)
+- [视觉强化学习论文清单（Awesome Visual RL）](chapter15/chapter15)
+- [世界模型的本质](chapter16/chapter16)
 
 
 
