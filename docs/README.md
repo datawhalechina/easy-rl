@@ -38,7 +38,7 @@
 * 第 4 章到第 11 章为[李宏毅《深度强化学习》](http://speech.ee.ntu.edu.tw/~tlkagk/courses_MLDS18.html)的部分；
 * 第 1 章和第 2 章根据[《强化学习纲要》](https://github.com/zhoubolei/introRL)整理而来；
 * 第 3 章和第 12 章根据[《世界冠军带你从零实践强化学习》](https://aistudio.baidu.com/aistudio/education/group/info/1335) 整理而来。
-* 第 17 至 23 章根据加州大学伯克利分校 Sergey Levine 老师的 CS 185/285（2026 年春季）课件与课堂字幕整理。
+* 第 17 至 25 章根据加州大学伯克利分校 Sergey Levine 老师的 CS 185/285（2026 年春季）课件与课堂字幕整理。
 
 ## 纸质版
 
@@ -110,6 +110,8 @@ PDF版本是全书初稿，人民邮电出版社的编辑老师们对初稿进�
 | [第二十一章 强化学习的挑战与开放问题](https://datawhalechina.github.io/easy-rl/#/chapter21/chapter21) | | | |
 | [第二十二章 行为的监督学习（一）行为克隆与分布偏移](https://datawhalechina.github.io/easy-rl/#/chapter22/chapter22) | | | |
 | [第二十三章 行为的监督学习（二）历史信息与多峰动作分布](https://datawhalechina.github.io/easy-rl/#/chapter23/chapter23) | | | |
+| [第二十四章 离线强化学习](https://datawhalechina.github.io/easy-rl/#/chapter24/chapter24) | | | |
+| [第二十五章 离线强化学习算法](https://datawhalechina.github.io/easy-rl/#/chapter25/chapter25) | | | |
 | [ICLR'25 Oral 强化学习玩MineCraft](https://datawhalechina.github.io/easy-rl/#/chapter14/ls-imagine) |                                                              |                                                              |                                                              |
 | [视觉强化学习论文清单（Awesome Visual RL）](https://github.com/qiwang067/awesome-visual-rl) |                                                              |                                                              |                                                              |
 | [世界模型的本质](https://datawhalechina.github.io/easy-rl/#/chapter16/chapter16) |                                                              |                                                              |                                                              |
