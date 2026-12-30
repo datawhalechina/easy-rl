@@ -68,6 +68,18 @@
 > [!IMPORTANT]
 **勘误修订表**：https://datawhalechina.github.io/easy-rl/#/errata
 
+## 在线阅读(内容实时更新)
+
+地址：https://datawhalechina.github.io/easy-rl/
+
+## 最新版PDF下载
+
+地址：https://github.com/datawhalechina/easy-rl/releases
+
+国内地址：链接: https://pan.baidu.com/s/1isqQnpVRWbb3yh83Vs0kbw 提取码: us6a
+
+压缩版(推荐网速较差的读者使用，文件小，图片分辨率较低)：链接: https://pan.baidu.com/s/1mUECyMKDZp-z4-CGjFhdAw 提取码: tzds
+
 ## 内容导航
 
 | 章节                                                         | 习题                                                         | 相关项目                                                     | 配套代码                                                     |
@@ -105,18 +117,6 @@
 | [ICLR'25 Oral 强化学习玩MineCraft](https://datawhalechina.github.io/easy-rl/#/chapter14/ls-imagine) |                                                              |                                                              |                                                              |
 | [视觉强化学习论文清单（Awesome Visual RL）](https://github.com/qiwang067/awesome-visual-rl) |                                                              |                                                              |                                                              |
 | [世界模型的本质](https://datawhalechina.github.io/easy-rl/#/chapter16/chapter16) |                                                              |                                                              |                                                              |
-
-## 在线阅读(内容实时更新)
-
-地址：https://datawhalechina.github.io/easy-rl/
-
-## 最新版PDF下载
-
-地址：https://github.com/datawhalechina/easy-rl/releases
-
-国内地址：链接: https://pan.baidu.com/s/1isqQnpVRWbb3yh83Vs0kbw 提取码: us6a
-
-压缩版(推荐网速较差的读者使用，文件小，图片分辨率较低)：链接: https://pan.baidu.com/s/1mUECyMKDZp-z4-CGjFhdAw 提取码: tzds
 
 ## 纸质版和PDF版的区别
 
