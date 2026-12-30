@@ -16,7 +16,7 @@
       <td>
          <a href="https://github.com/qiwang067"><img width="70" height="70" src="https://github.com/qiwang067.png?s=40" alt="pic"></a><br>
          <a href="https://github.com/qiwang067">Qi Wang</a> 
-        <p>第 1–12 章教程设计<br>第 17–33 章编写与整理<br>CS 285 实战与配套代码整理<br> 中科院自动化所助理研究员<br> 上海交通大学博士</p>
+        <p>第 1–12 章、第 17–33 章教程设计<br>CS 285 实战与配套代码整理<br> 中科院自动化所助理研究员<br> 上海交通大学博士</p>
       </td>
       <td>
          <a href="https://github.com/yyysjz1997"><img width="70" height="70" src="https://github.com/yyysjz1997.png?s=40" alt="pic"></a><br>
