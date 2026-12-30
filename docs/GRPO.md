@@ -1,12 +1,12 @@
-# GRPO
+# GRPO 实战
 
-作业 4　大语言模型强化学习
+大语言模型强化学习
 
 **加州大学伯克利分校 CS 185/285｜深度强化学习、决策与控制｜2026 年春季**
 
 **截止时间为 4 月 1 日 23:59**（原文未注明时区）。
 
-[英文原版 PDF](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/static/homeworks/hw4.pdf) · [作业起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw4)
+[英文原版 PDF](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/static/homeworks/hw4.pdf) · [组相对策略优化起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw4)
 
 <a id="s1"></a>
 
