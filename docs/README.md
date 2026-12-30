@@ -38,7 +38,7 @@
 * 第 4 章到第 11 章为[李宏毅《深度强化学习》](http://speech.ee.ntu.edu.tw/~tlkagk/courses_MLDS18.html)的部分；
 * 第 1 章和第 2 章根据[《强化学习纲要》](https://github.com/zhoubolei/introRL)整理而来；
 * 第 3 章和第 12 章根据[《世界冠军带你从零实践强化学习》](https://aistudio.baidu.com/aistudio/education/group/info/1335) 整理而来。
-* 第 17 至 31 章根据 Sergey Levine 老师在加州大学伯克利分校主讲的 [CS 185/285《深度强化学习》（2026 年春季）](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/) 的课件与课堂字幕整理而成。
+* 第 17 至 33 章根据 Sergey Levine 老师在加州大学伯克利分校主讲的 [CS 185/285《深度强化学习》（2026 年春季）](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/) 的课件与课堂字幕整理而成。
 
 ## 纸质版
 
@@ -118,6 +118,8 @@ PDF版本是全书初稿，人民邮电出版社的编辑老师们对初稿进�
 | [第二十九章 强化学习中的变分推断与控制即推断](https://datawhalechina.github.io/easy-rl/#/chapter29/chapter29) | | | |
 | [第三十章 最大熵强化学习与逆强化学习](https://datawhalechina.github.io/easy-rl/#/chapter30/chapter30) | | | |
 | [第三十一章 强化学习理论](https://datawhalechina.github.io/easy-rl/#/chapter31/chapter31) | | | |
+| [第三十二章 从重要性采样到 PPO 裁剪](https://datawhalechina.github.io/easy-rl/#/chapter32/chapter32) | | | |
+| [第三十三章 策略改进、信赖域与自然策略梯度](https://datawhalechina.github.io/easy-rl/#/chapter33/chapter33) | | | |
 | [ICLR'25 Oral 强化学习玩MineCraft](https://datawhalechina.github.io/easy-rl/#/chapter14/ls-imagine) |                                                              |                                                              |                                                              |
 | [视觉强化学习论文清单（Awesome Visual RL）](https://github.com/qiwang067/awesome-visual-rl) |                                                              |                                                              |                                                              |
 | [世界模型的本质](https://datawhalechina.github.io/easy-rl/#/chapter16/chapter16) |                                                              |                                                              |                                                              |
