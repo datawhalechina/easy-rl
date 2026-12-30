@@ -4,7 +4,7 @@
 
 **课程原定截止时间为 2026 年 2 月 11 日 23:59**（原文未注明时区）。
 
-[英文原题](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/static/homeworks/hw1.pdf) · [作业起始代码](./hw1/) · [环境配置与运行说明](./hw1/README.md) · [第二十三章 历史信息与多峰动作分布](https://datawhalechina.github.io/easy-rl/#/chapter23/chapter23)
+[英文原题](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/static/homeworks/hw1.pdf) · [作业起始代码](./hw1/) · [环境配置与运行说明](./hw1/README.md) · [第二十二章 历史信息与多峰动作分布](https://datawhalechina.github.io/easy-rl/#/chapter22/chapter22)
 
 [简介](#s1) · [MSE 实现与实验](#s2-1) · [流匹配实现与实验](#s3-1) · [参考文献](#refs)
 
