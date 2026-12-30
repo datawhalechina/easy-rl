@@ -43,6 +43,7 @@
 - [第三十章 从重要性采样到 PPO 裁剪](chapter30/chapter30)
 - [第三十一章 策略改进、信赖域与自然策略梯度](chapter31/chapter31)
 - [第三十二章 迁移学习与元强化学习](chapter32/chapter32)
+- [第三十三章 深度强化学习前沿与科研方法](chapter33/chapter33)
 - [ICLR'25 Oral 强化学习玩MineCraft](chapter14/ls-imagine)
 - [视觉强化学习论文清单（Awesome Visual RL）](chapter15/chapter15)
 - [世界模型的本质](chapter16/chapter16)
