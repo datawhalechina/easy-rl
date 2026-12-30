@@ -109,7 +109,7 @@ PDF版本是全书初稿，人民邮电出版社的编辑老师们对初稿进�
 | [第二十章 序列与大语言模型中的强化学习](https://datawhalechina.github.io/easy-rl/#/chapter20/chapter20) | [GRPO 中文作业](https://github.com/datawhalechina/easy-rl/blob/master/docs/GRPO.md) | | [GRPO 起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw4) |
 | [第二十一章 强化学习的挑战与开放问题](https://datawhalechina.github.io/easy-rl/#/chapter21/chapter21) | | | |
 | [第二十二章 行为的监督学习（一）行为克隆与分布偏移](https://datawhalechina.github.io/easy-rl/#/chapter22/chapter22) | | | |
-| [第二十三章 行为的监督学习（二）历史信息与多峰动作分布](https://datawhalechina.github.io/easy-rl/#/chapter23/chapter23) | | | |
+| [第二十三章 行为的监督学习（二）历史信息与多峰动作分布](https://datawhalechina.github.io/easy-rl/#/chapter23/chapter23) | [HW1 模仿学习中文作业](https://github.com/datawhalechina/easy-rl/blob/master/docs/HW1.md) | | [HW1 起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw1) |
 | [第二十四章 离线强化学习](https://datawhalechina.github.io/easy-rl/#/chapter24/chapter24) | | | |
 | [第二十五章 离线强化学习算法](https://datawhalechina.github.io/easy-rl/#/chapter25/chapter25) | [HW5 离线强化学习中文作业](https://github.com/datawhalechina/easy-rl/blob/master/docs/HW5.md) | | [HW5 起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw5) |
 | [第二十六章 演员与评论员的训练方法](https://datawhalechina.github.io/easy-rl/#/chapter26/chapter26) | | | |
