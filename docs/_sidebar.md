@@ -41,6 +41,7 @@
 - [第二十八章 变分推断](chapter28/chapter28)
 - [第二十九章 强化学习中的变分推断与控制即推断](chapter29/chapter29)
 - [第三十章 最大熵强化学习与逆强化学习](chapter30/chapter30)
+- [第三十一章 强化学习理论](chapter31/chapter31)
 - [ICLR'25 Oral 强化学习玩MineCraft](chapter14/ls-imagine)
 - [视觉强化学习论文清单（Awesome Visual RL）](chapter15/chapter15)
 - [世界模型的本质](chapter16/chapter16)
