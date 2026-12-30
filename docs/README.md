@@ -73,7 +73,9 @@
 
 地址：https://datawhalechina.github.io/easy-rl/
 
-## 最新版PDF下载
+## PDF 下载
+
+> **阅读提示**　PDF 版已很久没有更新，部分新增章节和修订内容仅收录在在线版中。建议优先阅读[在线版](https://datawhalechina.github.io/easy-rl/)。
 
 地址：https://github.com/datawhalechina/easy-rl/releases
 
