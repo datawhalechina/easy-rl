@@ -4,7 +4,7 @@
 
 **课程原定截止时间为 2026 年 4 月 19 日 23:59**（原文未注明时区）。
 
-[英文原题](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/static/homeworks/hw5.pdf) · [离线强化学习起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw5) · [本地与 Modal 运行说明](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw5/README.md) · [第二十章 离线强化学习](https://datawhalechina.github.io/easy-rl/#/chapter23/chapter23)
+[英文原题](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/static/homeworks/hw5.pdf) · [离线强化学习起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw5) · [本地与 Modal 运行说明](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw5/README.md) · [第十九章 离线强化学习](https://datawhalechina.github.io/easy-rl/#/chapter23/chapter23)
 
 <a id="s1"></a>
 

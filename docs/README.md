@@ -20,12 +20,12 @@
       <td>
          <a href="https://github.com/qiwang067"><img width="70" height="70" src="https://github.com/qiwang067.png?s=40" alt="pic"></a><br>
          <a href="https://github.com/qiwang067">Qi Wang</a> 
-        <p>第 1–13 章、第 15–31 章教程设计<br>CS 285 实战与配套代码整理<br> 中科院自动化所助理研究员<br> 上海交通大学博士</p>
+        <p>第 1–12 章、第 14–30 章教程设计<br>CS 285 实战与配套代码整理<br> 中科院自动化所助理研究员<br> 上海交通大学博士</p>
       </td>
       <td>
          <a href="https://github.com/yyysjz1997"><img width="70" height="70" src="https://github.com/yyysjz1997.png?s=40" alt="pic"></a><br>
          <a href="https://github.com/yyysjz1997">Yiyuan Yang</a> 
-        <p>习题设计与第 14 章 <br> 牛津大学博士生<br> 清华大学硕士</p>
+        <p>习题设计与第 13 章 <br> 牛津大学博士生<br> 清华大学硕士</p>
       </td>
       <td>
          <a href="https://github.com/JohnJim0816"><img width="70" height="70" src="https://github.com/JohnJim0816.png?s=40" alt="pic"></a><br>
@@ -51,43 +51,42 @@
 | [第四章 策略梯度](https://datawhalechina.github.io/easy-rl/#/chapter4/chapter4) | [第四章 习题](https://datawhalechina.github.io/easy-rl/#/chapter4/chapter4_questions&keywords) |                                                              | [策略梯度](https://github.com/datawhalechina/easy-rl/blob/master/notebooks/PolicyGradient.ipynb) |
 | [第五章 近端策略优化 (PPO) 算法](https://datawhalechina.github.io/easy-rl/#/chapter5/chapter5) | [第五章 习题](https://datawhalechina.github.io/easy-rl/#/chapter5/chapter5_questions&keywords) |                                                              | [PPO](https://github.com/datawhalechina/easy-rl/blob/master/notebooks/PPO.ipynb) |
 | [第六章 DQN (基本概念)](https://datawhalechina.github.io/easy-rl/#/chapter6/chapter6) | [第六章 习题](https://datawhalechina.github.io/easy-rl/#/chapter6/chapter6_questions&keywords) |                                                              | [DQN](https://github.com/datawhalechina/easy-rl/blob/master/notebooks/DQN.ipynb) |
-| [第七章 DQN (进阶技巧)](https://datawhalechina.github.io/easy-rl/#/chapter7/chapter7) | [第七章 习题](https://datawhalechina.github.io/easy-rl/#/chapter7/chapter7_questions&keywords) | [DQN算法实战](https://datawhalechina.github.io/easy-rl/#/chapter7/project2) | [Double DQN](https://github.com/datawhalechina/easy-rl/blob/master/notebooks/DoubleDQN.ipynb)，[Dueling DQN](https://github.com/datawhalechina/easy-rl/blob/master/notebooks/DuelingDQN.ipynb)，[PER DQN](https://github.com/datawhalechina/easy-rl/blob/master/notebooks/PER_DQN.ipynb)，[Noisy DQN](https://github.com/datawhalechina/easy-rl/blob/master/notebooks/NoisyDQN.ipynb) |
-| [第八章 DQN (连续动作)](https://datawhalechina.github.io/easy-rl/#/chapter8/chapter8) | [第八章 习题](https://datawhalechina.github.io/easy-rl/#/chapter8/chapter8_questions&keywords) |                                                              |                                                              |
-| [第九章 演员-评论员算法](https://datawhalechina.github.io/easy-rl/#/chapter9/chapter9) | [第九章 习题](https://datawhalechina.github.io/easy-rl/#/chapter9/chapter9_questions&keywords) |                                                              | [A2C](https://github.com/datawhalechina/easy-rl/blob/master/notebooks/A2C.ipynb) |
-| [第十章 演员与评论员的训练方法](https://datawhalechina.github.io/easy-rl/#/chapter24/chapter24) | | | |
-| [第十一章 稀疏奖励](https://datawhalechina.github.io/easy-rl/#/chapter10/chapter10) | [第十一章 习题](https://datawhalechina.github.io/easy-rl/#/chapter10/chapter10_questions&keywords) |                                                              |                                                              |
-| [第十二章 模仿学习](https://datawhalechina.github.io/easy-rl/#/chapter11/chapter11) | [第十二章 习题](https://datawhalechina.github.io/easy-rl/#/chapter11/chapter11_questions&keywords) |                                                              |                                                              |
-| [第十三章 深度确定性策略梯度 (DDPG) 算法](https://datawhalechina.github.io/easy-rl/#/chapter12/chapter12) | [第十三章 习题](https://datawhalechina.github.io/easy-rl/#/chapter12/chapter12_questions&keywords) | [DDPG算法实战](https://datawhalechina.github.io/easy-rl/#/chapter12/project3) | [DDPG](https://github.com/datawhalechina/easy-rl/blob/master/notebooks/DDPG.ipynb) |
-| [第十四章 AlphaStar 论文解读](https://datawhalechina.github.io/easy-rl/#/chapter13/chapter13) |                                                              |                                                              |                                                              |
-| [第十五章 多任务与分层强化学习](https://datawhalechina.github.io/easy-rl/#/chapter17/chapter17) | | | |
-| [第十六章 基于模型的强化学习](https://datawhalechina.github.io/easy-rl/#/chapter18/chapter18) | | | |
-| [第十七章 序列与大语言模型中的强化学习](https://datawhalechina.github.io/easy-rl/#/chapter19/chapter19) | | [GRPO 实战](https://datawhalechina.github.io/easy-rl/#/GRPO) | [组相对策略优化起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw4) |
-| [第十八章 行为的监督学习（一）行为克隆与分布偏移](https://datawhalechina.github.io/easy-rl/#/chapter21/chapter21) | | | |
-| [第十九章 行为的监督学习（二）历史信息与多峰动作分布](https://datawhalechina.github.io/easy-rl/#/chapter22/chapter22) | | [模仿学习实战](https://datawhalechina.github.io/easy-rl/#/HW1) | [模仿学习起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw1) |
-| [第二十章 离线强化学习](https://datawhalechina.github.io/easy-rl/#/chapter23/chapter23) | | [离线强化学习实战](https://datawhalechina.github.io/easy-rl/#/HW5) | [离线强化学习起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw5) |
-| [第二十一章 强化学习中的探索](https://datawhalechina.github.io/easy-rl/#/chapter25/chapter25) | | | |
-| [第二十二章 变分推断](https://datawhalechina.github.io/easy-rl/#/chapter26/chapter26) | | | |
-| [第二十三章 强化学习中的变分推断与控制即推断](https://datawhalechina.github.io/easy-rl/#/chapter27/chapter27) | | | |
-| [第二十四章 最大熵强化学习与逆强化学习](https://datawhalechina.github.io/easy-rl/#/chapter28/chapter28) | | | |
-| [第二十五章 强化学习理论](https://datawhalechina.github.io/easy-rl/#/chapter29/chapter29) | | | |
-| [第二十六章 从重要性采样到 PPO 裁剪](https://datawhalechina.github.io/easy-rl/#/chapter30/chapter30) | | | |
-| [第二十七章 策略改进、信赖域与自然策略梯度](https://datawhalechina.github.io/easy-rl/#/chapter31/chapter31) | | | |
-| [第二十八章 迁移学习与元强化学习](https://datawhalechina.github.io/easy-rl/#/chapter32/chapter32) | | | |
-| [第二十九章 从模仿学习到强化学习](https://datawhalechina.github.io/easy-rl/#/chapter34/chapter34) | | | |
-| [第三十章 强化学习的挑战与开放问题](https://datawhalechina.github.io/easy-rl/#/chapter20/chapter20) | | | |
-| [第三十一章 深度强化学习前沿与科研方法](https://datawhalechina.github.io/easy-rl/#/chapter33/chapter33) | | | |
+| [第七章 DQN (进阶技巧与连续动作)](https://datawhalechina.github.io/easy-rl/#/chapter7/chapter7) | [第七章 习题](https://datawhalechina.github.io/easy-rl/#/chapter7/chapter7_questions&keywords) | [DQN算法实战](https://datawhalechina.github.io/easy-rl/#/chapter7/project2) | [Double DQN](https://github.com/datawhalechina/easy-rl/blob/master/notebooks/DoubleDQN.ipynb)，[Dueling DQN](https://github.com/datawhalechina/easy-rl/blob/master/notebooks/DuelingDQN.ipynb)，[PER DQN](https://github.com/datawhalechina/easy-rl/blob/master/notebooks/PER_DQN.ipynb)，[Noisy DQN](https://github.com/datawhalechina/easy-rl/blob/master/notebooks/NoisyDQN.ipynb) |
+| [第八章 演员-评论员算法](https://datawhalechina.github.io/easy-rl/#/chapter9/chapter9) | [第八章 习题](https://datawhalechina.github.io/easy-rl/#/chapter9/chapter9_questions&keywords) |                                                              | [A2C](https://github.com/datawhalechina/easy-rl/blob/master/notebooks/A2C.ipynb) |
+| [第九章 演员与评论员的训练方法](https://datawhalechina.github.io/easy-rl/#/chapter24/chapter24) | | | |
+| [第十章 稀疏奖励](https://datawhalechina.github.io/easy-rl/#/chapter10/chapter10) | [第十章 习题](https://datawhalechina.github.io/easy-rl/#/chapter10/chapter10_questions&keywords) |                                                              |                                                              |
+| [第十一章 模仿学习](https://datawhalechina.github.io/easy-rl/#/chapter11/chapter11) | [第十一章 习题](https://datawhalechina.github.io/easy-rl/#/chapter11/chapter11_questions&keywords) |                                                              |                                                              |
+| [第十二章 深度确定性策略梯度 (DDPG) 算法](https://datawhalechina.github.io/easy-rl/#/chapter12/chapter12) | [第十二章 习题](https://datawhalechina.github.io/easy-rl/#/chapter12/chapter12_questions&keywords) | [DDPG算法实战](https://datawhalechina.github.io/easy-rl/#/chapter12/project3) | [DDPG](https://github.com/datawhalechina/easy-rl/blob/master/notebooks/DDPG.ipynb) |
+| [第十三章 AlphaStar 论文解读](https://datawhalechina.github.io/easy-rl/#/chapter13/chapter13) |                                                              |                                                              |                                                              |
+| [第十四章 多任务与分层强化学习](https://datawhalechina.github.io/easy-rl/#/chapter17/chapter17) | | | |
+| [第十五章 基于模型的强化学习](https://datawhalechina.github.io/easy-rl/#/chapter18/chapter18) | | | |
+| [第十六章 序列与大语言模型中的强化学习](https://datawhalechina.github.io/easy-rl/#/chapter19/chapter19) | | [GRPO 实战](https://datawhalechina.github.io/easy-rl/#/GRPO) | [组相对策略优化起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw4) |
+| [第十七章 行为的监督学习（一）行为克隆与分布偏移](https://datawhalechina.github.io/easy-rl/#/chapter21/chapter21) | | | |
+| [第十八章 行为的监督学习（二）历史信息与多峰动作分布](https://datawhalechina.github.io/easy-rl/#/chapter22/chapter22) | | [模仿学习实战](https://datawhalechina.github.io/easy-rl/#/HW1) | [模仿学习起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw1) |
+| [第十九章 离线强化学习](https://datawhalechina.github.io/easy-rl/#/chapter23/chapter23) | | [离线强化学习实战](https://datawhalechina.github.io/easy-rl/#/HW5) | [离线强化学习起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw5) |
+| [第二十章 强化学习中的探索](https://datawhalechina.github.io/easy-rl/#/chapter25/chapter25) | | | |
+| [第二十一章 变分推断](https://datawhalechina.github.io/easy-rl/#/chapter26/chapter26) | | | |
+| [第二十二章 强化学习中的变分推断与控制即推断](https://datawhalechina.github.io/easy-rl/#/chapter27/chapter27) | | | |
+| [第二十三章 最大熵强化学习与逆强化学习](https://datawhalechina.github.io/easy-rl/#/chapter28/chapter28) | | | |
+| [第二十四章 强化学习理论](https://datawhalechina.github.io/easy-rl/#/chapter29/chapter29) | | | |
+| [第二十五章 从重要性采样到 PPO 裁剪](https://datawhalechina.github.io/easy-rl/#/chapter30/chapter30) | | | |
+| [第二十六章 策略改进、信赖域与自然策略梯度](https://datawhalechina.github.io/easy-rl/#/chapter31/chapter31) | | | |
+| [第二十七章 迁移学习与元强化学习](https://datawhalechina.github.io/easy-rl/#/chapter32/chapter32) | | | |
+| [第二十八章 从模仿学习到强化学习](https://datawhalechina.github.io/easy-rl/#/chapter34/chapter34) | | | |
+| [第二十九章 强化学习的挑战与开放问题](https://datawhalechina.github.io/easy-rl/#/chapter20/chapter20) | | | |
+| [第三十章 深度强化学习前沿与科研方法](https://datawhalechina.github.io/easy-rl/#/chapter33/chapter33) | | | |
 | [ICLR'25 Oral 强化学习玩MineCraft](https://datawhalechina.github.io/easy-rl/#/chapter14/ls-imagine) |                                                              |                                                              |                                                              |
 | [视觉强化学习论文清单（Awesome Visual RL）](https://github.com/qiwang067/awesome-visual-rl) |                                                              |                                                              |                                                              |
 | [世界模型的本质](https://datawhalechina.github.io/easy-rl/#/chapter16/chapter16) |                                                              |                                                              |                                                              |
 
 ## 使用说明
 
-* 第 4 至 9 章、第 11 章和第 12 章为[李宏毅《深度强化学习》](http://speech.ee.ntu.edu.tw/~tlkagk/courses_MLDS18.html)的部分；
+* 第 4 至 8 章、第 10 章和第 11 章为[李宏毅《深度强化学习》](http://speech.ee.ntu.edu.tw/~tlkagk/courses_MLDS18.html)的部分；
 * 第 1 章和第 2 章根据[《强化学习纲要》](https://github.com/zhoubolei/introRL)整理而来；
-* 第 3 章和第 13 章根据[《世界冠军带你从零实践强化学习》](https://aistudio.baidu.com/aistudio/education/group/info/1335) 整理而来。
-* 第 10 章、第 15 至 27 章、第 29 章和第 30 章根据 Sergey Levine 老师在加州大学伯克利分校主讲的 [CS 185/285《深度强化学习》（2026 年春季）](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/) 的课件与课堂字幕整理而成。第 16.4 节还参考了 CS 285（2023 年）第 10 讲《最优控制与规划》。
-* 第 28 章根据 Sergey Levine 老师主讲的 CS 285（2023 年）第 22 讲《元学习与迁移学习》的课件与课堂字幕整理而成。
-* 第 31 章根据 Chelsea Finn 老师在斯坦福大学主讲的 [CS 224R《深度强化学习》（2025 年春季）](https://cs224r.stanford.edu/spring_2025/) 第 18 讲的课件与课堂字幕整理，并结合[2026 年课件](https://cs224r.stanford.edu/slides/18_cs224r_frontiers_how_to_research_2026.pdf)补充算法回顾和 Hi Robot 案例。
+* 第 3 章和第 12 章根据[《世界冠军带你从零实践强化学习》](https://aistudio.baidu.com/aistudio/education/group/info/1335) 整理而来。
+* 第 9 章、第 14 至 26 章、第 28 章和第 29 章根据 Sergey Levine 老师在加州大学伯克利分校主讲的 [CS 185/285《深度强化学习》（2026 年春季）](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/) 的课件与课堂字幕整理而成。第 15.4 节还参考了 CS 285（2023 年）第 10 讲《最优控制与规划》。
+* 第 27 章根据 Sergey Levine 老师主讲的 CS 285（2023 年）第 22 讲《元学习与迁移学习》的课件与课堂字幕整理而成。
+* 第 30 章根据 Chelsea Finn 老师在斯坦福大学主讲的 [CS 224R《深度强化学习》（2025 年春季）](https://cs224r.stanford.edu/spring_2025/) 第 18 讲的课件与课堂字幕整理，并结合[2026 年课件](https://cs224r.stanford.edu/slides/18_cs224r_frontiers_how_to_research_2026.pdf)补充算法回顾和 Hi Robot 案例。
 
 ## 纸质版
 
