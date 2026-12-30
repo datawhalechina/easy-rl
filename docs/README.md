@@ -39,6 +39,7 @@
 * 第 1 章和第 2 章根据[《强化学习纲要》](https://github.com/zhoubolei/introRL)整理而来；
 * 第 3 章和第 12 章根据[《世界冠军带你从零实践强化学习》](https://aistudio.baidu.com/aistudio/education/group/info/1335) 整理而来。
 * 第 17 至 31 章根据 Sergey Levine 老师在加州大学伯克利分校主讲的 [CS 185/285《深度强化学习》（2026 年春季）](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/) 的课件与课堂字幕整理而成。第 18.4 节还参考了 CS 285（2023 年）第 10 讲《最优控制与规划》。
+* 第 32 章根据 Sergey Levine 老师主讲的 CS 285（2023 年）第 22 讲《元学习与迁移学习》的课件与课堂字幕整理而成。
 
 ## 纸质版
 
@@ -112,6 +113,7 @@
 | [第二十九章 强化学习理论](https://datawhalechina.github.io/easy-rl/#/chapter29/chapter29) | | | |
 | [第三十章 从重要性采样到 PPO 裁剪](https://datawhalechina.github.io/easy-rl/#/chapter30/chapter30) | | | |
 | [第三十一章 策略改进、信赖域与自然策略梯度](https://datawhalechina.github.io/easy-rl/#/chapter31/chapter31) | | | |
+| [第三十二章 迁移学习与元强化学习](https://datawhalechina.github.io/easy-rl/#/chapter32/chapter32) | | | |
 | [ICLR'25 Oral 强化学习玩MineCraft](https://datawhalechina.github.io/easy-rl/#/chapter14/ls-imagine) |                                                              |                                                              |                                                              |
 | [视觉强化学习论文清单（Awesome Visual RL）](https://github.com/qiwang067/awesome-visual-rl) |                                                              |                                                              |                                                              |
 | [世界模型的本质](https://datawhalechina.github.io/easy-rl/#/chapter16/chapter16) |                                                              |                                                              |                                                              |
