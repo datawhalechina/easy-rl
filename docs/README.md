@@ -20,7 +20,7 @@
       <td>
          <a href="https://github.com/qiwang067"><img width="70" height="70" src="https://github.com/qiwang067.png?s=40" alt="pic"></a><br>
          <a href="https://github.com/qiwang067">Qi Wang</a> 
-        <p>第 1–12 章、第 17–33 章教程设计<br>CS 285 实战与配套代码整理<br> 中科院自动化所助理研究员<br> 上海交通大学博士</p>
+        <p>第 1–12 章、第 17–34 章教程设计<br>CS 285 实战与配套代码整理<br> 中科院自动化所助理研究员<br> 上海交通大学博士</p>
       </td>
       <td>
          <a href="https://github.com/yyysjz1997"><img width="70" height="70" src="https://github.com/yyysjz1997.png?s=40" alt="pic"></a><br>
@@ -42,7 +42,7 @@
 * 第 4 章到第 11 章为[李宏毅《深度强化学习》](http://speech.ee.ntu.edu.tw/~tlkagk/courses_MLDS18.html)的部分；
 * 第 1 章和第 2 章根据[《强化学习纲要》](https://github.com/zhoubolei/introRL)整理而来；
 * 第 3 章和第 12 章根据[《世界冠军带你从零实践强化学习》](https://aistudio.baidu.com/aistudio/education/group/info/1335) 整理而来。
-* 第 17 至 31 章根据 Sergey Levine 老师在加州大学伯克利分校主讲的 [CS 185/285《深度强化学习》（2026 年春季）](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/) 的课件与课堂字幕整理而成。第 18.4 节还参考了 CS 285（2023 年）第 10 讲《最优控制与规划》。
+* 第 17 至 31 章和第 34 章根据 Sergey Levine 老师在加州大学伯克利分校主讲的 [CS 185/285《深度强化学习》（2026 年春季）](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/) 的课件与课堂字幕整理而成。第 18.4 节还参考了 CS 285（2023 年）第 10 讲《最优控制与规划》。
 * 第 32 章根据 Sergey Levine 老师主讲的 CS 285（2023 年）第 22 讲《元学习与迁移学习》的课件与课堂字幕整理而成。
 * 第 33 章根据 Chelsea Finn 老师在斯坦福大学主讲的 [CS 224R《深度强化学习》（2025 年春季）](https://cs224r.stanford.edu/spring_2025/) 第 18 讲的课件与课堂字幕整理，并结合[2026 年课件](https://cs224r.stanford.edu/slides/18_cs224r_frontiers_how_to_research_2026.pdf)补充算法回顾和 Hi Robot 案例。
 
@@ -122,6 +122,7 @@
 | [第三十一章 策略改进、信赖域与自然策略梯度](https://datawhalechina.github.io/easy-rl/#/chapter31/chapter31) | | | |
 | [第三十二章 迁移学习与元强化学习](https://datawhalechina.github.io/easy-rl/#/chapter32/chapter32) | | | |
 | [第三十三章 深度强化学习前沿与科研方法](https://datawhalechina.github.io/easy-rl/#/chapter33/chapter33) | | | |
+| [第三十四章 从模仿学习到强化学习](https://datawhalechina.github.io/easy-rl/#/chapter34/chapter34) | | | |
 | [ICLR'25 Oral 强化学习玩MineCraft](https://datawhalechina.github.io/easy-rl/#/chapter14/ls-imagine) |                                                              |                                                              |                                                              |
 | [视觉强化学习论文清单（Awesome Visual RL）](https://github.com/qiwang067/awesome-visual-rl) |                                                              |                                                              |                                                              |
 | [世界模型的本质](https://datawhalechina.github.io/easy-rl/#/chapter16/chapter16) |                                                              |                                                              |                                                              |
