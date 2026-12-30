@@ -1,11 +1,6 @@
 # 第二十六章 演员与评论员的训练方法
 
-> 加州大学伯克利分校 CS 185/285，2026 年春季第 6 讲，Sergey Levine 主讲。原题为 *Actor-Critic*。图 26.1 至图 26.33 对应课件第 1 至 33 页。字幕从 2:47 开始，1:52:51 下课。可对照[第九章 演员-评论员算法](https://datawhalechina.github.io/easy-rl/#/chapter9/chapter9)阅读。标有「补充」的推导、例题及章末小结供自学参考。
-
-<div align=center>
-<img width="550" src="../img/ch26/26.1.png" alt="演员与评论员"/>
-</div>
-<div align=center>图 26.1 演员与评论员</div>
+> 加州大学伯克利分校 CS 185/285，2026 年春季第 6 讲，Sergey Levine 主讲。原题为 *Actor-Critic*。图 26.2 至图 26.33 对应原课件第 2 至 33 页。字幕从 2:47 开始，1:52:51 下课。可对照[第九章 演员-评论员算法](https://datawhalechina.github.io/easy-rl/#/chapter9/chapter9)阅读。标有「补充」的推导、例题及章末小结供自学参考。
 
 一盘棋下到第十五手，你走了一着好棋，后来却因为一次失误输了。回头训练策略时，第十五手应该受到惩罚吗？
 
