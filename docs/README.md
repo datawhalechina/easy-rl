@@ -38,7 +38,7 @@
 * 第 4 章到第 11 章为[李宏毅《深度强化学习》](http://speech.ee.ntu.edu.tw/~tlkagk/courses_MLDS18.html)的部分；
 * 第 1 章和第 2 章根据[《强化学习纲要》](https://github.com/zhoubolei/introRL)整理而来；
 * 第 3 章和第 12 章根据[《世界冠军带你从零实践强化学习》](https://aistudio.baidu.com/aistudio/education/group/info/1335) 整理而来。
-* 第 17 至 32 章根据 Sergey Levine 老师在加州大学伯克利分校主讲的 [CS 185/285《深度强化学习》（2026 年春季）](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/) 的课件与课堂字幕整理而成。第 18.4 节还参考了 CS 285（2023 年）第 10 讲《最优控制与规划》。
+* 第 17 至 31 章根据 Sergey Levine 老师在加州大学伯克利分校主讲的 [CS 185/285《深度强化学习》（2026 年春季）](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/) 的课件与课堂字幕整理而成。第 18.4 节还参考了 CS 285（2023 年）第 10 讲《最优控制与规划》。
 
 ## 纸质版
 
@@ -103,16 +103,15 @@
 | [第二十章 强化学习的挑战与开放问题](https://datawhalechina.github.io/easy-rl/#/chapter20/chapter20) | | | |
 | [第二十一章 行为的监督学习（一）行为克隆与分布偏移](https://datawhalechina.github.io/easy-rl/#/chapter21/chapter21) | | | |
 | [第二十二章 行为的监督学习（二）历史信息与多峰动作分布](https://datawhalechina.github.io/easy-rl/#/chapter22/chapter22) | [HW1 模仿学习中文作业](https://github.com/datawhalechina/easy-rl/blob/master/docs/HW1.md) | | [HW1 起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw1) |
-| [第二十三章 离线强化学习](https://datawhalechina.github.io/easy-rl/#/chapter23/chapter23) | | | |
-| [第二十四章 离线强化学习算法](https://datawhalechina.github.io/easy-rl/#/chapter24/chapter24) | [HW5 离线强化学习中文作业](https://github.com/datawhalechina/easy-rl/blob/master/docs/HW5.md) | | [HW5 起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw5) |
-| [第二十五章 演员与评论员的训练方法](https://datawhalechina.github.io/easy-rl/#/chapter25/chapter25) | | | |
-| [第二十六章 强化学习中的探索](https://datawhalechina.github.io/easy-rl/#/chapter26/chapter26) | | | |
-| [第二十七章 变分推断](https://datawhalechina.github.io/easy-rl/#/chapter27/chapter27) | | | |
-| [第二十八章 强化学习中的变分推断与控制即推断](https://datawhalechina.github.io/easy-rl/#/chapter28/chapter28) | | | |
-| [第二十九章 最大熵强化学习与逆强化学习](https://datawhalechina.github.io/easy-rl/#/chapter29/chapter29) | | | |
-| [第三十章 强化学习理论](https://datawhalechina.github.io/easy-rl/#/chapter30/chapter30) | | | |
-| [第三十一章 从重要性采样到 PPO 裁剪](https://datawhalechina.github.io/easy-rl/#/chapter31/chapter31) | | | |
-| [第三十二章 策略改进、信赖域与自然策略梯度](https://datawhalechina.github.io/easy-rl/#/chapter32/chapter32) | | | |
+| [第二十三章 离线强化学习](https://datawhalechina.github.io/easy-rl/#/chapter23/chapter23) | [HW5 离线强化学习中文作业](https://github.com/datawhalechina/easy-rl/blob/master/docs/HW5.md) | | [HW5 起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw5) |
+| [第二十四章 演员与评论员的训练方法](https://datawhalechina.github.io/easy-rl/#/chapter24/chapter24) | | | |
+| [第二十五章 强化学习中的探索](https://datawhalechina.github.io/easy-rl/#/chapter25/chapter25) | | | |
+| [第二十六章 变分推断](https://datawhalechina.github.io/easy-rl/#/chapter26/chapter26) | | | |
+| [第二十七章 强化学习中的变分推断与控制即推断](https://datawhalechina.github.io/easy-rl/#/chapter27/chapter27) | | | |
+| [第二十八章 最大熵强化学习与逆强化学习](https://datawhalechina.github.io/easy-rl/#/chapter28/chapter28) | | | |
+| [第二十九章 强化学习理论](https://datawhalechina.github.io/easy-rl/#/chapter29/chapter29) | | | |
+| [第三十章 从重要性采样到 PPO 裁剪](https://datawhalechina.github.io/easy-rl/#/chapter30/chapter30) | | | |
+| [第三十一章 策略改进、信赖域与自然策略梯度](https://datawhalechina.github.io/easy-rl/#/chapter31/chapter31) | | | |
 | [ICLR'25 Oral 强化学习玩MineCraft](https://datawhalechina.github.io/easy-rl/#/chapter14/ls-imagine) |                                                              |                                                              |                                                              |
 | [视觉强化学习论文清单（Awesome Visual RL）](https://github.com/qiwang067/awesome-visual-rl) |                                                              |                                                              |                                                              |
 | [世界模型的本质](https://datawhalechina.github.io/easy-rl/#/chapter16/chapter16) |                                                              |                                                              |                                                              |
