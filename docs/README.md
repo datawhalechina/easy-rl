@@ -128,7 +128,7 @@ PDF版本是全书初稿，人民邮电出版社的编辑老师们对初稿进�
 
 ## 算法实战
 
-算法实战部分包括附书代码和JoyRL代码：
+如果刚开始使用 PyTorch，可以先读 [CS 285 PyTorch 中文教程（2023 年秋季）](https://github.com/datawhalechina/easy-rl/blob/master/notebooks/CS_285_Fa23_PyTorch_Tutorial.ipynb)，从张量和自动微分学起，再用专家数据训练一个高斯策略。[在 Colab 中运行](https://colab.research.google.com/github/datawhalechina/easy-rl/blob/master/notebooks/CS_285_Fa23_PyTorch_Tutorial.ipynb)
 
 * [蘑菇书附书代码](https://github.com/datawhalechina/easy-rl/tree/master/notebooks)
 * [JoyRL离线版](https://github.com/johnjim0816/rl-tutorials/tree/master/joyrl)
