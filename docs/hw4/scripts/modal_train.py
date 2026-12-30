@@ -20,7 +20,7 @@ volume = modal.Volume.from_name("hw4-llm-rl-volume", create_if_missing=True)
 
 
 def load_gitignore_patterns() -> list[str]:
-    """Translate .gitignore entries into Modal ignore globs."""
+    """将 .gitignore 中的条目转换为 Modal 用来排除文件的通配模式。"""
     if not modal.is_local():
         return []
 
@@ -49,8 +49,8 @@ def _to_volume_path(path_value: str) -> str:
         p_str = str(p)
         if p_str != VOLUME_PATH and not p_str.startswith(f"{VOLUME_PATH}/"):
             print(
-                f"[modal][warning] path '{p_str}' is outside '{VOLUME_PATH}'. "
-                "Files written there may not persist after the run."
+                f"[modal][warning] 路径 '{p_str}' 位于挂载目录 '{VOLUME_PATH}' 之外。"
+                "写入该路径的文件在运行结束后可能无法保留。"
             )
         return path_value
     return str(Path(VOLUME_PATH) / p)
@@ -67,7 +67,7 @@ def _rewrite_path_flag(
         if token == flag:
             found = True
             if i + 1 >= len(out):
-                raise ValueError(f"Missing value for {flag}")
+                raise ValueError(f"参数 {flag} 缺少对应的值。")
             out[i + 1] = _to_volume_path(out[i + 1])
             i += 2
             continue
@@ -84,7 +84,7 @@ def _rewrite_path_flag(
 
 def _normalize_modal_args(args: tuple[str, ...], *, is_eval: bool) -> list[str]:
     normalized = list(args)
-    # Keep checkpoint outputs/adapters on the mounted Modal volume (/vol).
+    # 将检查点和适配器保存在挂载的 Modal 存储卷（/vol）中。
     normalized = _rewrite_path_flag(
         normalized,
         "--output_dir",
@@ -106,10 +106,10 @@ def _normalize_bundle_args(args: tuple[str, ...]) -> list[str]:
 
 
 def _is_wandb_enabled_for_train_args(args: tuple[str, ...] | list[str]) -> bool:
-    # Mirror hw4.train argparse semantics:
-    # - default is enabled
-    # - --no-wandb_enabled disables
-    # - --wandb_enabled enables
+    # 与 hw4.train 的命令行参数规则保持一致。
+    # - 默认启用 WandB。
+    # - --no-wandb_enabled 关闭日志记录。
+    # - --wandb_enabled 开启日志记录。
     enabled = True
     for token in args:
         if token == "--no-wandb_enabled":
@@ -126,9 +126,9 @@ def _assert_wandb_credentials_available_if_needed(args: tuple[str, ...] | list[s
     has_api_key_env = bool(os.environ.get("WANDB_API_KEY"))
     if not has_netrc and not has_api_key_env:
         raise RuntimeError(
-            "W&B logging is enabled for training, but no credentials were found in the Modal container. "
-            "Run `uvx wandb login` locally (so ~/.netrc is copied), or export WANDB_API_KEY before modal run, "
-            "or pass `--no-wandb_enabled`."
+            "已启用 W&B 训练日志，但在 Modal 容器中未找到登录凭据。"
+            "可在本地执行 `uvx wandb login` 以便复制 ~/.netrc，或在 modal run 前设置 WANDB_API_KEY，"
+            "也可以传入 `--no-wandb_enabled` 关闭记录。"
         )
 
 
@@ -161,7 +161,7 @@ image = (
     .uv_sync(extras=["remote"])
 )
 
-# Ensure CUDA-enabled torch inside the remote image for H100 runs.
+# 在 H100 上运行时，确保远程镜像中的 PyTorch 支持 CUDA。
 image = image.run_commands(
     "uv pip install --system --index-url https://download.pytorch.org/whl/cu124 'torch>=2.5,<2.7'"
 )
@@ -243,11 +243,11 @@ def bundle_submission_remote(*args: str) -> None:
 
 @app.local_entrypoint()
 def main(*args: str) -> None:
-    """Default entrypoint: forward args to train_remote."""
+    """默认入口，将命令行参数转交给 train_remote。"""
     if _is_wandb_enabled_for_train_args(args) and not NETRC_PATH.is_file() and not os.environ.get("WANDB_API_KEY"):
         raise RuntimeError(
-            "W&B logging is enabled (default), but no credentials were detected locally. "
-            "Run `uvx wandb login` (creates ~/.netrc), or export WANDB_API_KEY before modal run, "
-            "or pass `--no-wandb_enabled`."
+            "默认启用 W&B 日志，但本地未检测到登录凭据。"
+            "可执行 `uvx wandb login` 创建 ~/.netrc，或在 modal run 前设置 WANDB_API_KEY，"
+            "也可以传入 `--no-wandb_enabled` 关闭记录。"
         )
     train_remote.remote(*args)

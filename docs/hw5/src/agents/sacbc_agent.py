@@ -40,14 +40,12 @@ class SACBCAgent(nn.Module):
         self.target_update_rate = target_update_rate
         self.alpha = alpha
 
-        self.target_entropy = -action_dim / 2  # Heuristic value (|A| / 2) from the SAC paper.
+        self.target_entropy = -action_dim / 2  # 按启发式规则，将目标熵设为动作维数的一半并取负号。
 
     def get_action(self, observation: np.ndarray):
-        """
-        Used for evaluation.
-        """
+        """评估时，根据当前观测选择动作。"""
         observation = ptu.from_numpy(np.asarray(observation))[None]
-        # Get the mode action from a tanh transformed distribution.
+        # 取基础分布的众数，再做 tanh 变换，得到评估动作。
         action = self.actor(observation).base_dist.base_dist.mode.tanh()
         return ptu.to_numpy(action[0])
 
@@ -60,10 +58,8 @@ class SACBCAgent(nn.Module):
         next_observations: torch.Tensor,
         dones: torch.Tensor,
     ) -> dict:
-        """
-        Update Q(s, a)
-        """
-        # TODO(student): Compute the Q loss
+        """更新动作价值函数 Q(s, a)。"""
+        # TODO(student): 计算 Q 函数的损失。
         q = ...
         loss = ...
 
@@ -84,10 +80,8 @@ class SACBCAgent(nn.Module):
         observations: torch.Tensor,
         actions: torch.Tensor,
     ):
-        """
-        Update the actor
-        """
-        # TODO(student): Compute the actor loss
+        """更新策略。"""
+        # TODO(student): 计算策略损失。
         q_loss = ...
 
         mses = ...
@@ -114,9 +108,7 @@ class SACBCAgent(nn.Module):
         self,
         observations: torch.Tensor,
     ):
-        """
-        Update the beta parameter using dual gradient descent.
-        """
+        """通过对偶梯度下降更新熵系数 beta。"""
         actor_dists = self.actor(observations)
         actor_actions = actor_dists.rsample()
         log_probs = actor_dists.log_prob(actor_actions)
@@ -155,5 +147,5 @@ class SACBCAgent(nn.Module):
         return metrics
 
     def update_target_critic(self) -> None:
-        # TODO(student): Update target_critic using Polyak averaging with self.target_update_rate
+        # TODO(student): 用 self.target_update_rate 作为更新率，通过 Polyak 平均更新 target_critic。
         ...

@@ -54,7 +54,7 @@ def make_truncated_normal(
     )
 
 
-# From https://github.com/pytorch/rl/blob/main/torchrl/modules/distributions/continuous.py
+# 实现参考 https://github.com/pytorch/rl/blob/main/torchrl/modules/distributions/continuous.py
 import math
 from numbers import Number
 
@@ -70,9 +70,9 @@ CONST_LOG_SQRT_2PI_E = 0.5 * math.log(2 * math.pi * math.e)
 
 
 class TruncatedStandardNormal(Distribution):
-    """Truncated Standard Normal distribution.
+    """截断标准正态分布。
 
-    Source: https://people.sc.fsu.edu/~jburkardt/presentations/truncated_normal.pdf
+    参考资料见 https://people.sc.fsu.edu/~jburkardt/presentations/truncated_normal.pdf
     """
 
     arg_constraints = {
@@ -92,7 +92,7 @@ class TruncatedStandardNormal(Distribution):
             batch_shape, validate_args=validate_args
         )
         if self.a.dtype != self.b.dtype:
-            raise ValueError("Truncation bounds types are different")
+            raise ValueError("截断区间上下界的数据类型不一致。")
         if any(
             (self.a >= self.b)
             .view(
@@ -100,7 +100,7 @@ class TruncatedStandardNormal(Distribution):
             )
             .tolist()
         ):
-            raise ValueError("Incorrect truncation range")
+            raise ValueError("截断区间无效，请检查上下界。")
         eps = self.eps
         self._dtype_min_gt_0 = eps
         self._dtype_max_lt_1 = 1 - eps
@@ -181,9 +181,9 @@ class TruncatedStandardNormal(Distribution):
 
 
 class TruncatedNormal(TruncatedStandardNormal):
-    """Truncated Normal distribution.
+    """截断正态分布。
 
-    https://people.sc.fsu.edu/~jburkardt/presentations/truncated_normal.pdf
+    参考资料见 https://people.sc.fsu.edu/~jburkardt/presentations/truncated_normal.pdf
     """
 
     has_rsample = True
@@ -213,7 +213,7 @@ class TruncatedNormal(TruncatedStandardNormal):
     def icdf(self, value):
         sample = self._from_std_rv(super().icdf(value))
 
-        # clamp data but keep gradients
+        # 将数值限制在指定范围内，同时保留梯度。
         sample_clip = torch.stack(
             [sample.detach(), self._non_std_a.detach().expand_as(sample)], 0
         ).max(0)[0]

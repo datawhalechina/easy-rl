@@ -11,7 +11,7 @@ from typing import Dict, Tuple, List
 
 
 class EpisodeMonitor(gymnasium.Wrapper):
-    """Environment wrapper to monitor episode statistics."""
+    """用于统计每个回合运行情况的环境包装器。"""
 
     def __init__(self, env, filter_regexes=None):
         super().__init__(env)
@@ -27,7 +27,7 @@ class EpisodeMonitor(gymnasium.Wrapper):
     def step(self, action):
         observation, reward, terminated, truncated, info = self.env.step(action)
 
-        # Remove keys that are not needed for logging.
+        # 删除不需要写入日志的键。
         for filter_regex in self.filter_regexes:
             for key in list(info.keys()):
                 if re.match(filter_regex, key) is not None:
@@ -60,13 +60,13 @@ class EpisodeMonitor(gymnasium.Wrapper):
 def sample_trajectory(
     env: gymnasium.Env, policy: Policy, max_length: int, render: bool = False
 ) -> Dict[str, np.ndarray]:
-    """Sample a rollout in the environment from a policy."""
+    """用给定策略在环境中采样一条轨迹。"""
     ob, info = env.reset()
     obs, acs, rewards, next_obs, terminals, image_obs = [], [], [], [], [], []
     steps = 0
 
     while True:
-        # render an image
+        # 渲染当前画面。
         if render:
             img = env.render().copy()
             image_obs.append(
@@ -79,16 +79,16 @@ def sample_trajectory(
         steps += 1
         rollout_done = done or steps > max_length
 
-        # record result of taking that action
+        # 记录执行动作后的结果。
         obs.append(ob)
         acs.append(ac)
         rewards.append(rew)
         next_obs.append(next_ob)
         terminals.append(rollout_done)
 
-        ob = next_ob  # jump to next timestep
+        ob = next_ob  # 进入下一个时间步。
 
-        # end the rollout if the rollout ended
+        # 回合结束时停止采样。
         if rollout_done:
             break
 
@@ -116,15 +116,15 @@ def sample_trajectories(
     max_length: int,
     render: bool = False,
 ) -> Tuple[List[Dict[str, np.ndarray]], int]:
-    """Collect rollouts using policy until we have collected min_timesteps_per_batch steps."""
+    """持续用策略采样轨迹，直到累计步数达到或超过 min_timesteps_per_batch。"""
     timesteps_this_batch = 0
     trajs = []
     while timesteps_this_batch < min_timesteps_per_batch:
-        # collect rollout
+        # 采样一条轨迹。
         traj = sample_trajectory(env, policy, max_length, render)
         trajs.append(traj)
 
-        # count steps
+        # 累加已采集的时间步数。
         timesteps_this_batch += len(traj["reward"])
     return trajs, timesteps_this_batch
 
@@ -132,10 +132,10 @@ def sample_trajectories(
 def sample_n_trajectories(
     env: gymnasium.Env, policy: Policy, ntraj: int, max_length: int, render: bool = False
 ):
-    """Collect ntraj rollouts."""
+    """采集 ntraj 条轨迹。"""
     trajs = []
     for _ in range(ntraj):
-        # collect rollout
+        # 采样一条轨迹。
         traj = sample_trajectory(env, policy, max_length, render)
         trajs.append(traj)
     return trajs

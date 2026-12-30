@@ -81,7 +81,7 @@ class HFSampler(Sampler):
                 mx = int(input_ids.max().item())
                 mn = int(input_ids.min().item())
                 if mn < 0 or mx >= vocab_size:
-                    raise RuntimeError(f"Prompt token ids out of range: min={mn}, max={mx}, vocab={vocab_size}")
+                    raise RuntimeError(f"提示中的词元编号越界，最小值为 {mn}，最大值为 {mx}，词表大小为 {vocab_size}。")
 
             sequences = policy_model.generate(
                 input_ids=input_ids,
@@ -105,9 +105,9 @@ class HFSampler(Sampler):
                 enable_grad=False,
             )
 
-            # Reference logprobs are computed from the base model by disabling adapters.
+            # 暂时禁用适配器，用基础模型计算参考策略的对数概率。
             if not hasattr(policy_model, "disable_adapter"):
-                raise RuntimeError("Policy model must support disable_adapter() for LoRA reference logprobs.")
+                raise RuntimeError("策略模型必须支持 disable_adapter()，以便关闭 LoRA 适配器并计算参考策略的对数概率。")
             with policy_model.disable_adapter():
                 ref_logp = compute_per_token_logprobs(
                     policy_model,

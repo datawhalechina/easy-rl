@@ -1,4 +1,4 @@
-"""Train and evaluate a Push-T imitation policy."""
+"""训练并评估 Push-T 模仿学习策略。"""
 
 from __future__ import annotations
 
@@ -27,33 +27,33 @@ LOGDIR_PREFIX = "exp"
 
 @dataclass
 class TrainConfig:
-    # The path to download the Push-T dataset to.
+    # Push-T 数据集的下载目录。
     data_dir: Path = Path("data")
 
-    # The policy type -- either MSE or flow.
+    # 策略类型可选 mse（均方误差）或 flow（流匹配）。
     policy_type: PolicyType = "mse"
-    # The number of denoising steps to use for the flow policy (has no effect for the MSE policy).
+    # 流匹配策略的去噪步数。该参数对 MSE 策略无效。
     flow_num_steps: int = 10
-    # The action chunk size.
+    # 每个动作块包含的动作数。
     chunk_size: int = 8
 
     batch_size: int = 128
     lr: float = 3e-4
     weight_decay: float = 0.0
     hidden_dims: tuple[int, ...] = (256, 256, 256)
-    # The number of epochs to train for.
+    # 训练轮数，每轮遍历一次数据集。
     num_epochs: int = 400
-    # How often to run evaluation, measured in training steps.
+    # 每隔多少个训练步评估一次策略。
     eval_interval: int = 10_000
     num_video_episodes: int = 5
     video_size: tuple[int, int] = (256, 256)
-    # How often to log training metrics, measured in training steps.
+    # 每隔多少个训练步记录一次训练指标。
     log_interval: int = 100
-    # Random seed.
+    # 随机种子。
     seed: int = 42
-    # WandB project name.
+    # WandB 项目名称。
     wandb_project: str = "hw1-imitation"
-    # Experiment name suffix for logging and WandB.
+    # 实验名称后缀，用于本地日志和 WandB。
     exp_name: str | None = None
 
 
@@ -61,7 +61,7 @@ def parse_train_config(
     args: list[str] | None = None,
     *,
     defaults: TrainConfig | None = None,
-    description: str = "Train a Push-T MLP policy.",
+    description: str = "训练基于多层感知机的 Push-T 策略。",
 ) -> TrainConfig:
     defaults = defaults or TrainConfig()
     return tyro.cli(
@@ -89,7 +89,7 @@ def config_to_dict(config: TrainConfig) -> dict[str, Any]:
 def run_training(config: TrainConfig) -> None:
     set_seed(config.seed)
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
-    print(f"Using device: {device}")
+    print(f"当前训练设备为 {device}。")
 
     zarr_path = download_pusht(config.data_dir)
     states, actions, episode_ends = load_pusht_zarr(zarr_path)
@@ -127,7 +127,7 @@ def run_training(config: TrainConfig) -> None:
     )
     logger = Logger(log_dir)
 
-    ### TODO: PUT YOUR MAIN TRAINING LOOP HERE ###
+    ### TODO: 在这里编写主训练循环。 ###
 
     logger.dump_for_grading()
 

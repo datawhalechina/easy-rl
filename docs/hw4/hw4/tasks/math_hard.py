@@ -27,7 +27,7 @@ def _parse_level(level_text: Any) -> Optional[int]:
 
 
 class MathHardTask(Task):
-    """Hard MATH subset (default: level-5) with deterministic reduced test-subset eval."""
+    """使用 MATH 难题子集（默认难度为 5）训练，并在固定的小规模测试子集上评估。"""
 
     name = "math_hard"
 
@@ -69,12 +69,12 @@ class MathHardTask(Task):
         )
         if len(train_rows_all) < 3:
             raise RuntimeError(
-                "math_hard had too few usable training rows after filtering. "
-                f"usable_train_rows={len(train_rows_all)} levels={self.levels} "
-                f"dataset_source={dataset_source_id}"
+                "筛选后，math_hard 可用的训练样本太少。"
+                f"可用样本数为 {len(train_rows_all)}，难度级别为 {self.levels}，"
+                f"数据来源为 {dataset_source_id}。"
             )
         if test_split_ds is None:
-            # Fallback only if the dataset unexpectedly has no explicit test split.
+            # 只有数据集意外缺少独立测试集时，才从训练数据中划分测试集。
             holdout_rng = random.Random(seed + 22222)
             holdout_rng.shuffle(train_rows_all)
             n_test_holdout = max(64, int(0.1 * len(train_rows_all)))
@@ -91,17 +91,17 @@ class MathHardTask(Task):
             )
         if len(train_rows) < 2:
             raise RuntimeError(
-                "math_hard training rows became too small after constructing held-out test set. "
-                f"usable_train_rows={len(train_rows)} dataset_source={dataset_source_id}"
+                "划出独立测试集后，math_hard 剩余训练样本太少。"
+                f"可用样本数为 {len(train_rows)}，数据来源为 {dataset_source_id}。"
             )
 
         self.train_rows = list(train_rows)
         if not self.train_rows:
-            raise RuntimeError("math_hard train_rows is empty after filtering.")
+            raise RuntimeError("筛选后，math_hard 的 train_rows 为空。")
         self.test_rows = test_rows
         self.test_eval_subset_rows = list(self.test_rows[: min(self.eval_subset_size, len(self.test_rows))])
         if not self.test_eval_subset_rows:
-            raise RuntimeError("math_hard deterministic test-eval subset is empty after filtering.")
+            raise RuntimeError("筛选后，math_hard 用于评估的固定测试子集为空。")
 
         self.dataset_train_split_name = train_split_name
         self.dataset_test_split_name = test_split_name
@@ -125,12 +125,12 @@ class MathHardTask(Task):
         except Exception as e:
             msg = str(e)
             if "Config name is missing" not in msg and "BuilderConfig" not in msg:
-                raise RuntimeError(f"Failed to load dataset_id={dataset_id}: {type(e).__name__}: {e}") from e
+                raise RuntimeError(f"加载数据集 {dataset_id} 失败，异常为 {type(e).__name__}: {e}") from e
             try:
                 cfgs = list(get_dataset_config_names(dataset_id))
             except Exception as e_cfg:
                 raise RuntimeError(
-                    f"Failed to load dataset_id={dataset_id}. Config lookup error: {type(e_cfg).__name__}: {e_cfg}"
+                    f"加载数据集 {dataset_id} 失败。查询配置时出现异常 {type(e_cfg).__name__}: {e_cfg}"
                 ) from e_cfg
             for cfg in cfgs:
                 try:
@@ -138,7 +138,7 @@ class MathHardTask(Task):
                 except Exception:
                     continue
             raise RuntimeError(
-                f"Failed to load dataset_id={dataset_id}. Dataset requires config and none worked from {cfgs}."
+                f"加载数据集 {dataset_id} 失败。该数据集要求指定配置，尝试的配置 {cfgs} 均不可用。"
             )
 
     @staticmethod
@@ -147,7 +147,7 @@ class MathHardTask(Task):
             return split_train, ds, split_test, None
         split_names = list(ds.keys())
         if not split_names:
-            raise RuntimeError("Loaded dataset has no splits.")
+            raise RuntimeError("加载的数据集没有任何数据划分。")
 
         train_name = split_train if split_train in ds else None
         if train_name is None:
@@ -220,7 +220,7 @@ class MathHardTask(Task):
 
     def sample_train_batch(self, batch_size: int) -> List[TaskExample]:
         if not self.train_rows:
-            raise RuntimeError("math_hard training split is empty after filtering.")
+            raise RuntimeError("筛选后，math_hard 训练集为空。")
         out: List[TaskExample] = []
         for _ in range(batch_size):
             row = self.train_rows[self.rng.randrange(len(self.train_rows))]
@@ -316,7 +316,7 @@ class MathHardTask(Task):
             return self.test_eval_subset_rows
         if split in ("test_full", "full_test"):
             return self.test_rows
-        raise ValueError(f"Unsupported split for math_hard.evaluate: {split}")
+        raise ValueError(f"math_hard.evaluate 不支持数据划分 {split}。")
 
     def evaluate(
         self,
@@ -328,10 +328,10 @@ class MathHardTask(Task):
         eval_batch_size: int = 1,
     ) -> Dict[str, float]:
         if eval_batch_size <= 0:
-            raise ValueError(f"eval_batch_size must be >= 1, got {eval_batch_size}")
+            raise ValueError(f"eval_batch_size 必须大于或等于 1，当前值为 {eval_batch_size}。")
         pool = self._get_eval_pool(split)
         if not pool:
-            raise RuntimeError(f"math_hard {split} split is empty after filtering.")
+            raise RuntimeError(f"筛选后，math_hard 的 {split} 子集为空。")
         n = len(pool) if limit is None else min(limit, len(pool))
 
         exact = 0
@@ -372,9 +372,9 @@ class MathHardTask(Task):
                 completions = generate_batch_fn(messages_batch, max_new_tokens=max_new_tokens)
                 if completions is None or len(completions) != len(batch_rows):
                     raise RuntimeError(
-                        "generate_batch_fn must return one completion per prompt. "
-                        f"got={0 if completions is None else len(completions)} "
-                        f"expected={len(batch_rows)}"
+                        "generate_batch_fn 必须为每个提示返回一条回答。"
+                        f"实际得到 {0 if completions is None else len(completions)} 条，"
+                        f"应为 {len(batch_rows)} 条。"
                     )
                 for row, completion in zip(batch_rows, completions):
                     _accumulate_metrics(row, completion)

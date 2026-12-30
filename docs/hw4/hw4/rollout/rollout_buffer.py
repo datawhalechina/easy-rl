@@ -10,13 +10,13 @@ import torch
 class RolloutBatch:
     input_ids: torch.Tensor          # [N, L]
     attention_mask: torch.Tensor     # [N, L]
-    completion_mask: torch.Tensor    # [N, L-1] float
+    completion_mask: torch.Tensor    # [N, L-1] 浮点型
     old_logprobs: torch.Tensor       # [N, L-1]
     ref_logprobs: torch.Tensor       # [N, L-1]
     rewards: torch.Tensor            # [N]
     advantages: torch.Tensor         # [N]
 
-    # Optional debug
+    # 可选的调试信息
     task_names: Optional[list] = None
     completion_texts: Optional[list] = None
 
@@ -41,12 +41,12 @@ def iter_minibatches(
     generator: Optional[torch.Generator] = None,
     device: Optional[torch.device] = None,
 ) -> Iterator[RolloutBatch]:
-    # TODO(student): yield RolloutBatch minibatches of size minibatch_size.
-    # Requirements:
-    # - Let N = batch.input_ids.shape[0] be the number of sampled completions.
-    # - If shuffle=True, permute indices with torch.randperm using the provided generator.
-    # - Otherwise iterate in the original order 0, 1, ..., N-1.
-    # - Slice ALL tensor fields consistently with the same minibatch indices.
-    # - Keep task_names / completion_texts aligned with the same indices when present.
-    # - If device is not None, move the minibatch to that device before yielding.
-    raise NotImplementedError("student TODO: iter_minibatches")
+    # TODO(student): 每次生成一个大小为 minibatch_size 的 RolloutBatch 小批量。
+    #
+    # - N = batch.input_ids.shape[0] 表示采样得到的回答总数。
+    # - 当 shuffle=True 时，使用传入的 generator 调用 torch.randperm 打乱索引。
+    # - 否则按原顺序 0, 1, ..., N-1 遍历。
+    # - 所有张量字段必须用同一组小批量索引切片。
+    # - 如果包含 task_names 和 completion_texts，也要按相同的索引取值，保证一一对应。
+    # - 若 device 不为 None，在 yield 之前将小批量移到该设备。
+    raise NotImplementedError("TODO: 请实现 iter_minibatches，按小批量返回采样数据。")

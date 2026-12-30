@@ -12,7 +12,7 @@ def set_seed(seed: int, deterministic: bool = False) -> None:
     torch.manual_seed(seed)
     torch.cuda.manual_seed_all(seed)
 
-    # Some determinism knobs (can reduce performance).
+    # 这些设置有助于复现实验，但可能降低运行速度。
     if deterministic:
         torch.backends.cudnn.deterministic = True
         torch.backends.cudnn.benchmark = False
@@ -21,6 +21,6 @@ def set_seed(seed: int, deterministic: bool = False) -> None:
     else:
         torch.backends.cudnn.benchmark = True
 
-    # Speed on Ampere/Hopper
+    # 在 Ampere 或 Hopper 架构的 GPU 上加速计算。
     torch.backends.cuda.matmul.allow_tf32 = True
     torch.backends.cudnn.allow_tf32 = True

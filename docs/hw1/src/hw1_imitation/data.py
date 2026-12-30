@@ -1,4 +1,4 @@
-"""Dataset utilities for Push-T."""
+"""读取 Push-T 数据并构造训练样本。"""
 
 from __future__ import annotations
 
@@ -18,7 +18,7 @@ ZARR_RELATIVE_PATH = Path("pusht") / "pusht_cchi_v7_replay.zarr"
 
 @dataclass(frozen=True)
 class Normalizer:
-    """Feature-wise normalizer for states and actions."""
+    """对状态和动作的各个维度分别做归一化。"""
 
     state_mean: np.ndarray
     state_std: np.ndarray
@@ -48,10 +48,7 @@ class Normalizer:
 
 
 def download_pusht(dataset_dir: Path) -> Path:
-    """Download and extract the Push-T dataset if needed.
-
-    Returns the path to the extracted Zarr dataset.
-    """
+    """按需下载并解压 Push-T 数据集，返回解压后的 Zarr 数据集路径。"""
 
     dataset_dir.mkdir(parents=True, exist_ok=True)
     zarr_path = dataset_dir / ZARR_RELATIVE_PATH
@@ -88,7 +85,7 @@ def build_valid_indices(episode_ends: np.ndarray, chunk_size: int) -> np.ndarray
 
 
 class PushtChunkDataset(Dataset):
-    """Dataset of (state, action_chunk) pairs using a sliding window."""
+    """用滑动窗口构造（状态，动作块）样本对。"""
 
     def __init__(
         self,

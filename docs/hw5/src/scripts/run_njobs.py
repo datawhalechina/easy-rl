@@ -9,7 +9,7 @@ from scripts.run import setup_arguments, main
 def _worker(job_str: str):
     job_args_list = shlex.split(job_str)
     assert job_args_list[0] == 'JOB'
-    del job_args_list[0]  # Delete the dummy "JOB" prefix
+    del job_args_list[0]  # 移除用于分隔任务的占位前缀 "JOB"。
     print(job_args_list)
     job_args = setup_arguments(args=job_args_list)
     volume = modal.Volume.from_name("hw5-offline-rl-volume", create_if_missing=True)

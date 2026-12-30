@@ -16,7 +16,7 @@ from PIL import Image, ImageEnhance
 
 
 class Logger:
-    """Logger for logging metrics."""
+    """记录训练和评估指标。"""
 
     def __init__(self, path):
         self.path = path
@@ -94,7 +94,7 @@ def remove_functions(obj):
 
 
 def dump_log(agent: nn.Module, train_logger: Logger, eval_logger: Logger, config: dict, save_dir: str):
-    """Dump the log to a pkl file."""
+    """将日志保存到 pkl 文件。"""
     cur_time = datetime.now().strftime('%Y%m%d_%H%M%S')
     config = remove_functions(config)
 
@@ -117,7 +117,7 @@ def dump_log(agent: nn.Module, train_logger: Logger, eval_logger: Logger, config
 
 
 def get_flag_dict():
-    """Return the dictionary of flags."""
+    """返回由命令行参数组成的字典。"""
     flag_dict = {k: getattr(flags.FLAGS, k) for k in flags.FLAGS if '.' not in k}
     for k in flag_dict:
         if isinstance(flag_dict[k], ml_collections.ConfigDict):
@@ -135,7 +135,7 @@ def setup_wandb(
     mode='online',
     config=None,
 ):
-    """Set up Weights & Biases for logging."""
+    """配置 Weights & Biases 以记录实验日志。"""
     wandb_output_dir = tempfile.mkdtemp()
     tags = [group] if group is not None else None
 
@@ -163,14 +163,14 @@ def setup_wandb(
 
 
 def reshape_video(v, n_cols=None):
-    """Helper function to reshape videos."""
+    """调整视频张量的形状，将多段视频拼成网格。"""
     if v.ndim == 4:
         v = v[None,]
 
     _, t, h, w, c = v.shape
 
     if n_cols is None:
-        # Set n_cols to the square root of the number of videos.
+        # 默认列数为视频总数的平方根向上取整。
         n_cols = np.ceil(np.sqrt(v.shape[0])).astype(int)
     if v.shape[0] % n_cols != 0:
         len_addition = n_cols - v.shape[0] % n_cols
@@ -185,20 +185,19 @@ def reshape_video(v, n_cols=None):
 
 
 def get_wandb_video(renders=None, n_cols=None, fps=15):
-    """Return a Weights & Biases video.
+    """将多段视频按指定列数拼成一个网格，返回 Weights & Biases 视频对象。
 
-    It takes a list of videos and reshapes them into a single video with the specified number of columns.
-
-    Args:
-        renders: List of videos. Each video should be a numpy array of shape (t, h, w, c).
-        n_cols: Number of columns for the reshaped video. If None, it is set to the square root of the number of videos.
+    参数
+        renders: 视频列表。每段视频是形状为 (t, h, w, c) 的 NumPy 数组。
+        n_cols: 网格列数。若为 None，则取视频总数的平方根并向上取整。
+        fps: 输出视频的帧率。
     """
-    # Pad videos to the same length.
+    # 将所有视频补齐到相同的帧数。
     max_length = max([len(render) for render in renders])
     for i, render in enumerate(renders):
         assert render.dtype == np.uint8
 
-        # Decrease brightness of the padded frames.
+        # 降低用于补齐的末帧亮度，方便辨认补齐的部分。
         final_frame = render[-1]
         final_image = Image.fromarray(final_frame)
         enhancer = ImageEnhance.Brightness(final_image)
@@ -208,7 +207,7 @@ def get_wandb_video(renders=None, n_cols=None, fps=15):
         pad = np.repeat(final_frame[np.newaxis, ...], max_length - len(render), axis=0)
         renders[i] = np.concatenate([render, pad], axis=0)
 
-        # Add borders.
+        # 为每段视频添加边框。
         renders[i] = np.pad(renders[i], ((0, 0), (1, 1), (1, 1), (0, 0)), mode='constant', constant_values=0)
     renders = np.array(renders)  # (n, t, h, w, c)
 

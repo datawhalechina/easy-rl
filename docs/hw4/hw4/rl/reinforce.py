@@ -17,7 +17,7 @@ from hw4.utils.torch_utils import clip_grad_norm_
 
 
 class Reinforce(RLAlgorithm):
-    """Single-pass on-policy REINFORCE with group-normalized advantages."""
+    """使用组内归一化优势，只用每条样本做一遍同策略 REINFORCE 更新。"""
 
     name = "reinforce"
 
@@ -60,34 +60,31 @@ class Reinforce(RLAlgorithm):
                 skipped_empty += 1
                 continue
 
-            # TODO(student): compute the REINFORCE minibatch quantities used by the
-            # loss / logging code below.
+            # TODO(student): 计算下方损失函数和日志记录需要的 REINFORCE 小批量统计量。
             #
-            # Shapes:
-            # - mb.input_ids and mb.attention_mask: [B_mb, L]
-            # - new_logp, mb.ref_logprobs, mask: [B_mb, L-1]
-            # - adv: [B_mb]
+            # 各张量的形状如下。
+            # - mb.input_ids、mb.attention_mask 为 [B_mb, L]。
+            # - new_logp、mb.ref_logprobs、mask 为 [B_mb, L-1]。
+            # - adv 为 [B_mb]，每条回答对应一个优势值。
             #
-            # The rollout already cached mb.ref_logprobs under the frozen reference.
-            # REINFORCE here does not use mb.old_logprobs, so you only need to
-            # recompute new_logp with the current trainable policy model.
+            # 采样时已缓存冻结参考策略的 mb.ref_logprobs。这里的 REINFORCE
+            # 不使用 mb.old_logprobs，只需用当前可训练的策略重新计算 new_logp。
             #
-            # This implementation is single-pass on-policy REINFORCE: there is no
-            # ppo_epochs loop here, but minibatch_size and grad_accum_steps still
-            # matter because a single rollout batch may be split across multiple
-            # optimizer updates / accumulation steps.
+            # 这份同策略 REINFORCE 实现只遍历一遍采样数据，没有 ppo_epochs 循环。
+            # 仍然要留意 minibatch_size 和 grad_accum_steps。一个采样批次可能会拆成
+            # 多个小批量，分多次累积梯度或执行多次优化器更新。
             #
-            # Suggested order:
+            # 建议按以下顺序计算。
             # 1. new_logp = compute_per_token_logprobs(model, mb.input_ids, mb.attention_mask)
-            # 2. Average completion-token log-probs within each sampled completion:
+            # 2. 在每条回答内部，对有效回答词元的对数概率求平均。
             #      seq_logp_i = sum_t mask_{i,t} * logp_{i,t} / (sum_t mask_{i,t} + eps)
-            #    The helper masked_mean_per_row(...) imported above is useful here.
-            # 3. Form the sequence-level REINFORCE objective:
+            #    可直接使用上面导入的 masked_mean_per_row(...)。
+            # 3. 构造序列级的 REINFORCE 目标。
             #      pg_loss = - mean_i (A_i * seq_logp_i)
             # 4. kl = approx_kl_from_logprobs(new_logp, mb.ref_logprobs, mask)
-            # 5. entropy = -masked_mean(new_logp, mask) for LOGGING ONLY
-            #    (do not add an entropy term to the loss)
-            raise NotImplementedError("student TODO: Reinforce.update minibatch computations")
+            # 5. entropy = -masked_mean(new_logp, mask)
+            #    该值只用于日志，损失中不要加入熵项。
+            raise NotImplementedError("TODO: 请补全 Reinforce.update 中的小批量计算。")
 
             loss = (pg_loss + cfg.kl_coef * kl) / max(1, grad_accum_steps)
             if not torch.isfinite(loss):

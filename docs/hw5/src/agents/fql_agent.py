@@ -45,23 +45,19 @@ class FQLAgent(nn.Module):
         self.alpha = alpha
 
     def get_action(self, observation: np.ndarray):
-        """
-        Used for evaluation.
-        """
+        """评估时，根据当前观测生成动作。"""
         observation = ptu.from_numpy(np.asarray(observation))[None]
-        # TODO(student): Compute the action for evaluation
-        # Hint: Unlike SAC+BC and IQL, the evaluation action is *sampled* (i.e., not the mode or mean) from the policy
+        # TODO(student): 计算评估时使用的动作。
+        # 提示：SAC+BC 和 IQL 在评估时取确定性动作。FQL 应从策略中采样，不能直接取众数或均值。
         action = ...
         action = torch.clamp(action, -1, 1)
         return ptu.to_numpy(action)[0]
 
     @torch.compile
     def get_bc_action(self, observation: torch.Tensor, noise: torch.Tensor):
-        """
-        Used for training.
-        """
-        # TODO(student): Compute the BC flow action using the Euler method for `self.flow_steps` steps
-        # Hint: This function should *only* be used in `update_onestep_actor`
+        """训练时，用行为克隆流策略生成动作。"""
+        # TODO(student): 用欧拉法积分 `self.flow_steps` 步，计算行为克隆流策略的动作。
+        # 提示：此函数只应在 `update_onestep_actor` 中调用。
         action = ...
         action = torch.clamp(action, -1, 1)
         return action
@@ -75,12 +71,10 @@ class FQLAgent(nn.Module):
         next_observations: torch.Tensor,
         dones: torch.Tensor,
     ) -> dict:
-        """
-        Update Q(s, a)
-        """
-        # TODO(student): Compute the Q loss
-        # Hint: Use the one-step actor to compute next actions
-        # Hint: Remember to clamp the actions to be in [-1, 1] when feeding them to the critic!
+        """更新动作价值函数 Q(s, a)。"""
+        # TODO(student): 计算 Q 函数的损失。
+        # 提示：用单步策略生成下一动作。
+        # 提示：把动作送入评论员网络之前，记得将其裁剪到 [-1, 1]。
         q = ...
         loss = ...
 
@@ -101,10 +95,8 @@ class FQLAgent(nn.Module):
         observations: torch.Tensor,
         actions: torch.Tensor,
     ):
-        """
-        Update the BC actor
-        """
-        # TODO(student): Compute the BC flow loss
+        """更新行为克隆流策略。"""
+        # TODO(student): 计算行为克隆流策略的流匹配损失。
         loss = ...
 
         self.bc_actor_optimizer.zero_grad()
@@ -121,20 +113,18 @@ class FQLAgent(nn.Module):
         observations: torch.Tensor,
         actions: torch.Tensor,
     ):
-        """
-        Update the one-step actor
-        """
-        # TODO(student): Compute the one-step actor loss
-        # Hint: Do *not* clip the one-step actor actions when computing the distillation loss
+        """更新单步策略。"""
+        # TODO(student): 计算单步策略的损失。
+        # 提示：计算蒸馏损失时，保留单步策略的原始动作，不要裁剪。
         distill_loss = ...
 
-        # Hint: *Do* clip the one-step actor actions when feeding them to the critic
+        # 提示：把单步策略的动作送入评论员网络之前，务必先裁剪。
         q_loss = ...
 
-        # Total loss.
+        # 合并蒸馏损失和 Q 值对应的损失。
         loss = distill_loss + q_loss
 
-        # Additional metrics for logging.
+        # 额外记录到日志中的指标。
         mse = ...
 
         self.onestep_actor_optimizer.zero_grad()
@@ -171,5 +161,5 @@ class FQLAgent(nn.Module):
         return metrics
 
     def update_target_critic(self) -> None:
-        # TODO(student): Update target_critic using Polyak averaging with self.target_update_rate
+        # TODO(student): 用 self.target_update_rate 作为更新率，通过 Polyak 平均更新 target_critic。
         ...

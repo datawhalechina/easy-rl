@@ -1,8 +1,24 @@
-# HW 4: LLM RL
+# 组相对策略优化（GRPO）实战 · 起始代码
 
-This repository is set up to run on Modal by default via `scripts/modal_train.py`. The default Modal GPU is an `H100`.
+[在线阅读实战](https://datawhalechina.github.io/easy-rl/#/GRPO) · [查看仓库内的题目](../GRPO.md)
 
-## Quickstart
+这套代码用 LoRA 微调大语言模型，比较 GR-REINFORCE 与 GRPO 在格式化复制和高难度数学题上的表现。默认由 [scripts/modal_train.py](scripts/modal_train.py) 在 Modal 上启动训练，使用一张 H100 GPU。
+
+## 从哪里开始
+
+按下表顺序查找 `TODO(student)`。模型收到的英文提示、回答格式、任务标识和日志字段与课程原版一致。
+
+| 文件 | 需要完成的部分 |
+| --- | --- |
+| [models/logprobs.py](hw4/models/logprobs.py) | 对齐预测位置与目标词元，构造回答掩码，估计 KL 散度。 |
+| [rollout/rollout_buffer.py](hw4/rollout/rollout_buffer.py) | 将采样结果划分为小批量，确保各字段使用同一组索引。 |
+| [train.py](hw4/train.py) | 计算同一提示下的组相对优势，并按配置决定是否对整个批次做标准化。 |
+| [rl/reinforce.py](hw4/rl/reinforce.py) | 实现单遍同策略更新所需的小批量计算。 |
+| [rl/grpo.py](hw4/rl/grpo.py) | 实现逐词元概率比、裁剪目标和日志指标的计算。 |
+
+## 配置环境
+
+在本仓库的 `docs/hw4/` 目录下执行下面的配置和训练命令。项目使用 Python 3.12，远程镜像会安装训练依赖。
 
 ```bash
 uv sync
@@ -10,11 +26,13 @@ uv run modal token new
 uvx wandb login
 ```
 
-All training commands below are intended to be run from the repository root.
+第一条命令同步本地环境，后两条分别用于登录 Modal 和 WandB。训练命令中的 `--detach` 让任务在后台运行。请保留 `scripts/modal_train.py` 后单独的 `--`，其后的参数会传给训练脚本。
 
-## Required Runs
+## 四组必做实验
 
-### Format Copy + GRPO
+建议先用 [格式化复制任务](hw4/tasks/format_copy.py) 检查采样、格式奖励和策略更新，再运行 [数学任务](hw4/tasks/math_hard.py)。以下命令沿用课程配置。运行前先补全对应的 `TODO`。
+
+### 1. 格式化复制与 GRPO
 
 ```bash
 uv run modal run --detach scripts/modal_train.py -- \
@@ -44,7 +62,7 @@ uv run modal run --detach scripts/modal_train.py -- \
   --warmup_steps 10
 ```
 
-### Format Copy + REINFORCE
+### 2. 格式化复制与 GR-REINFORCE
 
 ```bash
 uv run modal run --detach scripts/modal_train.py -- \
@@ -72,7 +90,7 @@ uv run modal run --detach scripts/modal_train.py -- \
   --warmup_steps 10
 ```
 
-### Math Hard + REINFORCE
+### 3. 高难度数学题与 GR-REINFORCE
 
 ```bash
 uv run modal run --detach scripts/modal_train.py -- \
@@ -103,7 +121,7 @@ uv run modal run --detach scripts/modal_train.py -- \
   --save_interval 100
 ```
 
-### Math Hard + GRPO
+### 4. 高难度数学题与 GRPO
 
 ```bash
 uv run modal run --detach scripts/modal_train.py -- \
@@ -136,9 +154,11 @@ uv run modal run --detach scripts/modal_train.py -- \
   --save_interval 100
 ```
 
-## Build the Gradescope Bundle
+## 生成 Gradescope 提交材料
 
-Pass `--run_dir` once for each completed run you want to include. You can build and submit a partial bundle before all four required runs are finished; missing runs will simply show up as missing / zero-credit on Gradescope until you add them later.
+用 [打包脚本](hw4/gradescope_bundle.py) 汇总实验配置、指标和检查点元数据。每纳入一次已完成的实验，就传入一次 `--run_dir`。可以先打包部分结果，删去尚未完成的实验所对应的参数。缺少的必做实验暂不评分或记为零分，后续可补交。
+
+下面的命令包含四次实验。`--overwrite` 会覆盖同名的输出目录和压缩包。
 
 ```bash
 uv run modal run scripts/modal_train.py::bundle_submission_remote -- \
@@ -150,17 +170,19 @@ uv run modal run scripts/modal_train.py::bundle_submission_remote -- \
   --overwrite
 ```
 
+将生成的压缩包从 Modal 存储卷下载到本地。
+
 ```bash
 uv run modal volume get hw4-llm-rl-volume /submissions/hw4_gradescope_submission.zip .
 ```
 
-## Package for Gradescope
+## 打包提交
 
-1. Unzip `hw4_gradescope_submission.zip`.
-2. Put your homework repo folder `hw4/` and the unzipped `hw4_gradescope_submission/` folder side by side in the same parent directory.
-3. Zip those two folders together directly, with no outer wrapper directory.
+1. 解压 `hw4_gradescope_submission.zip`。
+2. 将包含本项目源码的外层 `hw4/` 目录与解压得到的 `hw4_gradescope_submission/` 目录放在同一父目录下。
+3. 直接压缩这两个目录，确保压缩包内没有多余的外层目录。
 
-The uploaded zip should look like this at the top level:
+上传的压缩包顶层结构应如下所示。
 
 ```text
 hw4_submission.zip
@@ -170,9 +192,11 @@ hw4_submission.zip
     ...
 ```
 
-If your current working directory is the parent directory containing both folders, one convenient command is:
+在包含这两个目录的父目录中运行以下命令。
 
 ```bash
 zip -r hw4_submission.zip hw4 hw4_gradescope_submission \
   -x "hw4/.venv/*" "hw4/.git/*" "hw4/**/__pycache__/*" "*.pyc" ".DS_Store"
 ```
+
+代码来自伯克利 CS 185/285 课程，保留[原始 MIT 许可证](LICENSE)。

@@ -15,7 +15,7 @@ volume = modal.Volume.from_name("hw1-imitation-volume", create_if_missing=True)
 
 
 def load_gitignore_patterns() -> list[str]:
-    """Translate .gitignore entries into Modal ignore globs."""
+    """将 .gitignore 中的条目转换为 Modal 用来排除文件的通配模式。"""
 
     if not modal.is_local():
         return []
@@ -39,7 +39,7 @@ def load_gitignore_patterns() -> list[str]:
     return patterns
 
 
-# Build a container image with the project's dependencies using uv.
+# 用 uv 安装项目依赖，构建容器镜像。
 image = modal.Image.debian_slim().apt_install("libgl1", "libglib2.0-0").uv_sync()
 if NETRC_PATH.is_file():
     image = image.add_local_file(
@@ -74,7 +74,7 @@ def train_remote(*args: str) -> None:
     config = parse_train_config(
         list(args),
         defaults=defaults,
-        description="Train on Modal.",
+        description="在 Modal 上训练 Push-T 策略。",
     )
     run_training(config)
     volume.commit()

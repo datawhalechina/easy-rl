@@ -102,12 +102,12 @@ def run_training_loop(
     args: argparse.Namespace,
     checkpoint_callback: Optional[Callable[[], None]] = None,
 ):
-    # Set random seeds
+    # 设置随机种子。
     np.random.seed(args.seed)
     torch.manual_seed(args.seed)
     ptu.init_gpu(use_gpu=not args.no_gpu, gpu_id=args.which_gpu)
 
-    # Make the gymnasium environment
+    # 创建 Gymnasium 环境。
     env, dataset = config["make_env_and_dataset"]()
 
     example_batch = dataset.sample(1)
@@ -127,7 +127,7 @@ def run_training_loop(
     step_iterator = range(start_step, config["training_steps"] + 1)
     if start_step > 0:
         remaining_steps = config["training_steps"] - start_step + 1
-        print(f"Resuming from step {start_step} with {remaining_steps} steps remaining.")
+        print(f"从第 {start_step} 步恢复训练，还剩 {remaining_steps} 步。")
     progress_bar = tqdm.tqdm(
         step_iterator,
         total=config["training_steps"] + 1,
@@ -136,7 +136,7 @@ def run_training_loop(
     )
 
     for step in progress_bar:
-        # Train with offline RL
+        # 使用离线强化学习算法训练。
         batch = dataset.sample(config["batch_size"])
 
         batch = {
@@ -156,7 +156,7 @@ def run_training_loop(
             train_logger.log(metrics, step=step)
 
         if step % args.eval_interval == 0:
-            # Evaluate
+            # 评估策略。
             trajectories = utils.sample_n_trajectories(
                 env,
                 agent,
@@ -199,15 +199,15 @@ def setup_arguments(args=None):
     parser.add_argument("--run_group", type=str, default='Debug')
     parser.add_argument("--no_gpu", action="store_true")
     parser.add_argument("--which_gpu", default=0)
-    parser.add_argument("--training_steps", type=int, default=1000000)  # Should be less than or equal to 1M to pass autograder
+    parser.add_argument("--training_steps", type=int, default=1000000)  # 为满足自动评分要求，训练步数不得超过 100 万。
     parser.add_argument("--log_interval", type=int, default=10000)
     parser.add_argument("--eval_interval", type=int, default=100000)
-    parser.add_argument("--num_eval_trajectories", type=int, default=25)  # Should be greater than or equal to 20 to pass autograder
+    parser.add_argument("--num_eval_trajectories", type=int, default=25)  # 为满足自动评分要求，评估回合数不得少于 20。
 
     parser.add_argument("--expectile", type=float, default=None)
     parser.add_argument("--alpha", type=float, default=None)
 
-    # For njobs mode (optional)
+    # 并行运行多个任务时使用的可选参数。
     parser.add_argument("--njobs", type=int, default=None)
     parser.add_argument("job_specs", nargs="*")
 
@@ -217,20 +217,20 @@ def setup_arguments(args=None):
 
 
 def main(args, checkpoint_callback: Optional[Callable[[], None]] = None):
-    # Create directory for logging
-    logdir_prefix = "exp"  # Keep for autograder
+    # 创建日志目录。
+    logdir_prefix = "exp"  # 自动评分需要此设置，请保留。
     exp_name = get_run_name(args)
     args.save_dir = os.path.join(logdir_prefix, args.run_group, exp_name)
     os.makedirs(args.save_dir, exist_ok=True)
 
     _, is_completed = load_checkpoint(args.save_dir)
     if is_completed:
-        print(f"Run already completed at {args.save_dir}; skipping.")
+        print(f"目录 {args.save_dir} 中的实验已经完成，跳过本次运行。")
         return
 
     config = configs.configs[args.base_config](args.env_name)
 
-    # Set common config values from args for autograder
+    # 用命令行参数设置自动评分所需的通用配置。
     config['seed'] = args.seed
     config['run_group'] = args.run_group
     config['training_steps'] = args.training_steps
@@ -239,7 +239,7 @@ def main(args, checkpoint_callback: Optional[Callable[[], None]] = None):
     config['num_eval_trajectories'] = args.num_eval_trajectories
     config['exp_name'] = exp_name
 
-    # Override agent hyperparameters if specified
+    # 若用户指定了算法超参数，则覆盖默认值。
     if args.expectile is not None:
         config['agent_kwargs']['expectile'] = args.expectile
     if args.alpha is not None:
@@ -286,9 +286,9 @@ def main(args, checkpoint_callback: Optional[Callable[[], None]] = None):
 if __name__ == "__main__":
     args = setup_arguments()
     if args.njobs is not None and len(args.job_specs) > 0:
-        # Run n jobs in parallel
+        # 并行运行 n 个任务。
         from scripts.run_njobs import main_njobs
         main_njobs(job_specs=args.job_specs, njobs=args.njobs)
     else:
-        # Run a single job
+        # 运行单个任务。
         main(args)

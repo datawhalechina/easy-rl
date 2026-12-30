@@ -12,7 +12,7 @@ from hw4.utils.answer_parsing import (
 
 
 class FormatCopyTask(Task):
-    """Easy debugging task for end-to-end RL correctness checks."""
+    """通过简单的格式化复制任务，检查强化学习的完整流程是否正确。"""
 
     name = "format_copy"
 
@@ -95,7 +95,7 @@ class FormatCopyTask(Task):
         eval_batch_size: int = 1,
     ) -> Dict[str, float]:
         if eval_batch_size <= 0:
-            raise ValueError(f"eval_batch_size must be >= 1, got {eval_batch_size}")
+            raise ValueError(f"eval_batch_size 必须大于或等于 1，当前值为 {eval_batch_size}。")
         state = self.rng.getstate()
         self.rng.seed(seed)
         try:
@@ -129,9 +129,9 @@ class FormatCopyTask(Task):
                     )
                     if completions is None or len(completions) != len(batch_targets):
                         raise RuntimeError(
-                            "generate_batch_fn must return one completion per prompt. "
-                            f"got={0 if completions is None else len(completions)} "
-                            f"expected={len(batch_targets)}"
+                            "generate_batch_fn 必须为每个提示返回一条回答。"
+                            f"实际得到 {0 if completions is None else len(completions)} 条，"
+                            f"应为 {len(batch_targets)} 条。"
                         )
                     for target, completion in zip(batch_targets, completions):
                         _accumulate_metrics(target, completion)

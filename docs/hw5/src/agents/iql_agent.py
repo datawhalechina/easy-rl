@@ -43,11 +43,9 @@ class IQLAgent(nn.Module):
         self.expectile = expectile
 
     def get_action(self, observation: np.ndarray):
-        """
-        Used for evaluation.
-        """
+        """评估时，根据当前观测选择动作。"""
         observation = ptu.from_numpy(np.asarray(observation))[None]
-        action = self.actor(observation).mode  # Take the mean (mode) action
+        action = self.actor(observation).mode  # 取高斯策略的均值动作，该动作也是众数。
         action = torch.clamp(action, -1, 1)
         return ptu.to_numpy(action[0])
 
@@ -55,10 +53,8 @@ class IQLAgent(nn.Module):
     def iql_expectile_loss(
         adv: torch.Tensor, expectile: float,
     ) -> torch.Tensor:
-        """
-        Compute the expectile loss for IQL
-        """
-        # TODO(student): Implement the expectile loss
+        """计算 IQL 的期望分位数（expectile）回归损失。"""
+        # TODO(student): 实现期望分位数回归损失。
         return ...
 
     @torch.compile
@@ -67,10 +63,8 @@ class IQLAgent(nn.Module):
         observations: torch.Tensor,
         actions: torch.Tensor,
     ):
-        """
-        Update V(s) with expectile regression
-        """
-        # TODO(student): Compute the value loss
+        """通过期望分位数回归更新状态价值函数 V(s)。"""
+        # TODO(student): 计算状态价值函数的损失。
         v = ...
         loss = ...
 
@@ -94,10 +88,8 @@ class IQLAgent(nn.Module):
         next_observations: torch.Tensor,
         dones: torch.Tensor,
     ) -> dict:
-        """
-        Update Q(s, a)
-        """
-        # TODO(student): Compute the Q loss
+        """更新动作价值函数 Q(s, a)。"""
+        # TODO(student): 计算 Q 函数的损失。
         q = ...
         loss = ...
 
@@ -118,10 +110,8 @@ class IQLAgent(nn.Module):
         observations: torch.Tensor,
         actions: torch.Tensor,
     ):
-        """
-        Update the actor using advantage-weighted regression
-        """
-        # TODO(student): Compute the actor loss
+        """通过优势加权回归更新策略。"""
+        # TODO(student): 计算策略损失。
         dist = ...
         loss = ...
 
@@ -157,5 +147,5 @@ class IQLAgent(nn.Module):
         return metrics
 
     def update_target_critic(self) -> None:
-        # TODO(student): Update target_critic using Polyak averaging with self.target_update_rate
+        # TODO(student): 用 self.target_update_rate 作为更新率，通过 Polyak 平均更新 target_critic。
         ...

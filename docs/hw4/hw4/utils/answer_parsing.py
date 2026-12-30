@@ -41,7 +41,7 @@ def parse_number(text: str) -> Optional[float]:
     t = t.replace("$", "")
     t = t.replace(",", "")
     t = t.replace("\\left", "").replace("\\right", "").strip()
-    # Strip one layer of braces around a single value.
+    # 去掉单个值外面的一层花括号。
     if t.startswith("{") and t.endswith("}") and len(t) >= 2:
         inner = t[1:-1].strip()
         if inner:
@@ -82,7 +82,7 @@ def parse_number(text: str) -> Optional[float]:
             return None
         frac = abs(num / den)
         return whole - frac if whole < 0 else whole + frac
-    # Support simple fractional forms like "3/4" or "-7/2".
+    # 支持简单的分数形式，例如 "3/4" 和 "-7/2"。
     if re.fullmatch(r"[-+]?\d+\s*/\s*[-+]?\d+", t):
         num_s, den_s = [x.strip() for x in t.split("/", 1)]
         try:
@@ -162,8 +162,8 @@ def extract_number_from_boxed_answer(text: str) -> Optional[float]:
     content = extract_last_boxed_content(text)
     if content is None:
         return None
-    # Intentionally strict: avoid spuriously mapping symbolic answers
-    # (intervals, expressions, sets, letters) to a single scalar.
+    # 这里特意采用严格的解析规则，避免把区间、表达式、集合或字母等
+    # 符号答案错误地解析成单个标量。
     return parse_number(content)
 
 
@@ -177,5 +177,5 @@ def is_strict_boxed_answer(text: str) -> bool:
         return False
     if cleaned[end + 1 :].strip():
         return False
-    # Must contain exactly one boxed segment when strict.
+    # 严格模式要求回答中恰好有一个 \boxed{...} 片段。
     return len(list(BOXED_START_RE.finditer(cleaned))) == 1

@@ -6,13 +6,13 @@ from typing import Any, Dict, List, Optional, Tuple
 
 @dataclass
 class TaskExample:
-    # Task-defined metadata (ground truth, numbers, etc.)
+    # 任务定义的元数据，包括标准答案、数值等。
     meta: Dict[str, Any]
 
-    # Chat messages for the model
+    # 输入模型的对话消息
     messages: List[Dict[str, str]]
 
-    # Human-readable name
+    # 便于阅读的任务名称
     task_name: str
 
 
@@ -23,9 +23,9 @@ class Task:
         raise NotImplementedError
 
     def reward(self, example: TaskExample, completion_text: str) -> Tuple[float, Dict[str, Any]]:
-        """Returns (reward, info)."""
+        """返回奖励及附加信息 (reward, info)。"""
         raise NotImplementedError
 
     def evaluate(self, *args, **kwargs) -> Dict[str, float]:
-        """Return dict of metrics."""
+        """返回各项评估指标组成的字典。"""
         raise NotImplementedError

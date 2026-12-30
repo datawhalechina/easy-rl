@@ -17,7 +17,7 @@ class AlgoConfig:
     max_grad_norm: float = 0.5
     adv_clip: float = 5.0
 
-    # Helpful for deterministic shuffling across runs.
+    # 让不同运行中的随机打乱顺序可复现。
     seed: int = 0
 
 

@@ -1,1 +1,1 @@
-"""Course package for hw1 imitation."""
+"""模仿学习实战的 Push-T 训练与评估工具。"""

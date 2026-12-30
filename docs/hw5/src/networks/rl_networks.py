@@ -10,10 +10,9 @@ from infrastructure.distributions import make_tanh_transformed, make_multi_norma
 
 
 class Policy(nn.Module):
-    """
-    Base policy, which can take an observation and output a distribution over actions.
+    """根据观测输出动作分布的策略基类。
 
-    This class implements `forward()` which takes a (batched) observation and returns a distribution over actions.
+    forward() 接收一批观测，返回相应的动作概率分布。
     """
 
     def __init__(
@@ -67,10 +66,10 @@ class Policy(nn.Module):
 
 
     def forward(self, obs: torch.FloatTensor) -> distributions.Distribution:
-        """
-        This function defines the forward pass of the network.  You can return anything you want, but you should be
-        able to differentiate through it. For example, you can return a torch.FloatTensor. You can also return more
-        flexible objects, such as a `torch.distributions.Distribution` object. It's up to you!
+        """定义策略网络的前向计算。
+
+        返回值需要支持梯度传播。可以直接返回 torch.FloatTensor，
+        也可以像这里一样，返回更灵活的 torch.distributions.Distribution 对象。
         """
         if self.discrete:
             logits = self.logits_net(obs)

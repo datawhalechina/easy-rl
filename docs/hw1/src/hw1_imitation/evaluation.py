@@ -1,4 +1,4 @@
-"""Evaluation utilities for Push-T policies."""
+"""在 Push-T 环境中评估策略并记录结果。"""
 
 from __future__ import annotations
 
@@ -26,13 +26,13 @@ NUM_EVAL_EPISODES = 100
 
 
 class Logger:
-    """Logger for logging metrics."""
+    """记录训练和评估指标。"""
 
     CSV_DISALLOWED_TYPES = (wandb.Image, wandb.Video, wandb.Histogram)
 
     def __init__(self, path: Path):
         if path.exists():
-            raise FileExistsError(f"Log directory {path} already exists.")
+            raise FileExistsError(f"日志目录 {path} 已存在。")
         path.mkdir(parents=True)
         self.path = path
         self.csv_path = path / "log.csv"
@@ -99,7 +99,7 @@ def encode_video(frames: list[np.ndarray], fps: int = 20) -> wandb.Video | None:
 
 def log_checkpoint_artifact(model: BasePolicy, step: int) -> None:
     if wandb.run is None:
-        raise RuntimeError("wandb.init did not create a run.")
+        raise RuntimeError("wandb.init 未能创建实验运行记录。")
 
     run_dir = Path(wandb.run.dir)
     checkpoint_dir = run_dir / "checkpoints"
@@ -127,33 +127,26 @@ def evaluate_policy(
     step: int,
     logger: Logger,
 ) -> None:
-    """Evaluate a policy in the Push-T environment and log results to Weights & Biases.
+    """在 Push-T 环境中评估策略，将结果记录到 Weights & Biases。
 
-    This function runs a fixed number of evaluation episodes in the Push-T gym
-    environment using the provided policy. It normalizes observations with the
-    given normalizer, requests a chunk of actions from the policy (optionally
-    using multiple sampling steps for flow-based policies), and executes those
-    actions in the environment until each episode terminates.
+    使用给定策略运行固定数量的回合。每次调用策略前先将观测归一化，
+    再由策略生成一个动作块。流匹配策略可以通过多步采样生成动作块。
+    将动作反归一化后依次执行。若动作块用完而回合尚未结束，就重新采样。
 
-    Metrics:
-        - Logs the mean of per-episode maximum reward.
-        - Optionally logs rendered rollout videos for the first
-          ``num_video_episodes`` episodes.
+    每个回合取一次最大奖励，再对所有回合取平均，记为 ``eval/mean_reward``。
+    前 ``num_video_episodes`` 个回合还会录制视频。评估结束后，将策略保存为
+    ``.pkl`` 文件，并以当前训练步数标记，作为 W&B 制品上传。
 
-    Checkpointing:
-        - Saves the policy as a ``.pkl`` file and uploads it as a W&B artifact
-          tagged with the current training step.
-
-    Args:
-        model: The policy to evaluate.
-        normalizer: Normalizer used to scale states and actions.
-        device: Device on which to run policy inference.
-        chunk_size: Number of actions to generate per policy call.
-        video_size: (width, height) for rendered rollout videos.
-        num_video_episodes: How many episodes to record videos for.
-        flow_num_steps: Number of denoising steps used by flow policies.
-        step: Training step used for logging and artifact metadata.
-        logger: Logger for logging metrics.
+    参数
+        model: 待评估的策略。
+        normalizer: 对状态做归一化、对动作做反归一化的工具。
+        device: 运行策略推理的设备。
+        chunk_size: 每次调用策略生成的动作数。
+        video_size: 渲染视频的尺寸，顺序为（宽，高）。
+        num_video_episodes: 要录制视频的回合数。
+        flow_num_steps: 流匹配策略的去噪步数。
+        step: 写入日志和制品元数据的训练步数。
+        logger: 记录评估指标的日志对象。
     """
     model.eval()
     rewards: list[float] = []

@@ -33,10 +33,9 @@ class ReplayBuffer:
         next_observation: np.ndarray,
         done: np.ndarray,
     ):
-        """
-        Insert a single transition into the replay buffer.
+        """将一条状态转移记录写入经验回放缓冲区。
 
-        Use like:
+        调用示例
             replay_buffer.insert(
                 observation=observation,
                 action=action,

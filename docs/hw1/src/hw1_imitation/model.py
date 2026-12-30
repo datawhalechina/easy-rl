@@ -1,4 +1,4 @@
-"""Model definitions for Push-T imitation policies."""
+"""定义 Push-T 模仿学习策略。"""
 
 from __future__ import annotations
 
@@ -10,7 +10,7 @@ from torch import nn
 
 
 class BasePolicy(nn.Module, metaclass=abc.ABCMeta):
-    """Base class for action chunking policies."""
+    """动作分块策略的基类。"""
 
     def __init__(self, state_dim: int, action_dim: int, chunk_size: int) -> None:
         super().__init__()
@@ -22,22 +22,22 @@ class BasePolicy(nn.Module, metaclass=abc.ABCMeta):
     def compute_loss(
         self, state: torch.Tensor, action_chunk: torch.Tensor
     ) -> torch.Tensor:
-        """Compute training loss for a batch."""
+        """计算一个批次的训练损失。"""
 
     @abc.abstractmethod
     def sample_actions(
         self,
         state: torch.Tensor,
         *,
-        num_steps: int = 10,  # only applicable for flow policy
+        num_steps: int = 10,  # 仅用于流匹配策略
     ) -> torch.Tensor:
-        """Generate a chunk of actions with shape (batch, chunk_size, action_dim)."""
+        """生成形状为 (batch, chunk_size, action_dim) 的动作块。"""
 
 
 class MSEPolicy(BasePolicy):
-    """Predicts action chunks with an MSE loss."""
+    """以均方误差（MSE）为损失，学习预测动作块。"""
 
-    ### TODO: IMPLEMENT MSEPolicy HERE ###
+    ### TODO: 在这里实现 MSEPolicy。 ###
     def __init__(
         self,
         state_dim: int,
@@ -64,9 +64,9 @@ class MSEPolicy(BasePolicy):
 
 
 class FlowMatchingPolicy(BasePolicy):
-    """Predicts action chunks with a flow matching loss."""
+    """以流匹配损失训练策略，学习生成动作块。"""
 
-    ### TODO: IMPLEMENT FlowMatchingPolicy HERE ###
+    ### TODO: 在这里实现 FlowMatchingPolicy。 ###
     def __init__(
         self,
         state_dim: int,
@@ -117,4 +117,4 @@ def build_policy(
             chunk_size=chunk_size,
             hidden_dims=hidden_dims,
         )
-    raise ValueError(f"Unknown policy type: {policy_type}")
+    raise ValueError(f"无法识别策略类型 {policy_type}。")

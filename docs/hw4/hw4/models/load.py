@@ -43,7 +43,7 @@ def _normalize_targets(target_modules: Sequence[str]) -> List[str]:
         if t2:
             out.append(t2)
     if not out:
-        raise ValueError("No LoRA target modules provided.")
+        raise ValueError("未指定 LoRA 的目标模块。")
     return out
 
 
@@ -57,8 +57,8 @@ def _filter_existing_target_suffixes(model: torch.nn.Module, suffixes: Sequence[
             keep.append(suffix)
     if not keep:
         raise ValueError(
-            "None of the requested LoRA target modules matched model Linear layers. "
-            f"Requested={list(suffixes)[:16]}"
+            "指定的 LoRA 目标模块均未匹配模型中的 Linear 层。"
+            f"请求的模块后缀（最多显示 16 个）为 {list(suffixes)[:16]}。"
         )
     return sorted(set(keep))
 
@@ -131,7 +131,7 @@ def load_lora_policy_model_and_tokenizer(
     model.to(device)
 
     if grad_checkpointing:
-        # Important for LoRA+checkpointing: this must be set on the wrapped model.
+        # 同时使用 LoRA 和梯度检查点时，必须在包装后的模型上设置此选项。
         if hasattr(model, "gradient_checkpointing_enable"):
             model.gradient_checkpointing_enable()
         _ensure_input_require_grads(model)
@@ -139,12 +139,12 @@ def load_lora_policy_model_and_tokenizer(
             _ensure_input_require_grads(model.base_model)
         model.config.use_cache = False
 
-    # Always keep frozen base + trainable adapter discipline.
+    # 始终冻结基础模型，只训练适配器。
     for name, p in model.named_parameters():
         is_lora = "lora_" in name
         p.requires_grad_(is_lora)
         if is_lora and p.dtype != torch.float32:
-            # Keep trainable adapter params in fp32 for optimizer stability.
+            # 将可训练的适配器参数保留为 FP32，提高优化器更新的数值稳定性。
             p.data = p.data.float()
 
     trainable_params, total_params = _count_params(model)
@@ -184,7 +184,7 @@ def resolve_adapter_path(path: str) -> str:
         raise FileNotFoundError(path)
     if p.is_file():
         raise ValueError(
-            "Adapter path must be a directory produced by model.save_pretrained(...)"
+            "适配器路径必须指向 model.save_pretrained(...) 生成的目录。"
         )
     return str(p)
 

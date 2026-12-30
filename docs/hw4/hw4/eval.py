@@ -63,7 +63,7 @@ def make_generate_fns(
     def generate(messages: List[Dict[str, str]], max_new_tokens: int = 256) -> str:
         completions = generate_batch([messages], max_new_tokens=max_new_tokens)
         if len(completions) != 1:
-            raise RuntimeError(f"Expected exactly one completion, got {len(completions)}")
+            raise RuntimeError(f"应当只生成一条回答，实际得到 {len(completions)} 条。")
         return completions[0]
 
     return generate, generate_batch
@@ -79,7 +79,7 @@ def _format_seconds_compact(seconds: float) -> str:
 
 
 def main():
-    ap = argparse.ArgumentParser(description="Evaluate LoRA adapter checkpoint.")
+    ap = argparse.ArgumentParser(description="评估 LoRA 适配器的检查点。")
     ap.add_argument("--model_name", type=str, default="Qwen/Qwen2.5-Math-1.5B-Instruct")
     ap.add_argument("--adapter_path", type=str, required=True)
     ap.add_argument("--task", type=str, default="format_copy", choices=["format_copy", "math_hard"])
@@ -94,13 +94,13 @@ def main():
     ap.add_argument("--eval_batch_size", type=int, default=32)
     args = ap.parse_args()
     if args.max_new_tokens <= 0:
-        raise ValueError(f"max_new_tokens must be >= 1, got {args.max_new_tokens}")
+        raise ValueError(f"max_new_tokens 必须大于或等于 1，当前值为 {args.max_new_tokens}。")
     if args.math_hard_eval_n < 0:
-        raise ValueError(f"math_hard_eval_n must be >= 0, got {args.math_hard_eval_n}")
+        raise ValueError(f"math_hard_eval_n 必须大于或等于 0，当前值为 {args.math_hard_eval_n}。")
     if args.format_copy_eval_n < 0:
-        raise ValueError(f"format_copy_eval_n must be >= 0, got {args.format_copy_eval_n}")
+        raise ValueError(f"format_copy_eval_n 必须大于或等于 0，当前值为 {args.format_copy_eval_n}。")
     if args.eval_batch_size <= 0:
-        raise ValueError(f"eval_batch_size must be >= 1, got {args.eval_batch_size}")
+        raise ValueError(f"eval_batch_size 必须大于或等于 1，当前值为 {args.eval_batch_size}。")
 
     device = torch.device("cuda" if torch.cuda.is_available() else "cpu")
     dtype = torch.bfloat16 if device.type == "cuda" else torch.float32
@@ -130,8 +130,8 @@ def main():
         eval_limit = None if eval_split == "test_full" else args.math_hard_eval_n
         planned_n = int(len(pool) if eval_limit is None else min(int(eval_limit), len(pool)))
         if planned_n <= 0:
-            raise RuntimeError(f"math_hard eval planned zero examples for split={eval_split} limit={eval_limit}.")
-        pbar = tqdm(total=planned_n, desc=f"eval[math_hard|{eval_split}]", dynamic_ncols=True)
+            raise RuntimeError(f"当前设置下没有可供 math_hard 评估的样本（split={eval_split}，limit={eval_limit}）。")
+        pbar = tqdm(total=planned_n, desc=f"评估[math_hard|{eval_split}]", dynamic_ncols=True)
         eval_start = time.perf_counter()
 
         def generate_with_progress(messages: List[Dict[str, str]], max_new_tokens: int = 256) -> str:
@@ -145,14 +145,14 @@ def main():
             texts = generate_batch_fn(messages_batch, max_new_tokens=max_new_tokens)
             if len(texts) != len(messages_batch):
                 raise RuntimeError(
-                    "Batched eval generation must return one completion per prompt. "
-                    f"got={len(texts)} expected={len(messages_batch)}"
+                    "批量评估时，每个提示必须对应一条回答。"
+                    f"实际得到 {len(texts)} 条，应为 {len(messages_batch)} 条。"
                 )
             pbar.update(len(texts))
             return texts
 
         print(
-            f"[eval][math_hard] split={eval_split} planned_examples={planned_n} "
+            f"[eval][math_hard] 评估划分为 {eval_split}，计划评估 {planned_n} 个样本，"
             f"max_new_tokens={args.max_new_tokens}"
         )
         metrics = task.evaluate(
@@ -166,9 +166,9 @@ def main():
         pbar.close()
         elapsed = max(1e-6, time.perf_counter() - eval_start)
         print(
-            f"[eval][math_hard] finished examples={planned_n} "
-            f"elapsed={_format_seconds_compact(elapsed)} "
-            f"rate={planned_n / elapsed:.2f} examples/sec"
+            f"[eval][math_hard] 已评估 {planned_n} 个样本，"
+            f"耗时 {_format_seconds_compact(elapsed)}，"
+            f"平均每秒处理 {planned_n / elapsed:.2f} 个样本。"
         )
     else:
         task = FormatCopyTask(seed=0)
@@ -181,7 +181,7 @@ def main():
             eval_batch_size=args.eval_batch_size,
         )
 
-    print("=== Evaluation ===")
+    print("=== 评估结果 ===")
     for k, v in metrics.items():
         print(f"{k}: {v}")
 

@@ -28,23 +28,18 @@ def build_mlp(
     activation: Activation = "tanh",
     output_activation: Activation = "identity",
 ):
-    """
-    Builds a feedforward neural network
+    """构建前馈神经网络。
 
-    arguments:
-        input_placeholder: placeholder variable for the state (batch_size, input_size)
-        scope: variable scope of the network
+    参数
+        input_size: 输入特征维数。
+        output_size: 输出特征维数。
+        n_layers: 隐藏层数。
+        size: 每个隐藏层的宽度。
+        activation: 隐藏层激活函数。
+        output_activation: 输出层激活函数。
 
-        n_layers: number of hidden layers
-        size: dimension of each hidden layer
-        activation: activation of each hidden layer
-
-        input_size: size of the input layer
-        output_size: size of the output layer
-        output_activation: activation of the output layer
-
-    returns:
-        output_placeholder: the result of a forward pass through the hidden layers + the output layer
+    返回已移到指定设备的 nn.Sequential 模型。输入形状为
+    (batch_size, input_size) 时，输出形状为 (batch_size, output_size)。
     """
     if isinstance(activation, str):
         activation = _str_to_activation[activation]
@@ -70,7 +65,7 @@ class EnsembleMLP(nn.Module):
         self.mlps = mlps
 
     def forward(self, x: torch.Tensor) -> torch.Tensor:
-        # x: (B, input_size)
+        # 输入 x 的形状为 (B, input_size)。
         ys = [mlp(x) for mlp in self.mlps]
         return torch.stack(ys, dim=0)  # (n, B, output_size)
 
@@ -84,12 +79,10 @@ def build_ensemble_mlp(
     activation: Activation = "tanh",
     output_activation: Activation = "identity",
 ) -> nn.Module:
-    """
-    Builds an ensemble of feedforward neural networks.
+    """构建由 n 个前馈神经网络组成的集成模型。
 
-    Forward:
-        x: (B, input_size)
-        returns: (n, B, output_size)
+    对形状为 (B, input_size) 的输入 x 做前向计算，
+    返回形状为 (n, B, output_size) 的张量。
     """
     if isinstance(activation, str):
         activation = _str_to_activation[activation]
@@ -101,10 +94,10 @@ def build_ensemble_mlp(
         in_size = input_size
         for _ in range(n_layers):
             layers.append(nn.Linear(in_size, size))
-            layers.append(activation.__class__())   # fresh module per layer
+            layers.append(activation.__class__())   # 为每个隐藏层单独创建激活模块。
             in_size = size
         layers.append(nn.Linear(in_size, output_size))
-        layers.append(output_activation.__class__()) # fresh module
+        layers.append(output_activation.__class__()) # 为输出层单独创建激活模块。
         return nn.Sequential(*layers)
 
     mlps = nn.ModuleList([_build_single() for _ in range(n)])
@@ -117,10 +110,10 @@ def init_gpu(use_gpu=True, gpu_id=0):
     global device
     if torch.cuda.is_available() and use_gpu:
         device = torch.device("cuda:" + str(gpu_id))
-        print("Using GPU id {}".format(gpu_id))
+        print("正在使用编号为 {} 的 GPU。".format(gpu_id))
     else:
         device = torch.device("cpu")
-        print("Using CPU.")
+        print("正在使用 CPU。")
 
 
 def set_device(gpu_id):

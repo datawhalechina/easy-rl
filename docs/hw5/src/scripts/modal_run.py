@@ -13,12 +13,12 @@ PROJECT_DIR = "/root/project"
 VOLUME_PATH = "/root/exp"
 DEFAULT_GPU = "T4"
 DEFAULT_CPU = 2.0
-DEFAULT_MEMORY = 4096  # MB
+DEFAULT_MEMORY = 4096  # 单位为 MB
 volume = modal.Volume.from_name("hw5-offline-rl-volume", create_if_missing=True)
 
 
 def load_gitignore_patterns() -> list[str]:
-    """Translate .gitignore entries into Modal ignore globs."""
+    """将 .gitignore 中的条目转换为 Modal 用来排除文件的通配模式。"""
 
     if not modal.is_local():
         return []
@@ -42,18 +42,18 @@ def load_gitignore_patterns() -> list[str]:
     return patterns
 
 
-# Build a container image with the project's dependencies using uv.
+# 用 uv 安装项目依赖，构建容器镜像。
 image = modal.Image.debian_slim().apt_install("libgl1", "libglib2.0-0").uv_sync()
-# Download OGBench datasets.
+# 下载 OGBench 数据集。
 image = image.run_commands("python -c \"import ogbench;ogbench.download_datasets(['cube-single-play-v0', 'antsoccer-arena-navigate-v0', 'antmaze-medium-navigate-v0'])\"")
-# Copy .netrc for wandb logging.
+# 复制 .netrc，供 WandB 登录并记录实验。
 if NETRC_PATH.is_file():
     image = image.add_local_file(
         NETRC_PATH,
         remote_path="/root/.netrc",
         copy=True,
     )
-# Copy the current directory.
+# 将当前目录复制到容器中。
 image = image.add_local_dir(
     ".", remote_path=PROJECT_DIR, ignore=load_gitignore_patterns()
 )
@@ -80,10 +80,10 @@ def hw5_modal_remote(*args: str) -> None:
     args = setup_arguments(args)
     volume.reload()
     if args.njobs is not None and len(args.job_specs) > 0:
-        # Run n jobs in parallel
+        # 并行运行 n 个任务。
         from scripts.run_njobs import main_njobs
         main_njobs(job_specs=args.job_specs, njobs=args.njobs)
     else:
-        # Run a single job
+        # 运行单个任务。
         main(args, checkpoint_callback=volume.commit)
     volume.commit()
