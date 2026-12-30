@@ -54,6 +54,7 @@
 | [第七章 DQN (进阶技巧)](https://datawhalechina.github.io/easy-rl/#/chapter7/chapter7) | [第七章 习题](https://datawhalechina.github.io/easy-rl/#/chapter7/chapter7_questions&keywords) | [DQN算法实战](https://datawhalechina.github.io/easy-rl/#/chapter7/project2) | [Double DQN](https://github.com/datawhalechina/easy-rl/blob/master/notebooks/DoubleDQN.ipynb)，[Dueling DQN](https://github.com/datawhalechina/easy-rl/blob/master/notebooks/DuelingDQN.ipynb)，[PER DQN](https://github.com/datawhalechina/easy-rl/blob/master/notebooks/PER_DQN.ipynb)，[Noisy DQN](https://github.com/datawhalechina/easy-rl/blob/master/notebooks/NoisyDQN.ipynb) |
 | [第八章 DQN (连续动作)](https://datawhalechina.github.io/easy-rl/#/chapter8/chapter8) | [第八章 习题](https://datawhalechina.github.io/easy-rl/#/chapter8/chapter8_questions&keywords) |                                                              |                                                              |
 | [第九章 演员-评论员算法](https://datawhalechina.github.io/easy-rl/#/chapter9/chapter9) | [第九章 习题](https://datawhalechina.github.io/easy-rl/#/chapter9/chapter9_questions&keywords) |                                                              | [A2C](https://github.com/datawhalechina/easy-rl/blob/master/notebooks/A2C.ipynb) |
+| [第二十四章 演员与评论员的训练方法](https://datawhalechina.github.io/easy-rl/#/chapter24/chapter24) | | | |
 | [第十章 稀疏奖励](https://datawhalechina.github.io/easy-rl/#/chapter10/chapter10) | [第十章 习题](https://datawhalechina.github.io/easy-rl/#/chapter10/chapter10_questions&keywords) |                                                              |                                                              |
 | [第十一章 模仿学习](https://datawhalechina.github.io/easy-rl/#/chapter11/chapter11) | [第十一章 习题](https://datawhalechina.github.io/easy-rl/#/chapter11/chapter11_questions&keywords) |                                                              |                                                              |
 | [第十二章 深度确定性策略梯度 (DDPG) 算法](https://datawhalechina.github.io/easy-rl/#/chapter12/chapter12) | [第十二章 习题](https://datawhalechina.github.io/easy-rl/#/chapter12/chapter12_questions&keywords) | [DDPG算法实战](https://datawhalechina.github.io/easy-rl/#/chapter12/project3) | [DDPG](https://github.com/datawhalechina/easy-rl/blob/master/notebooks/DDPG.ipynb) |
@@ -61,11 +62,9 @@
 | [第十七章 多任务与分层强化学习](https://datawhalechina.github.io/easy-rl/#/chapter17/chapter17) | | | |
 | [第十八章 基于模型的强化学习](https://datawhalechina.github.io/easy-rl/#/chapter18/chapter18) | | | |
 | [第十九章 序列与大语言模型中的强化学习](https://datawhalechina.github.io/easy-rl/#/chapter19/chapter19) | | [GRPO 实战](https://datawhalechina.github.io/easy-rl/#/GRPO) | [组相对策略优化起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw4) |
-| [第二十章 强化学习的挑战与开放问题](https://datawhalechina.github.io/easy-rl/#/chapter20/chapter20) | | | |
 | [第二十一章 行为的监督学习（一）行为克隆与分布偏移](https://datawhalechina.github.io/easy-rl/#/chapter21/chapter21) | | | |
 | [第二十二章 行为的监督学习（二）历史信息与多峰动作分布](https://datawhalechina.github.io/easy-rl/#/chapter22/chapter22) | | [模仿学习实战](https://datawhalechina.github.io/easy-rl/#/HW1) | [模仿学习起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw1) |
 | [第二十三章 离线强化学习](https://datawhalechina.github.io/easy-rl/#/chapter23/chapter23) | | [离线强化学习实战](https://datawhalechina.github.io/easy-rl/#/HW5) | [离线强化学习起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw5) |
-| [第二十四章 演员与评论员的训练方法](https://datawhalechina.github.io/easy-rl/#/chapter24/chapter24) | | | |
 | [第二十五章 强化学习中的探索](https://datawhalechina.github.io/easy-rl/#/chapter25/chapter25) | | | |
 | [第二十六章 变分推断](https://datawhalechina.github.io/easy-rl/#/chapter26/chapter26) | | | |
 | [第二十七章 强化学习中的变分推断与控制即推断](https://datawhalechina.github.io/easy-rl/#/chapter27/chapter27) | | | |
@@ -74,8 +73,9 @@
 | [第三十章 从重要性采样到 PPO 裁剪](https://datawhalechina.github.io/easy-rl/#/chapter30/chapter30) | | | |
 | [第三十一章 策略改进、信赖域与自然策略梯度](https://datawhalechina.github.io/easy-rl/#/chapter31/chapter31) | | | |
 | [第三十二章 迁移学习与元强化学习](https://datawhalechina.github.io/easy-rl/#/chapter32/chapter32) | | | |
-| [第三十三章 深度强化学习前沿与科研方法](https://datawhalechina.github.io/easy-rl/#/chapter33/chapter33) | | | |
 | [第三十四章 从模仿学习到强化学习](https://datawhalechina.github.io/easy-rl/#/chapter34/chapter34) | | | |
+| [第二十章 强化学习的挑战与开放问题](https://datawhalechina.github.io/easy-rl/#/chapter20/chapter20) | | | |
+| [第三十三章 深度强化学习前沿与科研方法](https://datawhalechina.github.io/easy-rl/#/chapter33/chapter33) | | | |
 | [ICLR'25 Oral 强化学习玩MineCraft](https://datawhalechina.github.io/easy-rl/#/chapter14/ls-imagine) |                                                              |                                                              |                                                              |
 | [视觉强化学习论文清单（Awesome Visual RL）](https://github.com/qiwang067/awesome-visual-rl) |                                                              |                                                              |                                                              |
 | [世界模型的本质](https://datawhalechina.github.io/easy-rl/#/chapter16/chapter16) |                                                              |                                                              |                                                              |
