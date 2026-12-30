@@ -1,0 +1,551 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小蘑菇走迷宫 · EasyRL 强化学习互动实验</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #183c35;
+    --green: #08765b;
+    --soft: #e5f5ed;
+    --line: #dce9e3;
+    --muted: #536d67;
+    font: 15px/1.5 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+    font-variant-numeric: tabular-nums;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    padding: 28px 16px;
+    display: grid;
+    place-items: center;
+    background: radial-gradient(circle, #d2e4db 1px, transparent 1.2px) 0 0/19px 19px, #f2f8f4;
+  }
+  .embedded body { display: block; padding: 0; background: white; min-height: 0; }
+  main {
+    width: 100%; max-width: 990px;
+    padding: clamp(17px, 3vw, 32px);
+    background: white; border: 1px solid var(--line); border-radius: 24px;
+    box-shadow: 0 20px 60px #1e513814;
+  }
+  .embedded main { box-shadow: none; margin: auto; border-radius: 16px; }
+  h1, p { margin: 0; }
+  h1 { font-size: clamp(22px, 3vw, 29px); letter-spacing: .02em; line-height: 1.3; }
+  b { font-weight: 650; }
+  svg { display: block; flex: none; }
+  .icon { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.9; stroke-linecap: round; stroke-linejoin: round; }
+  .row { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+  .brand { letter-spacing: .13em; font-weight: 750; color: var(--green); font-size: 12px; margin-bottom: 4px; }
+  .lead { margin: 8px 0 20px; color: var(--muted); }
+  button {
+    display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+    font: inherit; color: inherit; font-weight: 600; cursor: pointer;
+    border: 1px solid #ccded5; background: white; border-radius: 10px; padding: 9px 13px;
+    touch-action: manipulation; user-select: none;
+    transition: transform .14s, background .14s, box-shadow .14s;
+  }
+  button:disabled { cursor: default; opacity: .48; }
+  button:enabled:hover { background: #edf8f1; border-color: #94cbb3; }
+  button:enabled:active { transform: translateY(2px); }
+  :focus-visible { outline: 3px solid #3682c4; outline-offset: 3px; }
+  .subtle { font-size: 13px; font-weight: 550; color: var(--muted); padding: 7px 10px; }
+  .workbench { display: grid; grid-template-columns: minmax(0, 1.64fr) minmax(274px, 1fr); gap: clamp(16px, 2.7vw, 28px); }
+  .map { display: flex; flex-direction: column; justify-content: center; }
+  .layers {
+    display: flex; gap: 3px; margin-bottom: 12px;
+    padding: 4px; border-radius: 12px; background: #eef4f0;
+  }
+  .layers button {
+    flex: 1; font-size: 14px; padding: 7px 0; border: 0;
+    background: transparent; color: var(--muted); white-space: nowrap; border-radius: 9px;
+  }
+  .layers button[aria-pressed="true"] { color: var(--green); box-shadow: 0 1px 5px #254a3726; background: white; }
+  #maze {
+    width: 100%; border-radius: 15px; display: block; overflow: hidden; touch-action: manipulation;
+    background: #f5e7c8; border: 2px solid #274f3b;
+  }
+  #mushroom { transition: transform .18s cubic-bezier(.24,.87,.45,1); }
+  #readout { text-align: center; color: var(--muted); font-size: 13px; margin-top: 10px; }
+  .panel {
+    display: flex; flex-direction: column; justify-content: space-between; gap: 14px;
+    background: #f6faf7; border-radius: 16px; padding: clamp(12px, 2vw, 20px);
+    border: 1px solid var(--line);
+  }
+  .stats { display: grid; grid-template-columns: 1.1fr 1fr 1fr; text-align: center; font-size: 13px; color: var(--muted); }
+  .stats div + div { border-left: 1px solid var(--line); }
+  .stats strong { display: block; font-size: 21px; line-height: 1.25; margin-top: 4px; color: var(--ink); }
+  #total { color: var(--green); }
+  #message {
+    background: var(--soft); color: #155d4a; border-radius: 10px;
+    padding: 9px 10px; font-size: 14px; text-align: center; line-height: 1.5;
+    min-height: 60px; display: grid; place-content: center;
+  }
+  #message[data-tone="warning"] { color: #8c4818; background: #fff0d9; }
+  #message[data-tone="won"] { color: #0d573c; background: #cdf4d8; font-weight: 600; }
+  .manual { display: flex; align-items: center; justify-content: space-around; gap: 8px; }
+  .pad { display: grid; gap: 5px; grid-template-columns: repeat(3, 44px); }
+  .pad button {
+    padding: 0; height: 42px; color: var(--green);
+    box-shadow: 0 2px 0 #cfe0d7;
+  }
+  .pad button:first-child { grid-column: 2; }
+  .pad button:nth-child(2) { grid-column: 1; }
+  .pad .icon { height: 23px; width: 23px; stroke-width: 2.3; }
+  .manual-info { text-align: center; font-size: 14px; }
+  .manual-info button { display: flex; margin: 7px auto 0; padding: 6px 10px; }
+  .manual-info strong { font-size: 18px; }
+  .learn { border-top: 1px solid var(--line); padding-top: 14px; }
+  .learn .row { font-size: 14px; }
+  .learn .row + .row { margin-top: 10px; }
+  #episodes { font-size: 13px; color: var(--muted); }
+  #epsilon { accent-color: var(--green); width: 100%; min-width: 0; margin: 0; flex: 1; cursor: pointer; }
+  #rate { min-width: 40px; font-weight: 650; text-align: right; color: var(--green); }
+  .actions { display: flex; gap: 8px; margin-top: 14px; }
+  .actions button { flex: 1; padding: 10px 3px; font-size: 14px; white-space: nowrap; }
+  #train { flex: 1.28; background: var(--green); border-color: var(--green); color: white; }
+  #train:enabled:hover { background: #05634c; }
+  #play { color: var(--green); }
+  details { padding-top: 15px; margin-top: 18px; border-top: 1px solid var(--line); font-size: 14px; }
+  summary { cursor: pointer; color: var(--green); font-weight: 600; }
+  details p { color: var(--muted); margin-top: 10px; line-height: 1.8; }
+  details b { color: var(--ink); }
+  @media (max-width: 740px) {
+    body { padding: 12px; }
+    main { padding: 14px; }
+    .panel { gap: 11px; padding: 11px; }
+    .lead { font-size: 14px; margin: 7px 0 14px; }
+    .workbench { grid-template-columns: minmax(0, 1fr) 258px; gap: 13px; }
+    .layers button { font-size: 13px; }
+  }
+  @media (max-width: 655px) {
+    main { max-width: 520px; }
+    .workbench { display: flex; flex-direction: column; }
+    .map { width: 100%; }
+    .layers { margin-bottom: 8px; }
+    #readout { margin-top: 6px; }
+    #message { min-height: 58px; padding: 8px; }
+    .panel { gap: 10px; }
+    .stats strong { font-size: 18px; }
+    .pad { grid-template-columns: repeat(3, 48px); }
+    .pad button { height: 44px; }
+    .learn { padding-top: 10px; }
+    .actions { margin-top: 11px; }
+    details { padding-top: 10px; margin-top: 12px; }
+  }
+  @media (max-width: 355px) {
+    body { padding: 3px; }
+    main { padding: 9px; border-radius: 14px; }
+    .panel { padding: 9px 6px; }
+    .pad { grid-template-columns: repeat(3, 41px); }
+    h1 { font-size: 19px; }
+    .layers .icon, #train .icon, #play .icon, #clear .icon { display: none; }
+    .subtle, .actions button, .learn .row, #message { font-size: 13px; }
+  }
+  @media (max-width: 256px) {
+    .stats { font-size: 12px; }
+    .stats div:first-child { font-size: 0; }
+    .stats div:first-child::before { content: "位置"; font-size: 12px; }
+    .manual { gap: 4px; }
+    .manual-info { font-size: 12px; }
+    .manual-info button { padding: 6px 2px; white-space: nowrap; }
+    .pad { gap: 3px; grid-template-columns: repeat(3, 37px); }
+    #clear { padding: 6px; }
+  }
+  @media (prefers-reduced-motion: reduce) { *, #mushroom { transition: none; } }
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <path id="resetIcon" d="M3 11a9 9 0 1 1 2.3 7M3 4v7h7"/>
+    <path id="trailIcon" d="M7 18h9a3 3 0 0 0 0-6H8a3 3 0 0 1 0-6h9M7 18a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0M22 6a2.5 2.5 0 1 1-5 0 2.5 2.5 0 1 1 5 0"/>
+    <path id="policyIcon" d="M21 3 3 10l8 3 3 8z"/>
+    <path id="valueIcon" d="M4 4h16v16H4zM4 12h16M12 4v16"/>
+    <path id="trainIcon" d="m13 2-10 12h8l-1 8 11-13h-9z"/>
+    <path id="arrowIcon" d="M4 12h16m-7-7 7 7-7 7"/>
+  </defs>
+</svg>
+<main>
+  <header class="row">
+    <div>
+      <div class="brand">EasyRL · 互动实验</div>
+      <h1>小蘑菇走迷宫</h1>
+    </div>
+    <button id="clear" class="subtle" title="清除训练记录，回到初始状态">
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#resetIcon"/></svg>重置实验
+    </button>
+  </header>
+  <p class="lead">带小蘑菇走到旗子处。每步奖励为 −1，撞墙也算一步。怎样才能让累计奖励最大？</p>
+  <div class="workbench">
+    <section class="map" aria-label="迷宫与可视化">
+      <div class="layers" role="group" aria-label="选择地图显示内容">
+        <button data-layer="trail" aria-pressed="true">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#trailIcon"/></svg>足迹
+        </button>
+        <button data-layer="policy" aria-pressed="false">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#policyIcon"/></svg>策略 π
+        </button>
+        <button data-layer="value" aria-pressed="false">
+          <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#valueIcon"/></svg>价值 V
+        </button>
+      </div>
+      <svg id="maze" viewBox="0 0 720 480" role="img" aria-labelledby="mapTitle mapDesc" tabindex="0">
+        <title id="mapTitle">用方向键控制小蘑菇走迷宫</title>
+        <desc id="mapDesc">迷宫共九列六行，左上角为第一列第一行。从第一列第二行出发，终点在第九列第六行，树丛不可穿过。</desc>
+        <defs>
+          <linearGradient id="leaves" x2="0" y2="1">
+            <stop stop-color="#7fbd70"/><stop offset="1" stop-color="#41926b"/>
+          </linearGradient>
+          <linearGradient id="cap" x2=".35" y2="1">
+            <stop stop-color="#ff8860"/><stop offset="1" stop-color="#f34c39"/>
+          </linearGradient>
+          <g id="bush">
+            <rect width="80" height="80" fill="#24614e"/>
+            <path d="M8 46Q-2 34 8 24Q4 7 25 9Q39-2 52 8Q77 5 73 28Q85 43 72 54Q71 74 52 71Q36 82 23 70Q3 70 8 46Z" fill="url(#leaves)" stroke="#368061" stroke-width="3"/>
+            <path d="M12 33Q9 16 26 17Q37 6 49 14M59 17q10 2 9 13" fill="none" stroke="#b1d880" stroke-linecap="round" stroke-width="5"/>
+            <path d="M49 57q-15-2-17-14 17-1 17 14m0 0q1-19 15-17 0 13-15 17" fill="#286f55"/>
+            <path d="M20 46q3-16 15-14-5 12-15 14" fill="#9cce77"/>
+          </g>
+          <g id="flower">
+            <path d="M0-3C-8-14 8-14 3-3C15-7 13 8 3 3C8 15-8 13-3 3C-15 8-14-8-3-3Z" fill="#fff7cb"/>
+            <circle r="3.6" fill="#ffb642"/>
+          </g>
+          <g id="flag" stroke-linejoin="round">
+            <ellipse cx="40" cy="67" rx="25" ry="7" fill="#c2953e" opacity=".54"/>
+            <path d="M26 65h27m-17 0V11" fill="none" stroke="#674622" stroke-width="6" stroke-linecap="round"/>
+            <path d="M36 12Q52 3 69 13L63 25L69 36Q52 26 36 38Z" fill="#ffbd25" stroke="#965224" stroke-width="3"/>
+            <path d="m51 13 2 5 6 1-5 4 1 6-5-3-5 2 1-6-4-4 6-.5z" fill="#fffbea"/>
+            <circle cx="35" cy="10" r="5" fill="#ffd65d" stroke="#965224" stroke-width="2.5"/>
+            <path d="M15 23v14m-7-7h14M61 49v10m-5-5h10" stroke="#df8820" stroke-width="4" stroke-linecap="round"/>
+          </g>
+        </defs>
+        <g id="tiles"></g>
+        <polyline id="trace" fill="none" stroke="#438c72" stroke-width="6" stroke-linecap="round" stroke-dasharray="3 11"/>
+        <g id="overlay"></g>
+        <g id="mushroom">
+          <ellipse cx="40" cy="69" rx="27" ry="7" fill="#433319" opacity=".19"/>
+          <g id="avatar">
+            <path d="M23 37Q9 69 32 68H48Q71 69 57 37Z" fill="#fffae4" stroke="#512e27" stroke-width="4"/>
+            <path d="M6 36Q7 8 40 6Q72 7 74 36C76 52 56 43 40 43S4 53 6 36Z" fill="url(#cap)" stroke="#512e27" stroke-width="4"/>
+            <ellipse cx="38" cy="23" rx="10" ry="11" fill="#fff4da"/>
+            <ellipse cx="16" cy="32" rx="5.5" ry="9" transform="rotate(19 16 32)" fill="#fff4da"/>
+            <ellipse cx="62" cy="30" rx="6" ry="9" transform="rotate(-24 62 30)" fill="#fff4da"/>
+            <path d="M32 51v4m16-4v4" stroke="#4b3127" stroke-width="4.5" stroke-linecap="round"/>
+            <path d="M37 57q3 5 6 0" stroke="#4b3127" stroke-width="2.4" fill="none" stroke-linecap="round"/>
+            <path d="M25 58h3m24 0h3" stroke="#ffad96" stroke-width="4" stroke-linecap="round"/>
+          </g>
+        </g>
+      </svg>
+      <p id="readout"></p>
+    </section>
+    <section class="panel" aria-label="实验控制台">
+      <div class="stats">
+        <div>位置（列, 行）<strong id="position"></strong></div>
+        <div>即时奖励<strong id="reward"></strong></div>
+        <div>累计奖励<strong id="total"></strong></div>
+      </div>
+      <p id="message" role="status"></p>
+      <div class="manual">
+        <div class="pad" role="group" aria-label="手动选择动作">
+          <button aria-label="向上" data-action="0"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrowIcon" transform="rotate(-90 12 12)"/></svg></button>
+          <button aria-label="向左" data-action="1"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrowIcon" transform="rotate(180 12 12)"/></svg></button>
+          <button aria-label="向下" data-action="2"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrowIcon" transform="rotate(90 12 12)"/></svg></button>
+          <button aria-label="向右" data-action="3"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrowIcon"/></svg></button>
+        </div>
+        <div class="manual-info">
+          已走 <strong id="steps"></strong> 步
+          <button class="subtle" id="restart" title="保留学到的策略，重新走一遍">回到起点</button>
+        </div>
+      </div>
+      <div class="learn">
+        <div class="row"><b>让小蘑菇学习</b><span id="episodes"></span></div>
+        <div class="row">
+          <label for="epsilon" title="训练中随机选择动作的概率">探索率 ε</label>
+          <input type="range" id="epsilon" min="0" max="100" value="20" step="5">
+          <output id="rate" for="epsilon">20%</output>
+        </div>
+        <div class="actions">
+          <button id="train"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#trainIcon"/></svg><span>训练 100 回合</span></button>
+          <button id="play" disabled><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path id="playIcon" d="m6 4 13 8-13 8z"/></svg><span>演示策略</span></button>
+        </div>
+      </div>
+    </section>
+  </div>
+  <details>
+    <summary>小蘑菇是怎样学会走迷宫的？</summary>
+    <p><b>状态、动作与奖励。</b>位置是状态，方向是动作。每次行动得到 −1 的奖励，撞到树丛或边界会留在原地。走到旗子时回合结束，不另加分。因此，少走一步就多得一分。你可以点击方向按钮，也可以在迷宫上点一下再用键盘方向键。</p>
+    <p><b>策略与价值。</b>小蘑菇在训练中为每个格子的四个动作各记一个分数 Q，估计从这里选这个动作、以后每步都选最优动作时能拿到的累计奖励。“策略”用箭头表示当前分数最高的一个动作，“价值”显示这个最高分。旗子处已经不需要行动，价值为 0。训练初期或很少走到的岔路上，分数可能偏高，箭头也可能指向死胡同。</p>
+    <p id="values"></p>
+    <p><b>训练。</b>所有分数从 0 开始。每走一步，小蘑菇用“−1 加上下一格的最高分”替换刚才那个动作的分数。这是确定性迷宫中的 Q 学习，学习率和折扣因子都取 1。到达终点或走满 160 步就重新出发。步数上限只用于截断采样。</p>
+    <p><b>探索与利用。</b>探索率是训练时随机选动作的概率，其余时候小蘑菇选分数最高的动作，并列时随机选。试试分别用 20% 和 100% 从头训练，比较在步数上限内到达终点的回合数。演示时始终按最高分走，并列时按上、左、下、右的顺序选。</p>
+    <p><b>再试一次。</b>手动走和演示策略都不会更新分数。“回到起点”保留训练结果，“重置实验”清空所有分数并恢复默认探索率。</p>
+  </details>
+</main>
+<script>
+'use strict';
+const $ = id => document.getElementById(id);
+const buttons = [...document.querySelectorAll('[data-action]')];
+const layers = [...document.querySelectorAll('[data-layer]')];
+
+// 图 1.17 的最后一个箭头走出迷宫，旗子放在出口外。
+const rows = [
+  '#......##',
+  'S.##.#.##',
+  '#..##..##',
+  '##..#.###',
+  '#.#.#..##',
+  '#....#..G'
+];
+const cols = rows[0].length;
+const map = rows.join('');
+const start = map.indexOf('S');
+const goal = map.indexOf('G');
+const x = s => s % cols;
+const y = s => Math.floor(s / cols);
+const offset = s => `translate(${80 * x(s)} ${80 * y(s)})`;
+const coords = s => `(${x(s) + 1}, ${y(s) + 1})`;
+const directions = [
+  { dx: 0, dy: -1, name: '向上', key: 'ArrowUp', angle: -90 },
+  { dx: -1, dy: 0, name: '向左', key: 'ArrowLeft', angle: 180 },
+  { dx: 0, dy: 1, name: '向下', key: 'ArrowDown', angle: 90 },
+  { dx: 1, dy: 0, name: '向右', key: 'ArrowRight', angle: 0 }
+];
+function transition(s, action) {
+  const {dx, dy} = directions[action];
+  const c = x(s) + dx, r = y(s) + dy;
+  if (r < 0 || r >= rows.length || c < 0 || c >= cols || rows[r][c] === '#') return s;
+  return r * cols + c;
+}
+
+// 只有训练会更新 Q。固定伪随机序列，方便重置后比较不同探索率。
+let seed, q, visited, episodes;
+function random() {
+  seed = (1664525 * seed + 1013904223) >>> 0;
+  return seed / 4294967296;
+}
+const value = s => Math.max(...q[s]);
+const greedy = s => q[s].indexOf(value(s));
+function trainEpisode(epsilon) {
+  let s = start;
+  for (let t = 0; t < 160; t++) {
+    let a;
+    if (random() < epsilon) {
+      a = Math.floor(random() * 4);
+    } else {
+      const best = value(s);
+      const ties = [0, 1, 2, 3].filter(i => q[s][i] === best);
+      a = ties[Math.floor(random() * ties.length)];
+    }
+    const next = transition(s, a);
+    visited.add(s);
+    q[s][a] = -1 + value(next);
+    if (next === goal) return true;
+    s = next;
+  }
+  return false;
+}
+
+let state, steps, trail, layer, mode, timer;
+const draw = (parent, tag, attrs) => {
+  const node = document.createElementNS('http://www.w3.org/2000/svg', tag);
+  for (const [key, val] of Object.entries(attrs)) node.setAttribute(key, val);
+  parent.appendChild(node);
+  return node;
+};
+const spaces = [];
+for (let s = 0; s < map.length; s++) {
+  const tile = draw($('tiles'), 'g', {transform: offset(s)});
+  if (map[s] === '#') {
+    draw(tile, 'use', {href: '#bush', transform: `rotate(${s % 3 === 1 ? -90 : 0} 40 40)`});
+    if ([2, 8, 18, 31, 39, 50].includes(s)) draw(tile, 'use', {href: '#flower', x: 24, y: 43});
+    continue;
+  }
+  spaces.push(s);
+  draw(tile, 'rect', {width: 80, height: 80, fill: s === goal ? '#ffe799' : s === start ? '#c2efd7' : '#fff3d8', stroke: '#ddcaa6', 'stroke-width': 2});
+  if (s === goal) draw(tile, 'use', {href: '#flag'});
+  if (s === start) {
+    draw(tile, 'circle', {id: 'startMark', cx: 40, cy: 40, r: 24, fill: 'none', stroke: '#46987c', 'stroke-width': 4, 'stroke-dasharray': '5 6'});
+  }
+}
+function showMap() {
+  const seeingTrail = layer === 'trail';
+  $('trace').style.display = seeingTrail ? '' : 'none';
+  $('startMark').style.display = seeingTrail ? '' : 'none';
+  $('trace').setAttribute('points', trail.map(s => `${x(s)*80+40},${y(s)*80+40}`).join(' '));
+  $('mushroom').style.transform = `translate(${x(state)*80}px,${y(state)*80}px)`;
+  const reduced = (!seeingTrail && episodes > 0) || state === goal;
+  $('avatar').setAttribute('transform', reduced ? 'translate(1 1) scale(.48)' : '');
+  $('mushroom').firstElementChild.style.display = reduced ? 'none' : '';
+  const overlay = $('overlay');
+  overlay.replaceChildren();
+  if (seeingTrail) {
+    $('readout').textContent = '薄荷绿格是起点，虚线记录本回合走过的路。';
+    return;
+  }
+  const policy = layer === 'policy';
+  $('readout').textContent = !episodes ? '先训练小蘑菇，观察地图上发生的变化。'
+    : policy ? '箭头指向当前估计回报最高的动作，问号表示尚未探索。'
+    : '数字是从该格出发的估计回报，越接近 0 越好。';
+  if (!episodes) return;
+  for (const s of spaces) {
+    if (s === goal && policy) continue;
+    const g = draw(overlay, 'g', {transform: offset(s)});
+    const known = visited.has(s) || s === goal;
+    if (known && s !== goal) {
+      draw(g, 'rect', {x: 1, y: 1, width: 78, height: 78, fill: '#61ce98',
+        opacity: policy ? .16 : Math.max(.05, .78 + value(s) * .035)});
+    }
+    const shift = s === state || s === goal;
+    if (known && policy) {
+      const size = shift ? 1.65 : 2.05;
+      draw(g, 'use', {href: '#arrowIcon', fill: 'none', stroke: '#11624f', 'stroke-width': 2.8,
+        'stroke-linecap': 'round', 'stroke-linejoin': 'round',
+        transform: `translate(${shift ? '48 51' : '40 40'}) rotate(${directions[greedy(s)].angle}) scale(${size}) translate(-12 -12)`});
+    } else {
+      if (s === goal) draw(g, 'circle', {cx: 54, cy: 55, r: 20, fill: '#fff6da'});
+      draw(g, 'text', {x: shift ? 49 : 40, y: shift ? 64 : 51, 'text-anchor': 'middle',
+        fill: '#174937', 'font-weight': 700, 'font-size': shift ? 29 : 33}).textContent =
+          known ? String(value(s)).replace('-', '−') : '?';
+    }
+  }
+}
+function setLayer(next) {
+  layer = next;
+  for (const button of layers) button.setAttribute('aria-pressed', button.dataset.layer === next);
+  showMap();
+}
+function say(text, tone = '') {
+  $('message').dataset.tone = tone;
+  $('message').textContent = text;
+}
+function update() {
+  $('position').textContent = coords(state);
+  const scores = directions.map((d, a) => d.name + ' ' + q[state][a]).join('，');
+  $('values').textContent = state === goal ? '已到终点，无需再选动作。'
+    : '当前格的四个动作分数分别为' + scores + '。';
+  $('reward').textContent = steps ? '−1' : '—';
+  $('total').textContent = steps ? '−' + steps : '0';
+  $('steps').textContent = steps;
+  $('episodes').textContent = `已训练 ${episodes} 回合`;
+  showMap();
+}
+function setMode(next) {
+  clearInterval(timer);
+  mode = next;
+  const playing = mode === 'playing', training = mode === 'training';
+  for (const b of buttons) b.disabled = playing || training || state === goal;
+  $('epsilon').disabled = training;
+  $('train').disabled = playing || training;
+  $('restart').disabled = training;
+  $('play').disabled = training || !episodes;
+  $('play').lastElementChild.textContent = playing ? '暂停演示' : mode === 'paused' ? '继续演示' : '演示策略';
+  $('playIcon').setAttribute('d', playing ? 'M8 5v14M16 5v14' : 'm6 4 13 8-13 8z');
+}
+function restart() {
+  state = start;
+  steps = 0;
+  trail = [start];
+  setMode('manual');
+  update();
+  say('试试第一步往哪走。');
+}
+function reset() {
+  seed = 285;
+  q = Array.from(map, () => [0, 0, 0, 0]);
+  visited = new Set();
+  episodes = 0;
+  $('epsilon').value = 20;
+  $('rate').textContent = '20%';
+  layer = 'trail';
+  restart();
+  setLayer(layer);
+}
+function move(a) {
+  const prev = state;
+  state = transition(state, a);
+  steps++;
+  if (state !== prev) trail.push(state);
+  update();
+  if (state === goal) {
+    setMode('done');
+    const result = steps === 16 ? '走出了最短路线！' : `比最短路线多走 ${steps - 16} 步。`;
+    say(`${steps} 步到达终点，${result}`, 'won');
+  } else if (mode === 'playing' && (state === prev || trail.slice(0, -1).includes(state))) {
+    setMode('manual');
+    say('策略陷入循环，继续训练后再试试。', 'warning');
+  } else {
+    const dir = directions[a].name;
+    if (state === prev) say(`${dir}撞墙了，留在原地也会扣 1 分。`, 'warning');
+    else say(`${coords(prev)} ${dir} → ${coords(state)}，奖励 −1。`);
+  }
+}
+function manualMove(a) {
+  if (buttons[a].disabled) return;
+  if (mode === 'paused') setMode('manual');
+  move(a);
+}
+function train() {
+  restart();
+  setMode('training');
+  setLayer('value');
+  const epsilon = Number($('epsilon').value) / 100;
+  const target = episodes + 100;
+  let hits = 0;
+  say('正在试错，观察各格的估计价值如何变化。');
+  timer = setInterval(() => {
+    for (let i = 0; i < 2; i++) {
+      if (trainEpisode(epsilon)) hits++;
+      episodes++;
+    }
+    update();
+    if (episodes === target) {
+      setMode('manual');
+      setLayer('policy');
+      say(`100 回合中有 ${hits} 次到达终点。点击“演示策略”看走法。`);
+    }
+  }, 48);
+}
+function play() {
+  if (mode === 'playing') {
+    setMode('paused');
+    say('已暂停。可以继续演示，或选方向接手。');
+    return;
+  }
+  if (mode !== 'paused') restart();
+  setMode('playing');
+  say('从当前位置出发，每步选择估计回报最高的动作。');
+  timer = setInterval(() => move(greedy(state)), 410);
+}
+for (const button of buttons) button.onclick = () => manualMove(Number(button.dataset.action));
+for (const button of layers) button.onclick = () => setLayer(button.dataset.layer);
+$('epsilon').oninput = () => { $('rate').textContent = $('epsilon').value + '%'; };
+$('train').onclick = train;
+$('play').onclick = play;
+$('restart').onclick = restart;
+$('clear').onclick = reset;
+document.addEventListener('keydown', e => {
+  if (e.target === $('epsilon') || e.altKey || e.ctrlKey || e.metaKey || e.shiftKey) return;
+  const action = directions.findIndex(d => d.key === e.key);
+  if (action < 0 || buttons[action].disabled) return;
+  e.preventDefault();
+  manualMove(action);
+});
+reset();
+
+// 与教材同源时，随正文宽度和说明栏高度调整 iframe。
+if (self !== top) {
+  document.documentElement.classList.add('embedded');
+  if (window.frameElement && window.ResizeObserver) {
+    const main = document.querySelector('main');
+    new ResizeObserver(() => {
+      window.frameElement.style.height = Math.ceil(main.getBoundingClientRect().height) + 'px';
+    }).observe(main);
+  }
+}
+</script>
+</body>
+</html>
