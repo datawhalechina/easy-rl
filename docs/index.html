@@ -16,6 +16,9 @@
       overflow-x: auto;
       overflow-y: hidden;
     }
+    body:is([data-page="GRPO.md"], [data-page="HW1.md"], [data-page="HW5.md"]) .markdown-section :not(pre) > code {
+      overflow-wrap: break-word;
+    }
   </style>
 </head>
 <body>
@@ -45,7 +48,7 @@
             // 每次开始解析 Markdown 内容时调用
             // 将所有../img替换成img
             // https://github.com/docsifyjs/docsify/issues/936
-            return content.replace(/..\/img/g, "img");
+            return content.replace(/\.\.\/img/g, "img");
           })
 
           // hook.doneEach(function () {

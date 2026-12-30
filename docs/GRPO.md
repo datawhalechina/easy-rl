@@ -6,7 +6,7 @@
 
 **截止时间为 4 月 1 日 23:59**（原文未注明时区）。
 
-[英文原版 PDF](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/static/homeworks/hw4.pdf) · [作业起始代码](./hw4/)
+[英文原版 PDF](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/static/homeworks/hw4.pdf) · [作业起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw4)
 
 <a id="s1"></a>
 
@@ -14,7 +14,7 @@
 
 本次作业的目标是了解现代大语言模型（LLM）的强化学习后训练在实践中如何运作。你将实现利用结果奖励微调基础语言模型所需的关键算法组件，再通过一组小规模对照实验，比较 GR-REINFORCE 和 GRPO。
 
-起始代码位于本文档同级的 [`hw4/` 目录](./hw4/)。
+起始代码位于本文档同级的 [`hw4/` 目录](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw4)。
 
 本次作业的全部实验都已配置为在 Modal 上使用 H100 GPU 运行。课程提供的 Modal 额度应当绰绰有余。只要实现正确，模型表现的提升应该足够稳定，无须用多个随机种子重复实验。建议本次作业使用的额度少于课程 Modal 总额度的三分之一，约合 40 个 H100 GPU 小时。实际上，约 8 个 H100 GPU 小时就能完成本次作业。建议尽早开始。
 
@@ -259,7 +259,7 @@ uvx wandb login
 
 第一条命令在本地安装依赖。第二条完成 Modal 身份验证。第三条登录 WandB，以便训练任务能够远程记录日志，并在运行环境的本地文件系统中写入实验产物。
 
-> **译注**　作业根目录为 [`hw4/`](./hw4/)，其中包含 [`pyproject.toml`](./hw4/pyproject.toml)、[`README.md`](./hw4/README.md) 和 [`scripts/`](./hw4/scripts/)。请在作业根目录下运行文中的训练命令。
+> **译注**　作业根目录为 [`hw4/`](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw4)，其中包含 [`pyproject.toml`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw4/pyproject.toml)、[`README.md`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw4/README.md) 和 [`scripts/`](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw4/scripts)。请在作业根目录下运行文中的训练命令。
 
 <a id="s3-2"></a>
 
@@ -279,14 +279,14 @@ uvx wandb login
 
 开始实现之前，请按以下顺序阅读代码。这个顺序与一次训练迭代中的数据流向一致。
 
-1. [`hw4/train.py`](./hw4/hw4/train.py)
-2. [`hw4/models/logprobs.py`](./hw4/hw4/models/logprobs.py)
-3. [`hw4/rollout/rollout_buffer.py`](./hw4/hw4/rollout/rollout_buffer.py)
-4. [`hw4/rl/reinforce.py`](./hw4/hw4/rl/reinforce.py)
-5. [`hw4/rl/grpo.py`](./hw4/hw4/rl/grpo.py)
-6. [`hw4/tasks/format_copy.py`](./hw4/hw4/tasks/format_copy.py)
-7. [`hw4/tasks/math_hard.py`](./hw4/hw4/tasks/math_hard.py)
-8. [`hw4/rollout/hf_sampler.py`](./hw4/hw4/rollout/hf_sampler.py)
+1. [`hw4/train.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw4/hw4/train.py)
+2. [`hw4/models/logprobs.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw4/hw4/models/logprobs.py)
+3. [`hw4/rollout/rollout_buffer.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw4/hw4/rollout/rollout_buffer.py)
+4. [`hw4/rl/reinforce.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw4/hw4/rl/reinforce.py)
+5. [`hw4/rl/grpo.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw4/hw4/rl/grpo.py)
+6. [`hw4/tasks/format_copy.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw4/hw4/tasks/format_copy.py)
+7. [`hw4/tasks/math_hard.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw4/hw4/tasks/math_hard.py)
+8. [`hw4/rollout/hf_sampler.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw4/hw4/rollout/hf_sampler.py)
 
 虽然不需要删除或重写任务文件中的内容，但仍然值得仔细阅读。这些文件明确规定了奖励怎样计算、评估时会记录哪些指标。
 

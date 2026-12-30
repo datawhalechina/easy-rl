@@ -4,7 +4,7 @@
 
 **课程原定截止时间为 2026 年 2 月 11 日 23:59**（原文未注明时区）。
 
-[英文原题](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/static/homeworks/hw1.pdf) · [作业起始代码](./hw1/) · [环境配置与运行说明](./hw1/README.md) · [第二十二章 历史信息与多峰动作分布](https://datawhalechina.github.io/easy-rl/#/chapter22/chapter22)
+[英文原题](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/static/homeworks/hw1.pdf) · [作业起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw1) · [环境配置与运行说明](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw1/README.md) · [第二十二章 历史信息与多峰动作分布](https://datawhalechina.github.io/easy-rl/#/chapter22/chapter22)
 
 [简介](#s1) · [MSE 实现与实验](#s2-1) · [流匹配实现与实验](#s3-1) · [参考文献](#refs)
 
@@ -25,7 +25,7 @@
 
 两种策略各提交一次最佳运行的完整记录，包含评估视频。两份记录与代码一起打包，报告另外提交。具体文件结构见[第 4 节](#s4)。
 
-**代码补充。** 起始代码中的 [`evaluate_policy`](./hw1/src/hw1_imitation/evaluation.py) 每次运行 100 个评估回合，先取每个回合出现过的最大奖励，再对 100 个数求平均，结果记为 `eval/mean_reward`。请用这个指标对照表中的奖励要求。
+**代码补充。** 起始代码中的 [`evaluate_policy`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw1/src/hw1_imitation/evaluation.py) 每次运行 100 个评估回合，先取每个回合出现过的最大奖励，再对 100 个数求平均，结果记为 `eval/mean_reward`。请用这个指标对照表中的奖励要求。
 
 <a id="s2"></a>
 
@@ -52,15 +52,15 @@ $$
 
 ### 2.1　实现与实验
 
-第一部分需要实现 MSE 策略和主训练循环。建议先读以下文件。所有路径都相对于 [`hw1/`](./hw1/) 目录。
+第一部分需要实现 MSE 策略和主训练循环。建议先读以下文件。所有路径都相对于 [`hw1/`](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw1) 目录。
 
 | 文件 | 需要了解的内容 |
 | --- | --- |
-| [`README.md`](./hw1/README.md) | 配置 `uv`、登录 Weights & Biases（WandB）及可选的 Modal 运行方式 |
-| [`src/hw1_imitation/data.py`](./hw1/src/hw1_imitation/data.py) | 数据集类，以及 Push-T 数据的下载、解压与加载 |
-| [`src/hw1_imitation/model.py`](./hw1/src/hw1_imitation/model.py) | 策略基类 `BasePolicy`、损失函数和采样接口 |
-| [`src/hw1_imitation/evaluation.py`](./hw1/src/hw1_imitation/evaluation.py) | 评估函数 `evaluate_policy` 的调用方式，无需修改此文件 |
-| [`src/hw1_imitation/train.py`](./hw1/src/hw1_imitation/train.py) | 训练配置、数据加载器和待补全的主循环 |
+| [`README.md`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw1/README.md) | 配置 `uv`、登录 Weights & Biases（WandB）及可选的 Modal 运行方式 |
+| [`src/hw1_imitation/data.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw1/src/hw1_imitation/data.py) | 数据集类，以及 Push-T 数据的下载、解压与加载 |
+| [`src/hw1_imitation/model.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw1/src/hw1_imitation/model.py) | 策略基类 `BasePolicy`、损失函数和采样接口 |
+| [`src/hw1_imitation/evaluation.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw1/src/hw1_imitation/evaluation.py) | 评估函数 `evaluate_policy` 的调用方式，无需修改此文件 |
+| [`src/hw1_imitation/train.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw1/src/hw1_imitation/train.py) | 训练配置、数据加载器和待补全的主循环 |
 
 **需要完成的工作**
 
@@ -141,7 +141,7 @@ $$
 
 ### 3.1　实现与实验
 
-这一部分只需在 [`model.py`](./hw1/src/hw1_imitation/model.py) 中补全 `FlowMatchingPolicy` 的 `TODO`，复用第一部分的训练循环。课程组建议沿用 MSE 策略的 MLP 结构。**记得把流匹配时间 $\tau$ 也传给网络。**
+这一部分只需在 [`model.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw1/src/hw1_imitation/model.py) 中补全 `FlowMatchingPolicy` 的 `TODO`，复用第一部分的训练循环。课程组建议沿用 MSE 策略的 MLP 结构。**记得把流匹配时间 $\tau$ 也传给网络。**
 
 **代码补充。** 在 `hw1/` 目录中，补全流匹配策略后可使用下列命令启动训练。
 
@@ -204,4 +204,4 @@ submit.zip
 1. Cheng Chi、Zhenjia Xu、Siyuan Feng、Eric Cousineau、Yilun Du、Benjamin Burchfiel、Russ Tedrake、Shuran Song（2025）. *Diffusion Policy: Visuomotor Policy Learning via Action Diffusion*. The International Journal of Robotics Research, 44(10–11), 1684–1704.
 2. Diederik P. Kingma（2014）. *Adam: A Method for Stochastic Optimization*. arXiv 1412.6980.
 
-图 1 来自英文原题第 1 页。起始代码取自[伯克利课程仓库的 HW1 目录](https://github.com/berkeleydeeprlcourse/homework_spring2026/tree/59e40fc035374fd9b29195a4c3bef02690b515b5/hw1)，随附[原始 MIT 许可证](./hw1/LICENSE)。
+图 1 来自英文原题第 1 页。起始代码取自[伯克利课程仓库的 HW1 目录](https://github.com/berkeleydeeprlcourse/homework_spring2026/tree/59e40fc035374fd9b29195a4c3bef02690b515b5/hw1)，随附[原始 MIT 许可证](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw1/LICENSE)。

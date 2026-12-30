@@ -4,7 +4,7 @@
 
 **课程原定截止时间为 2026 年 4 月 19 日 23:59**（原文未注明时区）。
 
-[英文原题](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/static/homeworks/hw5.pdf) · [作业起始代码](./hw5/) · [本地与 Modal 运行说明](./hw5/README.md) · [第二十三章 离线强化学习](https://datawhalechina.github.io/easy-rl/#/chapter23/chapter23)
+[英文原题](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/static/homeworks/hw5.pdf) · [作业起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw5) · [本地与 Modal 运行说明](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw5/README.md) · [第二十三章 离线强化学习](https://datawhalechina.github.io/easy-rl/#/chapter23/chapter23)
 
 <a id="s1"></a>
 
@@ -101,15 +101,15 @@ $$
 
 ### 2.2　实现与实验
 
-第一部分要求在 [`src/agents/sacbc_agent.py`](./hw5/src/agents/sacbc_agent.py) 中补全 `TODO`，然后分别为两个必做任务调整 BC 系数 $\alpha$。开始前建议按下列顺序读代码。
+第一部分要求在 [`src/agents/sacbc_agent.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw5/src/agents/sacbc_agent.py) 中补全 `TODO`，然后分别为两个必做任务调整 BC 系数 $\alpha$。开始前建议按下列顺序读代码。
 
 | 文件 | 作用 |
 | --- | --- |
-| [`src/scripts/run.py`](./hw5/src/scripts/run.py) | 训练主循环和命令行参数 |
-| [`src/networks/rl_networks.py`](./hw5/src/networks/rl_networks.py) | Q 函数与策略的网络结构 |
-| [`src/configs/sacbc_config.py`](./hw5/src/configs/sacbc_config.py) | 构造网络，生成 SAC+BC 配置 |
+| [`src/scripts/run.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw5/src/scripts/run.py) | 训练主循环和命令行参数 |
+| [`src/networks/rl_networks.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw5/src/networks/rl_networks.py) | Q 函数与策略的网络结构 |
+| [`src/configs/sacbc_config.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw5/src/configs/sacbc_config.py) | 构造网络，生成 SAC+BC 配置 |
 
-这次新增了 `ogbench` 依赖。先进入 [`hw5/`](./hw5/) 目录，用 `uv` 安装依赖。以下各组命令都在这个目录中运行。若已在该目录内，直接执行 `uv sync` 即可。
+这次新增了 `ogbench` 依赖。先进入 [`hw5/`](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw5) 目录，用 `uv` 安装依赖。以下各组命令都在这个目录中运行。若已在该目录内，直接执行 `uv sync` 即可。
 
 ```bash
 cd hw5
@@ -155,7 +155,7 @@ uv run src/scripts/run.py --run_group=q1 --base_config=sacbc \
 
 - 原题为了简洁，在贝尔曼目标中省略了终止信号。实现时记得使用 `done`，真正终止后的未来价值贡献为零。
 - 为节省计算，本次作业允许在每项任务中只交单个最佳随机种子的结果，种子可自选。正式研究通常应汇报多个随机种子的平均表现。
-- 调试时可以暂时关闭 `@torch.compile`。扫描超参数时，课程组建议用一张 GPU 并行跑 4 个智能体，单个智能体的训练速度通常不会明显降低。[运行说明](./hw5/README.md)提供了本地、Modal、并行任务和下载日志的示例。
+- 调试时可以暂时关闭 `@torch.compile`。扫描超参数时，课程组建议用一张 GPU 并行跑 4 个智能体，单个智能体的训练速度通常不会明显降低。[运行说明](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw5/README.md)提供了本地、Modal、并行任务和下载日志的示例。
 
 <a id="s3"></a>
 
@@ -214,7 +214,7 @@ IQL 比 SAC+BC 多一个主要超参数，实践中往往对超参数变化没�
 
 ### 3.2　实现与实验
 
-在 [`src/agents/iql_agent.py`](./hw5/src/agents/iql_agent.py) 中补全 `TODO`。默认参数见 [`src/configs/iql_config.py`](./hw5/src/configs/iql_config.py)。建议先试 $\alpha\in\{1,3,10\}$。
+在 [`src/agents/iql_agent.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw5/src/agents/iql_agent.py) 中补全 `TODO`。默认参数见 [`src/configs/iql_config.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw5/src/configs/iql_config.py)。建议先试 $\alpha\in\{1,3,10\}$。
 
 **必做实验一**　在 `cube-single` 上训练 100 万步，成功率须超过 60%。
 
@@ -357,7 +357,7 @@ $$
 
 ### 4.4　实现与实验
 
-在 [`src/agents/fql_agent.py`](./hw5/src/agents/fql_agent.py) 中补全 `TODO`。网络和默认参数见 [`src/configs/fql_config.py`](./hw5/src/configs/fql_config.py)。
+在 [`src/agents/fql_agent.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw5/src/agents/fql_agent.py) 中补全 `TODO`。网络和默认参数见 [`src/configs/fql_config.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw5/src/configs/fql_config.py)。
 
 **必做实验一**　`cube-single` 在第 100 万步的**最终成功率**须超过 80%。
 
@@ -483,4 +483,4 @@ submit.zip
 8. Seohong Park、Qiyang Li、Sergey Levine（2025b）. *Flow Q-Learning*. ICML.
 9. Zhendong Wang、Jonathan J. Hunt、Mingyuan Zhou（2023）. *Diffusion Policies as an Expressive Policy Class for Offline Reinforcement Learning*. ICLR.
 
-起始代码取自[伯克利课程仓库的 HW5 目录](https://github.com/berkeleydeeprlcourse/homework_spring2026/tree/59e40fc035374fd9b29195a4c3bef02690b515b5/hw5)，随附[原始 MIT 许可证](./hw5/LICENSE)。本页的两幅插图分别来自英文原题第 1、7 页。
+起始代码取自[伯克利课程仓库的 HW5 目录](https://github.com/berkeleydeeprlcourse/homework_spring2026/tree/59e40fc035374fd9b29195a4c3bef02690b515b5/hw5)，随附[原始 MIT 许可证](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw5/LICENSE)。本页的两幅插图分别来自英文原题第 1、7 页。
