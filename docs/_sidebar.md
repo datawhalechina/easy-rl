@@ -36,6 +36,8 @@
 - [第二十三章 行为的监督学习（二）历史信息与多峰动作分布](chapter23/chapter23)
 - [第二十四章 离线强化学习](chapter24/chapter24)
 - [第二十五章 离线强化学习算法](chapter25/chapter25)
+- [第二十六章 演员与评论员的训练方法](chapter26/chapter26)
+- [第二十七章 强化学习中的探索](chapter27/chapter27)
 - [ICLR'25 Oral 强化学习玩MineCraft](chapter14/ls-imagine)
 - [视觉强化学习论文清单（Awesome Visual RL）](chapter15/chapter15)
 - [世界模型的本质](chapter16/chapter16)
