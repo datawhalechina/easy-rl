@@ -2,8 +2,6 @@
 
 **加州大学伯克利分校 CS 185/285｜深度强化学习、决策与控制｜2026 年春季**
 
-**课程原定截止时间为 2026 年 4 月 19 日 23:59**（原文未注明时区）。
-
 [英文原题](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/static/homeworks/hw5.pdf) · [离线强化学习起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/offline-rl) · [本地与 Modal 运行说明](https://github.com/datawhalechina/easy-rl/blob/master/docs/offline-rl/README.md) · [第十九章 离线强化学习](https://datawhalechina.github.io/easy-rl/#/chapter23/chapter23)
 
 <a id="s1"></a>

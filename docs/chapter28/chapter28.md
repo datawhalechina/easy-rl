@@ -1,6 +1,6 @@
 # 第二十三章 最大熵强化学习与逆强化学习
 
-> 加州大学伯克利分校 CS 185/285，2026 年春季第 13 讲，Sergey Levine 主讲。原题为 *Control as Variational Inference*。本章插图按原课件页码编号，略去纯标题页。字幕从 3:04 开始，老师在 53:15 这一条字幕中结束授课。下一讲接着讨论的采样与对抗模仿方法见[第十六章第 1 节](https://datawhalechina.github.io/easy-rl/#/chapter19/chapter19?id=_161-奖励学习与逆强化学习)。标有「补充」的推导、算例与章末小结供自学参考。
+> 加州大学伯克利分校 CS 185/285，2026 年春季第 13 讲，Sergey Levine 主讲。原题为 *Control as Variational Inference*。本章插图按原课件页码编号，略去纯标题页。下一讲接着讨论的采样与对抗模仿方法见[第十六章第 1 节](https://datawhalechina.github.io/easy-rl/#/chapter19/chapter19?id=_161-奖励学习与逆强化学习)。标有「补充」的推导、算例与章末小结供自学参考。
 
 今天我买了一张彩票。明天你看见我戴着一条大金链子，开着法拉利来上课。你会猜我中了大奖吗？现在把时间拨回今天。你会建议我为了明天开上法拉利去买彩票吗？
 

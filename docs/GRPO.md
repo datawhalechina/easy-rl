@@ -4,8 +4,6 @@
 
 **加州大学伯克利分校 CS 185/285｜深度强化学习、决策与控制｜2026 年春季**
 
-**截止时间为 4 月 1 日 23:59**（原文未注明时区）。
-
 [英文原版 PDF](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/static/homeworks/hw4.pdf) · [组相对策略优化起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/grpo)
 
 <a id="s1"></a>

@@ -1,6 +1,6 @@
 # 第二十八章 从模仿学习到强化学习
 
-> 本章根据 Sergey Levine 老师在加州大学伯克利分校主讲的 [CS 185/285《深度强化学习》（2026 年春季）](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/) 第 4 讲 *Reinforcement Learning Basics* 的课件与课堂字幕整理。第 28.1、28.2 节接续[第十八章](https://datawhalechina.github.io/easy-rl/#/chapter22/chapter22)，对应第 4 讲字幕 4:19 至 26:50。图 28.S15、28.S16、28.S20 至 28.S23、28.S25 和 28.S26 取自第 3 讲课件，S 后的数字为原页码。自第 28.3 节起，图号末尾的数字对应第 4 讲课件页码。略去封面、纯标题页和课间休息页。标有「补充」的图解、推导、算例和练习供自学使用。
+> 本章根据 Sergey Levine 老师在加州大学伯克利分校主讲的 [CS 185/285《深度强化学习》（2026 年春季）](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/) 第 4 讲 *Reinforcement Learning Basics* 的课件与课堂字幕整理。第 28.1、28.2 节接续[第十八章](https://datawhalechina.github.io/easy-rl/#/chapter22/chapter22)。图 28.S15、28.S16、28.S20 至 28.S23、28.S25 和 28.S26 取自第 3 讲课件，S 后的数字为原页码。自第 28.3 节起，图号末尾的数字对应第 4 讲课件页码。略去封面、纯标题页和课间休息页。标有「补充」的图解、推导、算例和练习供自学使用。
 
 汽车开到一段弯路上，车身稍稍偏左。坐在旁边的教练说「方向盘往右打一点」，我们就有了一条可以用来训练驾驶策略的示范。如果教练不在车上，记录仪只告诉我们汽车最后有没有开出车道，还能学会什么时候该打方向盘吗？
 
