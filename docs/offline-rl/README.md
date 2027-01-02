@@ -12,13 +12,13 @@
 
 ## 配置环境
 
-`uv` 安装、WandB 登录和 Modal 基本用法见[模仿学习实战的环境配置说明](../hw1/README.md)。本实战还需要 OGBench。请进入本仓库的 `docs/hw5/` 目录，再同步当前项目的依赖。
+`uv` 安装、WandB 登录和 Modal 基本用法见[模仿学习实战的环境配置说明](../imitation-learning/README.md)。本实战还需要 OGBench。请进入本仓库的 `docs/offline-rl/` 目录，再同步当前项目的依赖。
 
 ```bash
 uv sync
 ```
 
-以下命令均在 `docs/hw5/` 中运行，以 SAC+BC 在 `cube-single` 上的实验为例。先补全对应的算法，再启动训练。
+以下命令均在 `docs/offline-rl/` 中运行，以 SAC+BC 在 `cube-single` 上的实验为例。先补全对应的算法，再启动训练。
 
 ## 在本地训练
 

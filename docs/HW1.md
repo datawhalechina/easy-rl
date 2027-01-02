@@ -4,7 +4,7 @@
 
 **课程原定截止时间为 2026 年 2 月 11 日 23:59**（原文未注明时区）。
 
-[英文原题](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/static/homeworks/hw1.pdf) · [模仿学习起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw1) · [环境配置与运行说明](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw1/README.md) · [第十八章 历史信息与多峰动作分布](https://datawhalechina.github.io/easy-rl/#/chapter22/chapter22)
+[英文原题](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/static/homeworks/hw1.pdf) · [模仿学习起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/imitation-learning) · [环境配置与运行说明](https://github.com/datawhalechina/easy-rl/blob/master/docs/imitation-learning/README.md) · [第十八章 历史信息与多峰动作分布](https://datawhalechina.github.io/easy-rl/#/chapter22/chapter22)
 
 [简介](#s1) · [MSE 实现与实验](#s2-1) · [流匹配实现与实验](#s3-1) · [参考文献](#refs)
 
@@ -25,7 +25,7 @@
 
 两种策略各提交一次最佳运行的完整记录，包含评估视频。两份记录与代码一起打包，报告另外提交。具体文件结构见[第 4 节](#s4)。
 
-**代码补充。** 起始代码中的 [`evaluate_policy`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw1/src/hw1_imitation/evaluation.py) 每次运行 100 个评估回合，先取每个回合出现过的最大奖励，再对 100 个数求平均，结果记为 `eval/mean_reward`。请用这个指标对照表中的奖励要求。
+**代码补充。** 起始代码中的 [`evaluate_policy`](https://github.com/datawhalechina/easy-rl/blob/master/docs/imitation-learning/src/imitation_learning/evaluation.py) 每次运行 100 个评估回合，先取每个回合出现过的最大奖励，再对 100 个数求平均，结果记为 `eval/mean_reward`。请用这个指标对照表中的奖励要求。
 
 <a id="s2"></a>
 
@@ -52,15 +52,15 @@ $$
 
 ### 2.1　实现与实验
 
-第一部分需要实现 MSE 策略和主训练循环。建议先读以下文件。所有路径都相对于 [`hw1/`](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw1) 目录。
+第一部分需要实现 MSE 策略和主训练循环。建议先读以下文件。所有路径都相对于 [`imitation-learning/`](https://github.com/datawhalechina/easy-rl/tree/master/docs/imitation-learning) 目录。
 
 | 文件 | 需要了解的内容 |
 | --- | --- |
-| [`README.md`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw1/README.md) | 配置 `uv`、登录 Weights & Biases（WandB）及可选的 Modal 运行方式 |
-| [`src/hw1_imitation/data.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw1/src/hw1_imitation/data.py) | 数据集类，以及 Push-T 数据的下载、解压与加载 |
-| [`src/hw1_imitation/model.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw1/src/hw1_imitation/model.py) | 策略基类 `BasePolicy`、损失函数和采样接口 |
-| [`src/hw1_imitation/evaluation.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw1/src/hw1_imitation/evaluation.py) | 评估函数 `evaluate_policy` 的调用方式，无需修改此文件 |
-| [`src/hw1_imitation/train.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw1/src/hw1_imitation/train.py) | 训练配置、数据加载器和待补全的主循环 |
+| [`README.md`](https://github.com/datawhalechina/easy-rl/blob/master/docs/imitation-learning/README.md) | 配置 `uv`、登录 Weights & Biases（WandB）及可选的 Modal 运行方式 |
+| [`src/imitation_learning/data.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/imitation-learning/src/imitation_learning/data.py) | 数据集类，以及 Push-T 数据的下载、解压与加载 |
+| [`src/imitation_learning/model.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/imitation-learning/src/imitation_learning/model.py) | 策略基类 `BasePolicy`、损失函数和采样接口 |
+| [`src/imitation_learning/evaluation.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/imitation-learning/src/imitation_learning/evaluation.py) | 评估函数 `evaluate_policy` 的调用方式，无需修改此文件 |
+| [`src/imitation_learning/train.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/imitation-learning/src/imitation_learning/train.py) | 训练配置、数据加载器和待补全的主循环 |
 
 **需要完成的工作**
 
@@ -79,18 +79,18 @@ $$
 
 一个小型 MLP 在笔记本电脑 CPU 上通常几分钟就能训练完成。课程组建议使用 PyTorch 内置的 Adam 优化器（Kingma，2014），并尝试用 `torch.compile` 加速单步训练。除必需的评估指标外，还可以用 WandB 记录损失、训练速度等信息。
 
-**代码补充。** 在包含 `hw1/` 的目录下打开终端，先查看训练参数并登录 WandB。已在 `hw1/` 中时可跳过第一行。
+**代码补充。** 在包含 `imitation-learning/` 的目录下打开终端，先查看训练参数并登录 WandB。已在 `imitation-learning/` 中时可跳过第一行。
 
 ```bash
-cd hw1
-uv run src/hw1_imitation/train.py --help
+cd imitation-learning
+uv run src/imitation_learning/train.py --help
 uv run wandb login
 ```
 
 补全第一部分后，可以按下面的方式启动训练。
 
 ```bash
-uv run src/hw1_imitation/train.py --policy-type mse --exp-name mse
+uv run src/imitation_learning/train.py --policy-type mse --exp-name mse
 ```
 
 默认配置中 `chunk_size=8`。此时一条观测有 5 个数，一次需要生成 8 个二维动作。`sample_actions` 的返回形状应为 `(B, 8, 2)`。训练时可以检查返回值是否和数据加载器给出的专家动作块形状一致。
@@ -141,12 +141,12 @@ $$
 
 ### 3.1　实现与实验
 
-这一部分只需在 [`model.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw1/src/hw1_imitation/model.py) 中补全 `FlowMatchingPolicy` 的 `TODO`，复用第一部分的训练循环。课程组建议沿用 MSE 策略的 MLP 结构。**记得把流匹配时间 $\tau$ 也传给网络。**
+这一部分只需在 [`model.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/imitation-learning/src/imitation_learning/model.py) 中补全 `FlowMatchingPolicy` 的 `TODO`，复用第一部分的训练循环。课程组建议沿用 MSE 策略的 MLP 结构。**记得把流匹配时间 $\tau$ 也传给网络。**
 
-**代码补充。** 在 `hw1/` 目录中，补全流匹配策略后可使用下列命令启动训练。
+**代码补充。** 在 `imitation-learning/` 目录中，补全流匹配策略后可使用下列命令启动训练。
 
 ```bash
-uv run src/hw1_imitation/train.py --policy-type flow --exp-name flow
+uv run src/imitation_learning/train.py --policy-type flow --exp-name flow
 ```
 
 **交付物**
@@ -162,7 +162,9 @@ uv run src/hw1_imitation/train.py --policy-type flow --exp-name flow
 
 每种策略只保留表现最好的一次运行。起始代码生成的实验目录名通常包含随机种子、时间和实验名称，例如 `seed_42_20260119_161512_my_experiment_name`。打包时分别把这两个目录改名为 `mse` 和 `flow`，放到 `exp/` 下。
 
-请复制**整份运行目录**，保留所有 `.wandb`、`.json`、`.mp4` 和 `.pkl` 文件。只交 `log.csv` 会缺少评分所需的视频和其他记录。`src/` 下要保留所有 Python 文件，沿用起始代码的文件名和目录结构。
+请复制**整份运行目录**，保留所有 `.wandb`、`.json`、`.mp4` 和 `.pkl` 文件。只交 `log.csv` 会缺少评分所需的视频和其他记录。`src/` 下要保留所有 Python 文件。
+
+**原课提交格式。** 平时在 `docs/imitation-learning/` 中开发。若要提交到课程的 Gradescope，请在打包副本里将 `src/imitation_learning/` 改名为 `src/hw1_imitation/`，并将副本中 Python 文件的 `from imitation_learning.` 换成 `from hw1_imitation.`。下面是提交包的目录结构。
 
 ```text
 submit.zip
@@ -204,4 +206,4 @@ submit.zip
 1. Cheng Chi、Zhenjia Xu、Siyuan Feng、Eric Cousineau、Yilun Du、Benjamin Burchfiel、Russ Tedrake、Shuran Song（2025）. *Diffusion Policy: Visuomotor Policy Learning via Action Diffusion*. The International Journal of Robotics Research, 44(10–11), 1684–1704.
 2. Diederik P. Kingma（2014）. *Adam: A Method for Stochastic Optimization*. arXiv 1412.6980.
 
-图 1 来自英文原题第 1 页。起始代码取自[伯克利课程仓库的 HW1 目录](https://github.com/berkeleydeeprlcourse/homework_spring2026/tree/59e40fc035374fd9b29195a4c3bef02690b515b5/hw1)，随附[原始 MIT 许可证](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw1/LICENSE)。
+图 1 来自英文原题第 1 页。起始代码取自[伯克利课程仓库的 HW1 目录](https://github.com/berkeleydeeprlcourse/homework_spring2026/tree/59e40fc035374fd9b29195a4c3bef02690b515b5/hw1)，随附[原始 MIT 许可证](https://github.com/datawhalechina/easy-rl/blob/master/docs/imitation-learning/LICENSE)。

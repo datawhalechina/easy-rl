@@ -8,10 +8,10 @@
 
 | 文件 | 阅读和实现顺序 |
 | --- | --- |
-| [data.py](src/hw1_imitation/data.py) | 查看示范数据如何划分为样本，以及状态和动作如何归一化。 |
-| [model.py](src/hw1_imitation/model.py) | 先实现 `MSEPolicy`，再实现 `FlowMatchingPolicy`。两者都需要提供 `compute_loss` 和 `sample_actions`。 |
-| [train.py](src/hw1_imitation/train.py) | 在 `run_training` 的 `TODO` 处补全主训练循环。保留结尾的 `logger.dump_for_grading()`。 |
-| [evaluation.py](src/hw1_imitation/evaluation.py) | 查看 `evaluate_policy` 如何执行动作块、记录视频和计算 `eval/mean_reward`。 |
+| [data.py](src/imitation_learning/data.py) | 查看示范数据如何划分为样本，以及状态和动作如何归一化。 |
+| [model.py](src/imitation_learning/model.py) | 先实现 `MSEPolicy`，再实现 `FlowMatchingPolicy`。两者都需要提供 `compute_loss` 和 `sample_actions`。 |
+| [train.py](src/imitation_learning/train.py) | 在 `run_training` 的 `TODO` 处补全主训练循环。保留结尾的 `logger.dump_for_grading()`。 |
+| [evaluation.py](src/imitation_learning/evaluation.py) | 查看 `evaluate_policy` 如何执行动作块、记录视频和计算 `eval/mean_reward`。 |
 
 ## 安装和运行
 
@@ -23,7 +23,7 @@
 curl -LsSf https://astral.sh/uv/install.sh | sh
 ```
 
-安装完成后重新打开终端，让 `PATH` 的更新生效。进入本仓库的 `docs/hw1/` 目录，在这里执行后续命令。
+安装完成后重新打开终端，让 `PATH` 的更新生效。进入本仓库的 `docs/imitation-learning/` 目录，在这里执行后续命令。
 
 ### 用 `uv run` 启动脚本
 
@@ -32,7 +32,7 @@ curl -LsSf https://astral.sh/uv/install.sh | sh
 无需先完成策略，就可以查看训练参数。
 
 ```bash
-uv run src/hw1_imitation/train.py --help
+uv run src/imitation_learning/train.py --help
 ```
 
 ### 登录 Weights & Biases
@@ -48,8 +48,8 @@ uv run wandb login
 先补全对应的策略和训练循环。可以分别用下面两条命令启动实验。
 
 ```bash
-uv run src/hw1_imitation/train.py --policy-type mse --exp-name mse
-uv run src/hw1_imitation/train.py --policy-type flow --exp-name flow
+uv run src/imitation_learning/train.py --policy-type mse --exp-name mse
+uv run src/imitation_learning/train.py --policy-type flow --exp-name flow
 ```
 
 在 `exp/` 下查看实验记录。比较两个策略时，请同时查看评估奖励和视频，以便判断执行一段动作后物体是否仍朝目标移动。
@@ -58,10 +58,10 @@ uv run src/hw1_imitation/train.py --policy-type flow --exp-name flow
 
 课程组测试时，在笔记本电脑的 CPU 上训练比使用 Modal 更快。完成这次实战通常用本地 CPU 即可。若想提前熟悉后续实验的远程环境，可以先注册 Modal 账号。原课程说明提到新账号可获得 30 美元赠送额度，实际额度以账号页面为准。
 
-在 [modal_train.py](src/hw1_imitation/modal_train.py) 中可以查看镜像和存储卷的配置。完成登录后，运行以下命令构建容器并启动远程训练。
+在 [modal_train.py](src/imitation_learning/modal_train.py) 中可以查看镜像和存储卷的配置。完成登录后，运行以下命令构建容器并启动远程训练。
 
 ```bash
-uv run modal run src/hw1_imitation/modal_train.py
+uv run modal run src/imitation_learning/modal_train.py
 ```
 
 远程脚本接受与本地训练脚本相同的参数。若本地已有 `~/.netrc`，脚本会将它复制到远程容器，供 WandB 登录使用。
@@ -80,6 +80,6 @@ uv run modal volume ls hw1-imitation-volume exp
 uv run modal volume get hw1-imitation-volume exp/<experiment_name>
 ```
 
-**路径提示**　[train.py](src/hw1_imitation/train.py) 默认将实验记录写到相对路径 `exp/`。使用远程训练时，请核对该路径是否位于挂载卷内。如果卷中没有 `exp/`，可先用 `uv run modal volume ls hw1-imitation-volume /` 查看实际目录。
+**路径提示**　[train.py](src/imitation_learning/train.py) 默认将实验记录写到相对路径 `exp/`。使用远程训练时，请核对该路径是否位于挂载卷内。如果卷中没有 `exp/`，可先用 `uv run modal volume ls hw1-imitation-volume /` 查看实际目录。
 
 代码来自伯克利 CS 185/285 课程，保留[原始 MIT 许可证](LICENSE)。

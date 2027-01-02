@@ -6,7 +6,7 @@
 
 **截止时间为 4 月 1 日 23:59**（原文未注明时区）。
 
-[英文原版 PDF](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/static/homeworks/hw4.pdf) · [组相对策略优化起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw4)
+[英文原版 PDF](https://rail.eecs.berkeley.edu/deeprlcourse-sp26/static/homeworks/hw4.pdf) · [组相对策略优化起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/grpo)
 
 <a id="s1"></a>
 
@@ -14,7 +14,7 @@
 
 本次作业的目标是了解现代大语言模型（LLM）的强化学习后训练在实践中如何运作。你将实现利用结果奖励微调基础语言模型所需的关键算法组件，再通过一组小规模对照实验，比较 GR-REINFORCE 和 GRPO。
 
-起始代码位于本文档同级的 [`hw4/` 目录](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw4)。
+起始代码位于本文档同级的 [`grpo/` 目录](https://github.com/datawhalechina/easy-rl/tree/master/docs/grpo)。
 
 本次作业的全部实验都已配置为在 Modal 上使用 H100 GPU 运行。课程提供的 Modal 额度应当绰绰有余。只要实现正确，模型表现的提升应该足够稳定，无须用多个随机种子重复实验。建议本次作业使用的额度少于课程 Modal 总额度的三分之一，约合 40 个 H100 GPU 小时。实际上，约 8 个 H100 GPU 小时就能完成本次作业。建议尽早开始。
 
@@ -259,7 +259,7 @@ uvx wandb login
 
 第一条命令在本地安装依赖。第二条完成 Modal 身份验证。第三条登录 WandB，以便训练任务能够远程记录日志，并在运行环境的本地文件系统中写入实验产物。
 
-> **译注**　作业根目录为 [`hw4/`](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw4)，其中包含 [`pyproject.toml`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw4/pyproject.toml)、[`README.md`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw4/README.md) 和 [`scripts/`](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw4/scripts)。请在作业根目录下运行文中的训练命令。
+> **译注**　作业根目录为 [`grpo/`](https://github.com/datawhalechina/easy-rl/tree/master/docs/grpo)，其中包含 [`pyproject.toml`](https://github.com/datawhalechina/easy-rl/blob/master/docs/grpo/pyproject.toml)、[`README.md`](https://github.com/datawhalechina/easy-rl/blob/master/docs/grpo/README.md) 和 [`scripts/`](https://github.com/datawhalechina/easy-rl/tree/master/docs/grpo/scripts)。请在作业根目录下运行文中的训练命令。
 
 <a id="s3-2"></a>
 
@@ -279,14 +279,14 @@ uvx wandb login
 
 开始实现之前，请按以下顺序阅读代码。这个顺序与一次训练迭代中的数据流向一致。
 
-1. [`hw4/train.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw4/hw4/train.py)
-2. [`hw4/models/logprobs.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw4/hw4/models/logprobs.py)
-3. [`hw4/rollout/rollout_buffer.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw4/hw4/rollout/rollout_buffer.py)
-4. [`hw4/rl/reinforce.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw4/hw4/rl/reinforce.py)
-5. [`hw4/rl/grpo.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw4/hw4/rl/grpo.py)
-6. [`hw4/tasks/format_copy.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw4/hw4/tasks/format_copy.py)
-7. [`hw4/tasks/math_hard.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw4/hw4/tasks/math_hard.py)
-8. [`hw4/rollout/hf_sampler.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/hw4/hw4/rollout/hf_sampler.py)
+1. [`grpo/train.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/grpo/grpo/train.py)
+2. [`grpo/models/logprobs.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/grpo/grpo/models/logprobs.py)
+3. [`grpo/rollout/rollout_buffer.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/grpo/grpo/rollout/rollout_buffer.py)
+4. [`grpo/rl/reinforce.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/grpo/grpo/rl/reinforce.py)
+5. [`grpo/rl/grpo.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/grpo/grpo/rl/grpo.py)
+6. [`grpo/tasks/format_copy.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/grpo/grpo/tasks/format_copy.py)
+7. [`grpo/tasks/math_hard.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/grpo/grpo/tasks/math_hard.py)
+8. [`grpo/rollout/hf_sampler.py`](https://github.com/datawhalechina/easy-rl/blob/master/docs/grpo/grpo/rollout/hf_sampler.py)
 
 虽然不需要删除或重写任务文件中的内容，但仍然值得仔细阅读。这些文件明确规定了奖励怎样计算、评估时会记录哪些指标。
 
@@ -618,10 +618,12 @@ uv run modal volume get hw4-llm-rl-volume /submissions/hw4_gradescope_submission
 
 **第三步　将代码和实验产物一起打包**
 
-1. 在本地准备一份干净的作业代码副本。
-2. 解压 `hw4_gradescope_submission.zip`。
-3. 将代码目录 `hw4/` 与解压得到的 `hw4_gradescope_submission/` 并排放在同一父目录中。
-4. 直接把这两个目录一起压缩，外面不要再套一层目录。把生成的 ZIP 文件上传到 Gradescope 的自动评分入口。
+平时在 `docs/grpo/` 中开发。若要提交到原课的 Gradescope，请只在打包副本中恢复课程目录和包名。
+
+1. 解压 `hw4_gradescope_submission.zip`。在解压目录旁复制一份 `docs/grpo/`，将副本命名为 `hw4/`。
+2. 在副本中把内层包 `grpo/` 改名为 `hw4/`，将各 Python 文件中的 `from grpo.` 改为 `from hw4.`。保留算法文件名 `rl/grpo.py`。
+3. 在 `scripts/modal_train.py` 中把三个入口改为 `hw4.train`、`hw4.eval`、`hw4.gradescope_bundle`，并把 `pyproject.toml` 的包匹配规则改为 `include = ["hw4*"]`。
+4. 将代码副本和实验产物一起压缩，上传到 Gradescope 的自动评分入口。
 
 压缩前，推荐采用以下本地目录结构。
 

@@ -10,15 +10,15 @@
 
 | 文件 | 需要完成的部分 |
 | --- | --- |
-| [models/logprobs.py](hw4/models/logprobs.py) | 对齐预测位置与目标词元，构造回答掩码，估计 KL 散度。 |
-| [rollout/rollout_buffer.py](hw4/rollout/rollout_buffer.py) | 将采样结果划分为小批量，确保各字段使用同一组索引。 |
-| [train.py](hw4/train.py) | 计算同一提示下的组相对优势，并按配置决定是否对整个批次做标准化。 |
-| [rl/reinforce.py](hw4/rl/reinforce.py) | 实现单遍同策略更新所需的小批量计算。 |
-| [rl/grpo.py](hw4/rl/grpo.py) | 实现逐词元概率比、裁剪目标和日志指标的计算。 |
+| [models/logprobs.py](grpo/models/logprobs.py) | 对齐预测位置与目标词元，构造回答掩码，估计 KL 散度。 |
+| [rollout/rollout_buffer.py](grpo/rollout/rollout_buffer.py) | 将采样结果划分为小批量，确保各字段使用同一组索引。 |
+| [train.py](grpo/train.py) | 计算同一提示下的组相对优势，并按配置决定是否对整个批次做标准化。 |
+| [rl/reinforce.py](grpo/rl/reinforce.py) | 实现单遍同策略更新所需的小批量计算。 |
+| [rl/grpo.py](grpo/rl/grpo.py) | 实现逐词元概率比、裁剪目标和日志指标的计算。 |
 
 ## 配置环境
 
-在本仓库的 `docs/hw4/` 目录下执行下面的配置和训练命令。项目使用 Python 3.12，远程镜像会安装训练依赖。
+在本仓库的 `docs/grpo/` 目录下执行下面的配置和训练命令。项目使用 Python 3.12，远程镜像会安装训练依赖。
 
 ```bash
 uv sync
@@ -30,7 +30,7 @@ uvx wandb login
 
 ## 四组必做实验
 
-建议先用 [格式化复制任务](hw4/tasks/format_copy.py) 检查采样、格式奖励和策略更新，再运行 [数学任务](hw4/tasks/math_hard.py)。以下命令沿用课程配置。运行前先补全对应的 `TODO`。
+建议先用 [格式化复制任务](grpo/tasks/format_copy.py) 检查采样、格式奖励和策略更新，再运行 [数学任务](grpo/tasks/math_hard.py)。以下命令沿用课程配置。运行前先补全对应的 `TODO`。
 
 ### 1. 格式化复制与 GRPO
 
@@ -156,7 +156,7 @@ uv run modal run --detach scripts/modal_train.py -- \
 
 ## 生成 Gradescope 提交材料
 
-用 [打包脚本](hw4/gradescope_bundle.py) 汇总实验配置、指标和检查点元数据。每纳入一次已完成的实验，就传入一次 `--run_dir`。可以先打包部分结果，删去尚未完成的实验所对应的参数。缺少的必做实验暂不评分或记为零分，后续可补交。
+用 [打包脚本](grpo/gradescope_bundle.py) 汇总实验配置、指标和检查点元数据。每纳入一次已完成的实验，就传入一次 `--run_dir`。可以先打包部分结果，删去尚未完成的实验所对应的参数。缺少的必做实验暂不评分或记为零分，后续可补交。
 
 下面的命令包含四次实验。`--overwrite` 会覆盖同名的输出目录和压缩包。
 
@@ -178,9 +178,12 @@ uv run modal volume get hw4-llm-rl-volume /submissions/hw4_gradescope_submission
 
 ## 打包提交
 
-1. 解压 `hw4_gradescope_submission.zip`。
-2. 将包含本项目源码的外层 `hw4/` 目录与解压得到的 `hw4_gradescope_submission/` 目录放在同一父目录下。
-3. 直接压缩这两个目录，确保压缩包内没有多余的外层目录。
+平时在 `docs/grpo/` 中开发。若要提交到原课的 Gradescope，请只在打包副本中恢复课程目录和包名。
+
+1. 解压 `hw4_gradescope_submission.zip`。在解压目录旁复制一份 `docs/grpo/`，将副本命名为 `hw4/`。
+2. 在副本中把内层包 `grpo/` 改名为 `hw4/`，将各 Python 文件中的 `from grpo.` 改为 `from hw4.`。保留算法文件名 `rl/grpo.py`。
+3. 在 `scripts/modal_train.py` 中把三个入口改为 `hw4.train`、`hw4.eval`、`hw4.gradescope_bundle`，并把 `pyproject.toml` 的包匹配规则改为 `include = ["hw4*"]`。
+4. 将代码副本和实验产物一起压缩，上传到 Gradescope 的自动评分入口。
 
 上传的压缩包顶层结构应如下所示。
 

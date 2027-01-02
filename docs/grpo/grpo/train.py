@@ -11,17 +11,17 @@ from typing import Any, Dict, List
 import torch
 from tqdm import trange, tqdm
 
-from hw4.config import TrainConfig
-from hw4.models.load import load_lora_policy_model_and_tokenizer, tokenize_chat_prompts
-from hw4.rl.base import AlgoConfig
-from hw4.rl.grpo import GRPO
-from hw4.rl.reinforce import Reinforce
-from hw4.rollout.hf_sampler import HFSampler, SamplingConfig
-from hw4.rollout.rollout_buffer import RolloutBatch
-from hw4.tasks.base import TaskExample
-from hw4.tasks.format_copy import FormatCopyTask
-from hw4.utils.seed import set_seed
-from hw4.utils.wandb_utils import WandBLogger
+from grpo.config import TrainConfig
+from grpo.models.load import load_lora_policy_model_and_tokenizer, tokenize_chat_prompts
+from grpo.rl.base import AlgoConfig
+from grpo.rl.grpo import GRPO
+from grpo.rl.reinforce import Reinforce
+from grpo.rollout.hf_sampler import HFSampler, SamplingConfig
+from grpo.rollout.rollout_buffer import RolloutBatch
+from grpo.tasks.base import TaskExample
+from grpo.tasks.format_copy import FormatCopyTask
+from grpo.utils.seed import set_seed
+from grpo.utils.wandb_utils import WandBLogger
 
 
 def parse_args() -> TrainConfig:
@@ -446,7 +446,7 @@ def build_task(cfg: TrainConfig):
     if cfg.task == "format_copy":
         return FormatCopyTask(seed=cfg.seed + 11)
     if cfg.task == "math_hard":
-        from hw4.tasks.math_hard import MathHardTask
+        from grpo.tasks.math_hard import MathHardTask
 
         return MathHardTask(seed=cfg.seed + 17, train_levels=(5,), eval_subset_size=512)
     raise ValueError(f"无法识别任务 {cfg.task}。")

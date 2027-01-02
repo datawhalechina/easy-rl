@@ -24,4 +24,4 @@ remote = [
 ]
 
 [tool.setuptools.packages.find]
-include = ["hw4*"]
+include = ["grpo*"]

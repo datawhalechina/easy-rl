@@ -106,7 +106,7 @@ def _normalize_bundle_args(args: tuple[str, ...]) -> list[str]:
 
 
 def _is_wandb_enabled_for_train_args(args: tuple[str, ...] | list[str]) -> bool:
-    # 与 hw4.train 的命令行参数规则保持一致。
+    # 与 grpo.train 的命令行参数规则保持一致。
     # - 默认启用 WandB。
     # - --no-wandb_enabled 关闭日志记录。
     # - --wandb_enabled 开启日志记录。
@@ -207,7 +207,7 @@ env = {
 def train_remote(*args: str) -> None:
     normalized_args = _normalize_modal_args(args, is_eval=False)
     _assert_wandb_credentials_available_if_needed(normalized_args)
-    cmd = ["python", "-u", "-m", "hw4.train", *normalized_args]
+    cmd = ["python", "-u", "-m", "grpo.train", *normalized_args]
     _run_subprocess_with_periodic_volume_commits(cmd)
 
 
@@ -223,7 +223,7 @@ def train_remote(*args: str) -> None:
 )
 def eval_remote(*args: str) -> None:
     normalized_args = _normalize_modal_args(args, is_eval=True)
-    cmd = ["python", "-u", "-m", "hw4.eval", *normalized_args]
+    cmd = ["python", "-u", "-m", "grpo.eval", *normalized_args]
     _run_subprocess_with_periodic_volume_commits(cmd)
 
 
@@ -237,7 +237,7 @@ def eval_remote(*args: str) -> None:
 )
 def bundle_submission_remote(*args: str) -> None:
     normalized_args = _normalize_bundle_args(args)
-    cmd = ["python", "-u", "-m", "hw4.gradescope_bundle", *normalized_args]
+    cmd = ["python", "-u", "-m", "grpo.gradescope_bundle", *normalized_args]
     _run_subprocess_with_periodic_volume_commits(cmd)
 
 

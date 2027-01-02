@@ -16,8 +16,8 @@ import wandb
 import shutil
 from PIL import Image
 
-from hw1_imitation.data import Normalizer
-from hw1_imitation.model import BasePolicy
+from imitation_learning.data import Normalizer
+from imitation_learning.model import BasePolicy
 import copy
 from typing import Any
 

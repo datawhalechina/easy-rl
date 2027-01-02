@@ -13,14 +13,14 @@ import tyro
 import wandb
 from torch.utils.data import DataLoader
 
-from hw1_imitation.data import (
+from imitation_learning.data import (
     Normalizer,
     PushtChunkDataset,
     download_pusht,
     load_pusht_zarr,
 )
-from hw1_imitation.model import build_policy, PolicyType
-from hw1_imitation.evaluation import Logger
+from imitation_learning.model import build_policy, PolicyType
+from imitation_learning.evaluation import Logger
 
 LOGDIR_PREFIX = "exp"
 

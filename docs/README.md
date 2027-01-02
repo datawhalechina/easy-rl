@@ -60,10 +60,10 @@
 | [第十三章 AlphaStar 论文解读](https://datawhalechina.github.io/easy-rl/#/chapter13/chapter13) |                                                              |                                                              |                                                              |
 | [第十四章 多任务与分层强化学习](https://datawhalechina.github.io/easy-rl/#/chapter17/chapter17) | | | |
 | [第十五章 基于模型的强化学习](https://datawhalechina.github.io/easy-rl/#/chapter18/chapter18) | | | |
-| [第十六章 序列与大语言模型中的强化学习](https://datawhalechina.github.io/easy-rl/#/chapter19/chapter19) | | [GRPO 实战](https://datawhalechina.github.io/easy-rl/#/GRPO) | [组相对策略优化起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw4) |
+| [第十六章 序列与大语言模型中的强化学习](https://datawhalechina.github.io/easy-rl/#/chapter19/chapter19) | | [GRPO 实战](https://datawhalechina.github.io/easy-rl/#/GRPO) | [组相对策略优化起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/grpo) |
 | [第十七章 行为的监督学习（一）行为克隆与分布偏移](https://datawhalechina.github.io/easy-rl/#/chapter21/chapter21) | | | |
-| [第十八章 行为的监督学习（二）历史信息与多峰动作分布](https://datawhalechina.github.io/easy-rl/#/chapter22/chapter22) | | [模仿学习实战](https://datawhalechina.github.io/easy-rl/#/HW1) | [模仿学习起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw1) |
-| [第十九章 离线强化学习](https://datawhalechina.github.io/easy-rl/#/chapter23/chapter23) | | [离线强化学习实战](https://datawhalechina.github.io/easy-rl/#/HW5) | [离线强化学习起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/hw5) |
+| [第十八章 行为的监督学习（二）历史信息与多峰动作分布](https://datawhalechina.github.io/easy-rl/#/chapter22/chapter22) | | [模仿学习实战](https://datawhalechina.github.io/easy-rl/#/HW1) | [模仿学习起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/imitation-learning) |
+| [第十九章 离线强化学习](https://datawhalechina.github.io/easy-rl/#/chapter23/chapter23) | | [离线强化学习实战](https://datawhalechina.github.io/easy-rl/#/HW5) | [离线强化学习起始代码](https://github.com/datawhalechina/easy-rl/tree/master/docs/offline-rl) |
 | [第二十章 强化学习中的探索](https://datawhalechina.github.io/easy-rl/#/chapter25/chapter25) | | | |
 | [第二十一章 变分推断](https://datawhalechina.github.io/easy-rl/#/chapter26/chapter26) | | | |
 | [第二十二章 强化学习中的变分推断与控制即推断](https://datawhalechina.github.io/easy-rl/#/chapter27/chapter27) | | | |
