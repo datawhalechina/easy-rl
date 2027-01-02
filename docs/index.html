@@ -19,6 +19,12 @@
     body:is([data-page="GRPO.md"], [data-page="HW1.md"], [data-page="HW5.md"]) .markdown-section :not(pre) > code {
       overflow-wrap: break-word;
     }
+    @media (max-width: 600px) {
+      .markdown-section iframe[src="chapter1/agent-loop.html"] {
+        min-width: 94vw;
+        margin-inline: calc(50% - 47vw);
+      }
+    }
   </style>
 </head>
 <body>

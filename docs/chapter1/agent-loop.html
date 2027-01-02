@@ -1,0 +1,710 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>图 1.1 · 智能体与环境的交互 | EasyRL 蘑菇书</title>
+<script>if (window.self !== window.top) document.documentElement.classList.add('embedded')</script>
+<style>
+:root {
+  color-scheme: light;
+  --ink:#143c35; --muted:#506b66; --edge:#d8e7df;
+  --blue:#2263ad; --amber:#a4510c; --green:#077653;
+  font: 15px/1.5 system-ui, -apple-system, "PingFang SC", "Microsoft YaHei", sans-serif;
+  color:var(--ink); font-variant-numeric:tabular-nums;
+}
+* { box-sizing:border-box }
+body {
+  margin:0; padding:clamp(12px,4vw,46px) 16px; min-height:100vh; min-height:100svh;
+  display:grid; place-items:center; background:#f0f6f0;
+}
+main {
+  background:white; border:1px solid var(--edge); border-radius:22px; overflow:hidden;
+  width:min(100%,850px); min-width:0; box-shadow:0 16px 55px #2a4e3b12;
+}
+.embedded body { display:block; padding:0; background:white; min-height:0 }
+.embedded main { margin:auto; box-shadow:none; border-radius:16px }
+h1,p { margin:0 }
+h1 { font-size:clamp(17px,2.7vw,23px); letter-spacing:.01em; line-height:1.35; font-weight:700 }
+button {
+  cursor:pointer; background:none; font:inherit; font-weight:600; color:inherit;
+  appearance:none; border:none; border-radius:9px; padding:0; touch-action:manipulation;
+  -webkit-tap-highlight-color:transparent; user-select:none; white-space:nowrap;
+  display:inline-flex; align-items:center; justify-content:center; gap:6px;
+  transition:background .18s, color .18s, box-shadow .18s, transform .18s;
+}
+button:focus-visible { outline:3px solid #2874c1; outline-offset:3px }
+button:disabled { cursor:default }
+button:active:enabled { transform:translateY(1.5px) }
+[hidden] { display:none!important }
+svg { display:block; overflow:visible }
+.icon { width:17px; height:17px; flex:none; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round }
+.row, header, .stats, .controls, .agent, .env-head, .note, .data { display:flex; align-items:center }
+header { padding:18px 24px; justify-content:space-between; gap:12px }
+.row { gap:12px }
+.figure { font-size:13px; letter-spacing:.03em; padding:2px 8px; font-weight:650; color:#116c52; background:#e7f5eb; border-radius:6px; white-space:nowrap }
+.controls { gap:9px }
+.controls button { min-height:36px; padding:0 12px; font-size:13.5px; border:1px solid #ccded5; font-weight:550 }
+#demo { color:var(--green); background:#f1faf4; border-color:#b6ddcc }
+#demo .icon { width:15px }
+.playground {
+  position:relative; isolation:isolate; padding:20px 0 18px;
+  border-block:1px solid var(--edge);
+  background:radial-gradient(#dbe8df .75px,transparent 1px) 0 0/14px 14px,#f7fbf8;
+}
+.agent {
+  position:relative; margin:auto; width:max-content; max-width:90%; min-height:80px;
+  gap:22px; padding:12px 15px; border:1.5px solid #a7cbbb; border-radius:18px;
+  background:white; box-shadow:0 4px 0 #daeae2,0 6px 14px #29493809;
+}
+.identity { display:flex; align-items:center; gap:10px }
+.avatar { width:51px; height:51px; background:#eff5de; border-radius:50%; display:grid; place-items:center }
+.avatar svg { width:86%; height:86% }
+.identity b { font-size:17px; line-height:1.35; display:block }
+#now { font-size:13px; color:var(--muted); white-space:nowrap; display:block; margin-top:1px; font-weight:500 }
+.actions { display:flex; gap:8px; align-items:center; justify-content:center }
+.actions button {
+  height:42px; min-width:88px; color:white; padding:0 11px; background:#097554;
+  box-shadow:0 3px 0 #09553e; font-weight:620; border:1px solid #05684b;
+}
+.actions button:disabled { background:#e2eee8; color:#587168; box-shadow:0 3px 0 #d0e2d8; border-color:#d0e2d8 }
+.actions button.chosen { background:#09563e; color:white; border-color:#084e39; box-shadow:0 3px 0 #063f2f,0 0 0 4px #beecd4 }
+#again { width:184px }
+#wires { position:absolute; z-index:-1; inset:0; width:100%; height:100%; pointer-events:none }
+.wire { fill:none; stroke:currentColor; stroke-width:2.4; opacity:.66; stroke-linejoin:round }
+.tip { fill:currentColor }
+.dot { fill:currentColor; stroke:#fff; stroke-width:2; filter:drop-shadow(0 0 4px currentColor) }
+.state { color:var(--blue); --tint:#e9f3ff; --line:#377dca }
+.reward { color:var(--amber); --tint:#fff1d9; --line:#d08120 }
+.action { color:var(--green); --tint:#e2f5eb; --line:#13916a }
+#wires g { color:var(--line) }
+.active .wire { opacity:1; stroke-width:3.4 }
+.messages { height:102px; position:relative }
+.message {
+  position:absolute; top:50%; transform:translateY(-50%); flex-direction:column;
+  gap:1px; padding:5px 9px; align-items:flex-start; line-height:1.38; border:1px solid transparent;
+}
+.message:enabled:active { transform:translateY(-48%) }
+.message.state { left:7% }
+.message.reward { left:39.2% }
+.message.action { right:7%; align-items:flex-end }
+.message strong { font-size:17px; font-weight:680 }
+.message span { display:inline-flex; align-items:baseline; gap:5px; font-weight:550; font-size:14px }
+var { font:italic 1.15em Georgia,"Times New Roman",serif; font-weight:500 }
+sub { font-size:.72em; line-height:0; vertical-align:sub }
+.message.active, .message[aria-pressed=true] { background:var(--tint); border-color:currentColor }
+.message.active { box-shadow:0 0 0 4px var(--tint) }
+.world {
+  position:relative; width:84%; margin:auto; isolation:isolate; overflow:hidden;
+  height:clamp(192px,26vw,218px); background:#daf3ee;
+  border:1.5px solid #93bda7; border-radius:19px; box-shadow:0 3px 0 #d8e9dc;
+}
+.env-head { position:relative; padding:12px 16px 0; justify-content:space-between; color:#284f47; z-index:2 }
+.env-head b { font-size:16px; display:flex; align-items:center; gap:6px }
+.env-head .icon { width:21px; height:21px }
+.env-head span { font-size:13px; font-weight:500 }
+.scenery { position:absolute; inset:0; width:100%; height:100%; z-index:-2 }
+.trail {
+  position:absolute; bottom:15%; left:7%; width:86%; height:20%; display:grid;
+  grid-template-columns:repeat(5,1fr); gap:2.5%;
+}
+.tile {
+  border-radius:30% / 42%; background:#fff1c4; border:1.5px solid #bf934d;
+  box-shadow:inset 0 3px 0 #fffadd,0 6px 0 -1px #e2b369,0 6px 0 #b78b49,0 10px 0 0 #4c833b49;
+  display:flex; align-items:center; justify-content:center; position:relative;
+  font-size:14px; font-weight:650; color:#7d5420; padding-top:4px;
+}
+.tile.here {
+  background:#fffbd9; border-color:#537d46;
+  box-shadow:inset 0 0 0 2px #fff,0 6px 0 -1px #91b96f,0 6px 0 #487850,0 10px 0 0 #4c833b49;
+}
+.loot {
+  position:absolute; bottom:87%; left:50%; transform:translateX(-50%); display:flex;
+  flex-direction:column; align-items:center; gap:3px;
+}
+.loot svg { width:clamp(32px,5.6vw,48px); aspect-ratio:1; filter:drop-shadow(0 3px 0 #42532226) }
+.loot strong { background:#fffdf0; border:1.2px solid #dfb84f; border-radius:24px; font-size:14px; color:#804308; padding:0 8px; line-height:1.45 }
+.loot.grabbed { visibility:hidden }
+#player { position:absolute; width:clamp(49px,8vw,68px); bottom:80%; left:28%; transform:translateX(-50%); z-index:3 }
+#player svg { width:100%; aspect-ratio:1; filter:drop-shadow(0 3px 1px #5339202b); transform-origin:50% 90% }
+#player:before { content:""; position:absolute; left:9%; bottom:-3%; width:82%; height:16%; border-radius:50%; background:#755f4336 }
+#gain { position:absolute; left:50%; bottom:91%; font-size:19px; font-weight:800; padding:0 7px; border-radius:12px; line-height:1.3; color:#824407; background:#fff6c9; opacity:0 }
+#gain.bad { color:#933817; background:#fff4ef }
+.summary { padding:15px 24px 17px }
+.stats { justify-content:space-between; gap:12px; margin-bottom:10px }
+.stats b { font-size:15px; display:flex; align-items:center; gap:7px }
+#time { font-size:13px; color:var(--muted); font-weight:500; margin-left:6px }
+.total { font-size:13px; color:var(--muted); display:flex; gap:8px; align-items:baseline; white-space:nowrap }
+.total output { font-size:20px; font-weight:730; color:var(--ink); line-height:1.25 }
+.data {
+  display:grid; grid-template-columns:1fr 14px 1fr 14px 1fr 14px 1fr; padding:11px 8px;
+  background:#f4f8f6; border:1px solid #e3ece6; border-radius:12px;
+}
+.data div { display:grid; place-items:center; gap:3px; line-height:1.4 }
+.data span { font-size:13px; font-weight:500; color:var(--muted); white-space:nowrap }
+.data strong { font-weight:650; font-size:15px }
+.data .icon { color:#86a99e; width:15px }
+.data .plus { font-size:18px; color:#78998f; justify-self:center }
+.note { font-size:14px; line-height:1.58; gap:9px; color:#375a50; align-items:flex-start; margin-top:12px }
+.note .icon { color:#13805c; width:18px; height:18px; margin-top:2px }
+#message { flex:1 }
+#message b { color:var(--ink); font-weight:700 }
+@media (hover:hover) {
+  .message:hover { background:var(--tint) }
+  .controls button:hover,#demo:hover { background:#ddf3e7; border-color:#92beac }
+  .actions button:enabled:hover { background:#085c46 }
+}
+@media (max-width:590px) {
+  header { padding:13px 14px }
+  .figure { display:none }
+  .controls { gap:6px }
+  .controls button { padding:0 8px; font-size:13px; min-height:34px }
+  .agent { gap:12px; min-height:73px; padding:10px 11px }
+  .identity { gap:6px }
+  .identity b { font-size:15px }
+  .avatar { width:42px; height:42px }
+  .actions { gap:6px }
+  .actions button { min-width:73px; padding:0 8px; height:40px; font-size:14px; gap:4px }
+  #again { width:152px }
+  .messages { height:94px }
+  .message { padding:4px 5px }
+  .message strong { font-size:16px }
+  .message span { font-size:13px; gap:4px }
+  .world { width:84%; height:179px; border-radius:15px }
+  .env-head { padding:10px 10px 0 }
+  .env-head span { font-size:12px }
+  .env-head b { font-size:14px; gap:3px }
+  .env-head .icon { width:18px; height:18px }
+  .trail { width:91%; left:4.5%; bottom:14% }
+  .summary { padding:13px 13px 15px }
+  .data { padding:11px 4px; grid-template-columns:1fr 12px 1fr 12px 1fr 12px 1fr }
+  .data span { font-size:12px }
+  .data strong,.note { font-size:13.5px }
+  .playground { padding:15px 0 16px }
+}
+@media (max-width:435px) {
+  body { padding:6px }
+  header { gap:6px; padding:12px 10px }
+  #reset span { display:none }
+  #reset { width:34px; padding:0 }
+  .controls button { gap:4px }
+  .agent { gap:8px; max-width:82%; padding:9px; min-height:68px }
+  .identity { gap:5px }
+  .avatar { width:35px; height:35px }
+  .actions button { min-width:66px; padding:0 6px; gap:3px; font-size:13px }
+  #again { width:138px }
+  .actions .icon { width:15px }
+  .message.state { left:5.4% }
+  .message.reward { left:38% }
+  .message.action { right:5.4% }
+  .message span { gap:3px }
+  .message strong { font-size:15px }
+  .messages { height:90px }
+  .env-head span { font-size:11px }
+  .env-head { padding:10px 8px 0 }
+  .env-head b { font-size:13px }
+  .world { height:170px }
+  .stats { margin-bottom:8px }
+  .stats b { font-size:14px; gap:5px }
+  .note { gap:6px; min-height:3.16em }
+  #time { font-size:12px; margin:0 }
+  .total { gap:5px }
+  .total output { font-size:18px }
+  .data span { font-size:11.5px }
+  .summary { padding:12px 10px }
+  .trail { bottom:15% }
+}
+@media (max-width:355px) {
+  h1 { font-size:15px }
+  header { gap:4px; padding-inline:7px }
+  .controls button { font-size:12px; padding:0 6px }
+  .avatar,.env-head .icon { display:none }
+  .identity b { font-size:14px }
+  #now { font-size:12px }
+  .message span { font-size:12px }
+  .env-head { padding-inline:6px }
+  .env-head span { font-size:10.5px }
+  .data { padding-inline:0; grid-template-columns:1fr 8px 1fr 8px 1fr 8px 1fr }
+  .data .icon { width:11px }
+  .summary { padding-inline:7px }
+  .data span { font-size:11px }
+}
+@media (max-width:286px) {
+  header { flex-wrap:wrap; justify-content:center }
+  #now { font-size:11px }
+  .actions .icon { display:none }
+  .actions button { min-width:42px }
+  #again { width:92px }
+  .env-head span { max-width:90px; text-align:right }
+  .message span { flex-direction:column; gap:0 }
+  .message.action span { align-items:flex-end }
+  .data div span { display:grid; text-align:center }
+  .stats b { font-size:12px }
+  .stats .icon,#time { display:none }
+}
+@media (prefers-reduced-motion:reduce) { * { transition:none!important } }
+</style>
+</head>
+
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <path id="arrow" d="M4 12h16m-7-7 7 7-7 7"/>
+    <path id="play" d="M6 4l13 8-13 8Z" fill="currentColor"/>
+    <path id="pause" d="M8 5v14M16 5v14" stroke-width="4"/>
+    <path id="restart" d="M4 4v6h6M4 10a8.5 8.5 0 1 1 1.4 7"/>
+    <linearGradient id="cap" x2=".15" y2="1">
+      <stop stop-color="#ff8863"/><stop offset="1" stop-color="#eb4840"/>
+    </linearGradient>
+    <g id="fungus" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+      <path d="M26 64C10 76 28 81 36 71m9-4c8 16 26 6 12-4" stroke="#633d2c" fill="#995439"/>
+      <path d="M24 38C22 51 8 67 30 71q10 2 20 0c22-4 8-20 6-33Z" fill="#fff2cf" stroke="#643827"/>
+      <path d="M23 48Q40 52 57 48L55 38H25Z" fill="#e4bc88"/>
+      <g fill="#492c20">
+        <ellipse cx="32" cy="56" rx="2.35" ry="3.5"/><ellipse cx="49" cy="56" rx="2.35" ry="3.5"/>
+      </g>
+      <path d="M37 61q3.5 4 7 0" stroke="#492c20" fill="none" stroke-width="2"/>
+      <path d="M24 61h3m27 0h3" stroke="#f59978" stroke-width="4.5"/>
+      <path d="M40 5C19 5 5 24 5 36c0 9 10 11 17 10q18-3 36 0c7 1 17-1 17-10C75 24 61 5 40 5Z" fill="url(#cap)" stroke="#733423"/>
+      <g fill="#fff7dc">
+        <ellipse cx="41" cy="21" rx="10.5" ry="10"/>
+        <ellipse cx="17" cy="33" rx="5.5" ry="8.5" transform="rotate(25 17 33)"/>
+        <ellipse cx="64" cy="32" rx="5.3" ry="8" transform="rotate(-25 64 32)"/>
+      </g>
+      <path d="M19 19q4-5 10-7" fill="none" stroke="#ffc398" stroke-width="3"/>
+    </g>
+  </defs>
+</svg>
+<main>
+  <header>
+    <div class="row"><span class="figure">图 1.1</span><h1>智能体与环境的交互</h1></div>
+    <div class="controls">
+      <button id="demo"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#play"/></svg><span>对比演示</span></button>
+      <button id="reset" title="重置" aria-label="重置"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#restart"/></svg><span>重置</span></button>
+    </div>
+  </header>
+  <section class="playground" aria-label="智能体给出动作，环境返回下一状态和奖励">
+    <svg id="wires" aria-hidden="true">
+      <g class="state"><path class="wire"/><path class="tip"/><circle class="dot" r="6" visibility="hidden"/></g>
+      <g class="reward"><path class="wire"/><path class="tip"/><circle class="dot" r="6" visibility="hidden"/></g>
+      <g class="action"><path class="wire"/><path class="tip"/><circle class="dot" r="6" visibility="hidden"/></g>
+    </svg>
+    <div class="agent">
+      <div class="identity">
+        <div class="avatar"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#fungus"/></svg></div>
+        <div><b>智能体</b><span id="now">第 2 格</span></div>
+      </div>
+      <div class="actions">
+        <button id="left" title="向左走一格（←）" aria-keyshortcuts="ArrowLeft"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow" transform="rotate(180 12 12)"/></svg>向左</button>
+        <button id="right" title="向右走一格（→）" aria-keyshortcuts="ArrowRight">向右<svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg></button>
+        <button id="again" hidden><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#restart"/></svg>再来一局</button>
+      </div>
+    </div>
+    <div class="messages" role="group" aria-label="点选术语查看解释">
+      <button class="message state" title="什么是状态？" aria-pressed="false">
+        <span>状态 <var>S<sub>t</sub></var></span><strong>第 2 格</strong>
+      </button>
+      <button class="message reward" title="什么是奖励？" aria-pressed="false">
+        <span>奖励 <var>R<sub>t</sub></var></span><strong>—</strong>
+      </button>
+      <button class="message action" title="什么是动作？" aria-pressed="false">
+        <span>动作 <var>A<sub>t</sub></var></span><strong>待选择</strong>
+      </button>
+    </div>
+    <div class="world">
+      <div class="env-head">
+        <b><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="m2 20 8-15 8 15Zm13-6 3-5 5 11h-5M7 11l3 2 3-2"/><circle cx="18" cy="5" r="1.5"/></svg>环境</b>
+        <span>普通格扣 1 分，<wbr>到达端点就结束</span>
+      </div>
+      <svg class="scenery" viewBox="0 0 680 210" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="sky" x2="0" y2="1"><stop stop-color="#d8f3ff"/><stop offset=".68" stop-color="#fffad5"/></linearGradient>
+          <linearGradient id="meadow" x2="0" y2="1"><stop stop-color="#bade85"/><stop offset="1" stop-color="#90c76f"/></linearGradient>
+          <g id="fir">
+            <path d="M-3 0v-29h6V0Z" fill="#795c40"/>
+            <path d="M0-78-17-48h7l-12 20h8l-13 20Q0-4 27-8L14-28h8L10-48h7Z" fill="#579e70"/>
+            <path d="M0-78v72l27-2-13-20h8L10-48h7Z" fill="#277864" opacity=".48"/>
+          </g>
+          <path id="cloud" d="M0 0c0-9 8-13 16-12 2-18 31-20 34-1 13-4 21 1 22 13Z" fill="white"/>
+          <path id="tuft" d="M-8 0q-4-10-9-11 9 0 15 6-1-10 3-13 4 8 3 13l10-6L7 0Z" fill="#599e54"/>
+          <g id="bloom">
+            <path d="M0 3v9q-9-1-9-7 5-1 9 5 2-6 8-6 0 7-8 8" fill="#42835e"/>
+            <path d="M-3-3a3 3 0 1 1 6 0 3 3 0 1 1 0 6 3 3 0 1 1-6 0 3 3 0 1 1 0-6" fill="#fffdf4"/>
+            <circle r="2.4" fill="#fcb83f"/>
+          </g>
+        </defs>
+        <path fill="url(#sky)" d="M0 0h680v210H0Z"/>
+        <g opacity=".9">
+          <use href="#cloud" x="99" y="61"/><use href="#cloud" transform="translate(271 69) scale(.68)"/>
+          <use href="#cloud" transform="translate(473 61) scale(1.04)"/>
+          <use href="#cloud" transform="translate(607 74) scale(.7)"/>
+        </g>
+        <path fill="#c3e8d3" d="M0 75q50-21 138 23c51 28 75-24 120-13 58 14 66 35 112 19 68-25 69-49 156-21Q625 114 680 68v99H0Z"/>
+        <path fill="#9cd6ae" d="M0 114C112 53 131 157 278 102s196 67 402-23v89H0Z"/>
+        <path fill="#83c49b" d="M0 98Q53 83 200 128Q476 71 546 108T680 80v95H0Z"/>
+        <g opacity=".55">
+          <use href="#fir" transform="translate(35 128) scale(.69)"/>
+          <use href="#fir" transform="translate(160 138) scale(.51)"/>
+          <use href="#fir" transform="translate(420 123) scale(.38)"/>
+          <use href="#fir" transform="translate(438 125) scale(.52)"/>
+          <use href="#fir" transform="translate(616 131) scale(.68)"/>
+        </g>
+        <path fill="url(#meadow)" d="M0 126q90-31 236 1t281 1q97-22 163-13v95H0Z"/>
+        <use href="#fir" transform="translate(10 151) scale(1.14)"/>
+        <use href="#fir" transform="translate(664 141) scale(1.03)"/>
+        <use href="#fir" transform="translate(639 146) scale(.64)"/>
+        <path d="M0 149q147-14 298 0t382-6v35q-195 9-375 2T0 185Z" fill="#d2e690"/>
+        <g fill="#74b25c">
+          <ellipse cx="203" cy="192" rx="16" ry="3"/><ellipse cx="227" cy="192" rx="4" ry="2"/>
+          <ellipse cx="471" cy="197" rx="13" ry="3"/><ellipse cx="362" cy="184" rx="8" ry="2"/>
+          <ellipse cx="125" cy="131" rx="10" ry="2"/><ellipse cx="543" cy="134" rx="9" ry="2"/>
+        </g>
+        <path fill="#659f58" d="M0 151q32-6 35 31 25-7 35 14 36-10 54 14H0Zm680 9q-31-4-38 24-31-7-42 20-19-6-28 6h108Z"/>
+        <path fill="#418961" d="M0 176q18-5 28 16 17-2 21 18H0Zm680 2q-17-2-23 18-17-4-28 14h51Z"/>
+        <use href="#bloom" x="23" y="182"/><use href="#bloom" x="54" y="195"/>
+        <use href="#bloom" x="133" y="188"/><use href="#bloom" x="594" y="184"/><use href="#bloom" x="641" y="195"/>
+        <use href="#tuft" transform="translate(278 200) scale(.8)"/><use href="#tuft" transform="translate(552 192) scale(.65)"/>
+        <use href="#tuft" transform="translate(97 195) scale(.67)"/><use href="#tuft" transform="translate(393 204) scale(.64)"/>
+      </svg>
+      <div class="trail">
+        <div class="tile">1
+          <div class="loot"><strong>+1</strong>
+            <svg viewBox="0 0 48 48" aria-label="苹果" role="img" stroke="#813723" stroke-linejoin="round">
+              <path d="M24 16Q25 9 20 4" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M25 12Q23 1 38 2q-2 12-13 10Z" fill="#7eba40" stroke="#396b30" stroke-width="2"/>
+              <path d="M24 16C9 8 1 20 8 35c6 14 13 8 16 8s11 6 16-8C47 19 38 8 24 16Z" fill="#ee4f42" stroke-width="2.2"/>
+              <path d="M13 26q0-4 4-5" fill="none" stroke="#ffd7af" stroke-width="4" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div class="tile here">2</div><div class="tile">3</div><div class="tile">4</div>
+        <div class="tile">5
+          <div class="loot"><strong>+5</strong>
+            <svg viewBox="0 0 48 48" aria-label="星星" role="img">
+              <path d="M21 6q3-6 6 0l5 10 11 1q6 1 1 6l-8 7 2 11q1 6-5 3l-9-5-10 5q-5 3-4-3l2-11-8-7q-5-5 1-6l11-1Z" fill="#ffcf36" stroke="#b16b16" stroke-linejoin="round" stroke-width="2.2"/>
+              <path d="M9 21l10-1 5-10" fill="none" stroke="#fff6ae" stroke-width="3.5" stroke-linecap="round"/>
+              <path d="M34 34l-1-6 7-6M15 39l9-5 9 5" fill="none" stroke="#ffa91e" stroke-width="3.5" stroke-linecap="round"/>
+            </svg>
+          </div>
+        </div>
+        <div id="player" aria-hidden="true">
+          <svg viewBox="0 0 80 80"><use href="#fungus"/></svg>
+          <span id="gain"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section class="summary" aria-label="一步交互的记录">
+    <div class="stats">
+      <b><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M8 8h8M8 12h8M8 16h4"/></svg>交互记录 <span id="time"></span></b>
+      <div class="total">累计奖励 <output id="total">0</output></div>
+    </div>
+    <div class="data">
+      <div class="state"><span>状态 <var>S<sub></sub></var></span><strong></strong></div>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
+      <div class="action"><span>动作 <var>A<sub></sub></var></span><strong></strong></div>
+      <svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><use href="#arrow"/></svg>
+      <div class="state"><span>下一状态 <var>S<sub></sub></var></span><strong></strong></div>
+      <span class="plus">+</span>
+      <div class="reward"><span>奖励 <var>R<sub></sub></var></span><strong></strong></div>
+    </div>
+    <div class="note"><svg class="icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 17q0-2-2-4a7 7 0 1 1 10 0q-2 2-2 4Zm1 4h4"/></svg><p id="message" role="status"></p></div>
+  </section>
+</main>
+<script>
+'use strict';
+const $ = selector => document.querySelector(selector);
+const tiles = Array.from(document.querySelectorAll('.tile'));
+const fields = Array.from(document.querySelectorAll('.data div'));
+const directions = [$('#left'), $('#right')];
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+const start = 2;
+const place = pos => '第 ' + pos + ' 格';
+const signed = n => n > 0 ? '+' + n : String(n).replace('-', '−');
+const actionName = dir => dir < 0 ? '向左' : '向右';
+const terminal = pos => pos === 1 || pos === 5;
+
+// 环境只根据当前状态和动作决定下一状态与即时奖励。
+function transition(from, dir) {
+  const to = from + dir;
+  return {from, dir, to, reward: to === 1 ? 1 : to === 5 ? 5 : -1};
+}
+
+const links = {};
+for (const name of ['state','reward','action']) {
+  const group = $('#wires .' + name);
+  const button = $('.message.' + name);
+  links[name] = {
+    group, button, line: group.querySelector('.wire'), tip: group.querySelector('.tip'),
+    dot: group.querySelector('.dot'), value: button.querySelector('strong'),
+    sub: button.querySelector('sub')
+  };
+  button.onclick = () => explain(name);
+}
+
+// 以两个方框的实际边界为锚点，适应手机、桌面和内嵌阅读。
+function connect(link, d, arrow) {
+  link.line.setAttribute('d', d);
+  link.tip.setAttribute('d', arrow);
+  link.length = link.line.getTotalLength();
+}
+function layout() {
+  const {left:x, top:y, width:w} = $('#wires').getBoundingClientRect();
+  if (!w) return;
+  const agent = $('.agent').getBoundingClientRect();
+  const env = $('.world').getBoundingClientRect();
+  const top = agent.top - y + agent.height / 2;
+  const bottom = env.top - y + env.height * .56;
+  const l = w * .04, r = w - l, m = w * .365, bend = Math.min(14, w * .028);
+  const tx = agent.left - x - 1, ty = agent.bottom - y + 4, ex = env.right - x + 1;
+  connect(links.state,
+    `M${env.left-x} ${bottom} H${l+bend} Q${l} ${bottom} ${l} ${bottom-bend}
+     V${top+bend} Q${l} ${top} ${l+bend} ${top} H${tx-6}`,
+    `M${tx} ${top}l-10-5v10Z`);
+  connect(links.reward, `M${m} ${env.top-y} V${ty+6}`, `M${m} ${ty}l-5 10h10Z`);
+  connect(links.action,
+    `M${agent.right-x} ${top} H${r-bend} Q${r} ${top} ${r} ${top+bend}
+     V${bottom-bend} Q${r} ${bottom} ${r-bend} ${bottom} H${ex+6}`,
+    `M${ex} ${bottom}l10-5v10Z`);
+  // Docsify 以同源 iframe 嵌入；跨域预览时保留外层指定的高度。
+  const frame = window.frameElement;
+  if (frame) frame.style.height = Math.ceil($('main').getBoundingClientRect().height) + 1 + 'px';
+}
+const observer = new ResizeObserver(layout);
+for (const element of ['main','.agent','.world']) observer.observe($(element));
+function pulse(link, progress) {
+  if (reduced.matches || !link.length) return;
+  const p = link.line.getPointAtLength(link.length * progress);
+  link.dot.setAttribute('cx',p.x);
+  link.dot.setAttribute('cy',p.y);
+  link.dot.setAttribute('visibility','visible');
+}
+function highlight(...names) {
+  for (const [name, link] of Object.entries(links)) {
+    const active = names.includes(name);
+    link.group.classList.toggle('active',active);
+    link.button.classList.toggle('active',active);
+    if (!active) link.dot.setAttribute('visibility','hidden');
+  }
+}
+
+let pos, time, total, last, step, hint;
+let auto = false, paused = false, firstScore;
+let phase = 'idle', elapsed = 0, previous = 0, frameId;
+const initialHint = '你来当智能体。点「向左」或「向右」走一格，也可以点状态、奖励、动作查看含义。';
+function say(text) {
+  hint = text;
+  $('#message').textContent = text;
+  for (const link of Object.values(links)) link.button.setAttribute('aria-pressed','false');
+}
+function explain(name) {
+  const selected = links[name].button.getAttribute('aria-pressed') !== 'true';
+  say(hint);
+  if (!selected) return;
+  const definitions = {
+    state: '状态描述环境此刻的情况。这里用小蘑菇所在的格子表示状态，当前是' + place(pos) + '。',
+    reward: time === 0 ? '奖励是环境对一个动作给出的分数。还没走第一步，所以没有收到奖励。'
+      : '上一步得到 ' + signed(last) + ' 分，这是即时奖励。把本局每一步的奖励相加，得到 ' + signed(total) + ' 分。',
+    action: terminal(pos) ? '到达端点后，这一局就结束了。点「再来一局」可以重新选择动作。'
+      : '动作由智能体选择。你可以向左或向右走一格，环境会根据这个选择更新位置并给分。'
+  };
+  links[name].button.setAttribute('aria-pressed','true');
+  $('#message').textContent = definitions[name];
+}
+function controls() {
+  const busy = phase !== 'idle' || auto;
+  for (const [i,button] of directions.entries()) {
+    button.disabled = busy;
+    button.hidden = !busy && terminal(pos);
+    button.classList.toggle('chosen', !!step && step.dir === (i === 0 ? -1 : 1));
+  }
+  $('#again').hidden = busy || !terminal(pos);
+  for (const link of Object.values(links)) link.button.disabled = busy;
+  $('#demo span').textContent = !auto ? '对比演示' : paused ? '继续演示' : '暂停演示';
+  $('#demo use').setAttribute('href',auto && !paused ? '#pause' : '#play');
+  $('#demo').disabled = !auto && busy;
+}
+function record(index, from, dir, result) {
+  $('#time').textContent = dir ? '第 ' + (index + 1) + ' 步' : '尚未出发';
+  const values = [place(from), dir ? actionName(dir) : '—',
+    result ? place(result.to) : '—', result ? signed(result.reward) : '—'];
+  fields.forEach((field,i) => {
+    field.querySelector('sub').textContent = index + (i < 2 ? 0 : 1);
+    field.querySelector('strong').textContent = values[i];
+  });
+}
+function signals(state, reward, action, returning) {
+  links.state.value.textContent = place(state);
+  links.reward.value.textContent = reward === null ? '—' : signed(reward);
+  links.action.value.textContent = action;
+  links.state.sub.textContent = links.reward.sub.textContent = returning ? 't+1' : 't';
+}
+function moveTo(position, lift = 0, tilt = 0) {
+  // 五格等宽，间距为轨道宽度的 2.5%。
+  $('#player').style.left = (9 + (position - 1) * 20.5) + '%';
+  $('#player svg').style.transform = `translateY(${-lift}px) rotate(${tilt}deg)`;
+}
+function land(position) {
+  moveTo(position);
+  tiles.forEach((tile,i) => {
+    tile.classList.toggle('here',i+1 === position);
+    const loot = tile.querySelector('.loot');
+    if (loot) loot.classList.toggle('grabbed',i+1 === position);
+  });
+}
+function newRound(text = initialHint) {
+  pos = start;
+  time = total = 0;
+  last = step = null;
+  $('#total').textContent = '0';
+  $('#gain').style.opacity = 0;
+  $('#now').textContent = place(pos);
+  land(pos);
+  highlight();
+  signals(pos,null,'待选择',false);
+  record(time,pos);
+  say(text);
+}
+function reset() {
+  cancelAnimationFrame(frameId);
+  phase = 'idle';
+  auto = paused = false;
+  newRound();
+  controls();
+}
+
+// 同一个时钟驱动手动操作与预设路线，暂停或重置时没有待触发的定时器。
+function enter(next) {
+  phase = next;
+  elapsed = 0;
+  controls();
+}
+function run() {
+  previous = performance.now();
+  frameId = requestAnimationFrame(tick);
+}
+function choose(dir) {
+  step = transition(pos,dir);
+  const action = actionName(dir);
+  signals(pos,last,action,false);
+  highlight('action');
+  record(time,pos,dir);
+  say((auto && dir < 0 ? '第一条路线从第 2 格出发。' : '') + '智能体选择' + action + '，把这个动作传给环境。');
+  enter('send');
+}
+function manual(dir) {
+  if (auto || phase !== 'idle' || terminal(pos)) return;
+  choose(dir);
+  run();
+}
+function feedback() {
+  const {to, dir, reward} = step;
+  land(to);
+  signals(to,reward,actionName(dir),true);
+  highlight('state','reward');
+  $('#gain').textContent = signed(reward);
+  $('#gain').classList.toggle('bad',reward < 0);
+  say('环境把小蘑菇移到' + place(to) + '，同时返回新的状态和 ' + signed(reward) + ' 分的奖励。');
+  enter('receive');
+}
+function finishStep() {
+  record(time,pos,step.dir,step);
+  pos = step.to;
+  last = step.reward;
+  total += last;
+  time++;
+  $('#total').textContent = signed(total);
+  $('#now').textContent = place(pos);
+  $('#gain').style.opacity = 0;
+  step = null;
+  highlight();
+  if (terminal(pos)) {
+    if (auto && pos === 1) {
+      firstScore = total;
+      say('向左一步，摘到苹果，共得 ' + total + ' 分。接下来回到第 2 格，试试向右走。');
+      enter('compare');
+      return;
+    }
+    if (auto) {
+      say('向左一步得 ' + firstScore + ' 分。向右三步得 −1 − 1 + 5 = ' + total + ' 分。第一步吃亏，整局反而多得了 ' + (total-firstScore) + ' 分。');
+      auto = false;
+    } else {
+      const route = pos === 1 ? '摘到苹果' : '拿到星星';
+      const score = time === 1 ? '这一步得 ' + signed(last) + ' 分' :
+        '前 ' + (time-1) + ' 步共扣 ' + (time-1) + ' 分，最后得 ' + signed(last) + ' 分，累计 ' + signed(total) + ' 分';
+      say(route + '！' + score + '。' + (pos === 1 ? '再来一局，试试连续向右走三步。' : '点「对比演示」可比较两条路线。'));
+    }
+  } else {
+    signals(pos,last,'待选择',false);
+    say('这一步的奖励是 ' + signed(last) + ' 分。' + place(pos) + '成了新的当前状态，' +
+      (auto ? '接下来继续向右。' : '下一步你想往哪边走？'));
+  }
+  enter(auto ? 'wait' : 'idle');
+}
+function tick(now) {
+  if (paused) return;
+  elapsed += Math.max(0,now-previous);
+  previous = now;
+  const duration = {send:580, move:390, receive:720, wait:1100, compare:2300};
+  const ms = reduced.matches && !auto ? 0 : duration[phase];
+  const p = ms ? Math.min(1,elapsed / ms) : 1;
+  switch (phase) {
+    case 'send':
+      pulse(links.action,p);
+      if (p === 1) { highlight(); enter('move'); }
+      break;
+    case 'move':
+      if (!reduced.matches) {
+        const arc = Math.sin(Math.PI*p);
+        moveTo(step.from + step.dir * (.5 - .5*Math.cos(Math.PI*p)),24*arc,step.dir*9*arc);
+      }
+      if (p === 1) feedback();
+      break;
+    case 'receive':
+      pulse(links.state,p);
+      pulse(links.reward,p);
+      if (!reduced.matches) {
+        $('#gain').style.opacity = Math.min(1, (1-p)*4);
+        $('#gain').style.transform = `translate(-50%,${-18*p}px)`;
+      }
+      if (p === 1) finishStep();
+      break;
+    case 'compare':
+      if (p === 1) {
+        newRound('第二条路线从第 2 格出发，连续向右走三步。注意每一步的奖励。');
+        enter('wait');
+      }
+      break;
+    case 'wait':
+      if (p === 1) choose(1);
+      break;
+  }
+  if (phase !== 'idle') frameId = requestAnimationFrame(tick);
+}
+$('#demo').onclick = () => {
+  if (!auto) {
+    auto = true;
+    newRound();
+    choose(-1);
+  } else {
+    paused = !paused;
+    controls();
+    if (paused) { cancelAnimationFrame(frameId); return; }
+  }
+  run();
+};
+$('#reset').onclick = reset;
+$('#again').onclick = () => { reset(); $('#left').focus({preventScroll:true}); };
+$('#left').onclick = () => manual(-1);
+$('#right').onclick = () => manual(1);
+document.addEventListener('keydown', event => {
+  if (event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+  event.preventDefault();
+  if (!event.repeat) manual(event.key === 'ArrowLeft' ? -1 : 1);
+});
+reset();
+layout();
+</script>
+</body>
+</html>
